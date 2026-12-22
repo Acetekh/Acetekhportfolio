@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AWear Mobile Onboarding & Splash Experience Case Study | ACETEKH</title>
-    <link rel="icon" href="./image/Acetekhlogo.PNG" type="image/png">
+    <link rel="icon" href="./image/acetekh-logo.png" type="image/png">
 
     <!-- Google Fonts (Inter + JetBrains Mono) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,39 +39,30 @@
     <meta property="og:title" content="AWear Mobile Onboarding & Splash Screen Case Study | ACETEKH">
     <meta property="og:description" content="Mobile UI/UX case study for AWear: splash screens, progressive onboarding flow, and visual hierarchy for luxury fashion discovery.">
     <meta property="og:image" content="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy5_v4kkgy.png">
+    <link rel="stylesheet" href="./nav.css">
+    <script src="./nav.js" defer></script>
 </head>
 <body class="min-h-screen flex flex-col justify-between relative overflow-x-hidden pb-32">
 
     <!-- NAVBAR / HEADER -->
-    <header class="fixed top-0 left-0 right-0 z-50 w-full bg-neutral-950/50 backdrop-blur-md border-b border-white/10 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4 grid grid-cols-3 items-center gap-1 sm:gap-3">
+    <header class="site-nav" data-nav>
+        <div class="site-nav__inner">
 
             <!-- Left: Logo -->
-            <a href="./index.html" class="justify-self-start text-sm sm:text-lg font-bold tracking-wider text-white flex-shrink-0 hover:text-neutral-400 transition-colors">
-                ACETEKH
-            </a>
+            <a href="./index.html" class="site-nav__brand" aria-label="ACETEKH home"><img src="./image/acetekh-logo.png" alt="" width="28" height="27" decoding="async"></a>
 
             <!-- Center: Social Icons -->
-            <div class="justify-self-center flex items-center gap-2 sm:gap-4 px-2.5 sm:px-4 py-1.5 sm:py-2 bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-full flex-shrink-0">
-                <a href="https://x.com/acetekh" target="_blank" class="text-neutral-400 hover:text-white transition-colors">
-                    <iconify-icon icon="simple-icons:x" class="text-xs sm:text-sm"></iconify-icon>
-                </a>
-                <a href="https://github.com/Ace-tech1" target="_blank" class="text-neutral-400 hover:text-white transition-colors">
-                    <iconify-icon icon="simple-icons:github" class="text-xs sm:text-sm"></iconify-icon>
-                </a>
-                <a href="https://www.instagram.com/armanii_beecroft/" target="_blank" class="text-neutral-400 hover:text-[#E4405F] transition-colors">
-                    <iconify-icon icon="simple-icons:instagram" class="text-xs sm:text-sm"></iconify-icon>
-                </a>
-                <a href="https://wa.me/2349167270900" target="_blank" class="text-neutral-400 hover:text-[#25D366] transition-colors">
-                    <iconify-icon icon="simple-icons:whatsapp" class="text-xs sm:text-sm"></iconify-icon>
-                </a>
+            <div class="site-nav__socials">
+                <a href="https://x.com/acetekh" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+                <a href="https://github.com/Ace-tech1" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+                <a href="https://www.instagram.com/armanii_beecroft/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+                <a href="https://wa.me/2349167270900" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><iconify-icon icon="simple-icons:whatsapp"></iconify-icon></a>
             </div>
 
             <!-- Right: Location & Time Widget -->
-            <div class="justify-self-end flex items-center gap-1 sm:gap-2 text-[9px] sm:text-xs font-mono text-neutral-400 flex-shrink-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#0adee5] animate-pulse flex-shrink-0"></span>
-                <span>Lagos</span>
-                <span>•</span>
+            <div class="site-nav__meta">
+                <span class="site-nav__dot" aria-hidden="true"></span>
+                <span class="site-nav__city">Lagos <span aria-hidden="true">•</span></span>
                 <span id="live-clock">04:38 PM</span>
             </div>
 
@@ -89,7 +80,7 @@
             <span class="absolute bottom-0 right-0 w-2.5 h-2.5 border-b-2 border-r-2 border-white/80 pointer-events-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"></span>
 
             <span class="text-xs font-mono tracking-[0.15em] uppercase text-white font-semibold flex items-center gap-2 whitespace-nowrap">
-                <iconify-icon icon="lucide:arrow-left" class="text-sm text-[#0adee5] transition-transform duration-300 group-hover:-translate-x-1"></iconify-icon>
+                <iconify-icon icon="lucide:arrow-left" class="text-sm text-[#e75681] transition-transform duration-300 group-hover:-translate-x-1"></iconify-icon>
                 Back to project
             </span>
         </a>
@@ -132,23 +123,23 @@
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
                 <!-- Screen 1: Splash -->
                 <div data-lightbox-src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791335797/splashscreen_kincgm.png" class="lightbox-trigger group relative rounded-2xl overflow-hidden cursor-pointer border border-white/10 bg-neutral-900">
-                    <img src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791335797/splashscreen_kincgm.png" alt="Splash Screen" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                    <img fetchpriority="high" decoding="async" src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791335797/splashscreen_kincgm.png" alt="Splash Screen" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <!-- Screen 2: Level Up Your Style -->
                 <div data-lightbox-src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791335790/style_nm6vny.png" class="lightbox-trigger group relative rounded-2xl overflow-hidden cursor-pointer border border-white/10 bg-neutral-900">
-                    <img src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791335790/style_nm6vny.png" alt="Level Up Your Style" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                    <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791335790/style_nm6vny.png" alt="Level Up Your Style" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <!-- Screen 3: Frame 20 -->
                 <div data-lightbox-src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337408/awearcasestudy3_t8ujkb.png" class="lightbox-trigger group relative rounded-2xl overflow-hidden cursor-pointer border border-white/10 bg-neutral-900">
-                    <img src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337408/awearcasestudy3_t8ujkb.png" alt="Discover Trending Styles" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                    <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337408/awearcasestudy3_t8ujkb.png" alt="Discover Trending Styles" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <!-- Screen 4: Frame 21 -->
                 <div data-lightbox-src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791335777/looks_j6maa1.png" class="lightbox-trigger group relative rounded-2xl overflow-hidden cursor-pointer border border-white/10 bg-neutral-900">
-                    <img src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791335777/looks_j6maa1.png" alt="Timeless Looks and Edge" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                    <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791335777/looks_j6maa1.png" alt="Timeless Looks and Edge" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <!-- Screen 5: Frame 22 -->
                 <div data-lightbox-src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy5_v4kkgy.png" class="lightbox-trigger group relative rounded-2xl overflow-hidden cursor-pointer border border-white/10 bg-neutral-900">
-                    <img src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy5_v4kkgy.png" alt="Build Your Wishlist" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                    <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy5_v4kkgy.png" alt="Build Your Wishlist" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
             </div>
         </section>
@@ -236,10 +227,10 @@
                     <!-- Paired Screens: awear1.png & awear2.png -->
                     <div class="grid grid-cols-2 gap-4 mt-6">
                         <div data-lightbox-src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337408/awearcasestudy1_b5l4ji.png" class="lightbox-trigger group relative rounded-2xl overflow-hidden cursor-pointer border border-white/10 bg-neutral-900">
-                            <img src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337408/awearcasestudy1_b5l4ji.png" alt="AWear Splash Screen" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                            <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337408/awearcasestudy1_b5l4ji.png" alt="AWear Splash Screen" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
                         </div>
                         <div data-lightbox-src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337409/awearcasestudy2_irv4zp.png" class="lightbox-trigger group relative rounded-2xl overflow-hidden cursor-pointer border border-white/10 bg-neutral-900">
-                            <img src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337409/awearcasestudy2_irv4zp.png" alt="Level Up Your Style Screen" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                            <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337409/awearcasestudy2_irv4zp.png" alt="Level Up Your Style Screen" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
                         </div>
                     </div>
                 </div>
@@ -268,10 +259,10 @@
                     <!-- Paired Screens: awear3.png & awear4.png -->
                     <div class="grid grid-cols-2 gap-4 mt-6">
                         <div data-lightbox-src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337408/awearcasestudy3_t8ujkb.png" class="lightbox-trigger group relative rounded-2xl overflow-hidden cursor-pointer border border-white/10 bg-neutral-900">
-                            <img src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337408/awearcasestudy3_t8ujkb.png" alt="Discover Trending Styles" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                            <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337408/awearcasestudy3_t8ujkb.png" alt="Discover Trending Styles" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
                         </div>
                         <div data-lightbox-src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy4_toyqbj.png" class="lightbox-trigger group relative rounded-2xl overflow-hidden cursor-pointer border border-white/10 bg-neutral-900">
-                            <img src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy4_toyqbj.png" alt="Timeless Looks and Edge" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                            <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy4_toyqbj.png" alt="Timeless Looks and Edge" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
                         </div>
                     </div>
                 </div>
@@ -298,13 +289,13 @@
                     <div class=" mt-6 grid grid-cols-2 gap-4">
                   <div data-lightbox-src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy5_v4kkgy.png" class="lightbox-trigger group relative rounded-2xl overflow-hidden cursor-pointer border border-white/10 bg-neutral-900">
                            
-                            <img src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy5_v4kkgy.png" alt="Build Your Wishlist" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                            <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy5_v4kkgy.png" alt="Build Your Wishlist" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
                         </div>
 
 
                         <div data-lightbox-src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy5_v4kkgy.png" class="lightbox-trigger group relative rounded-2xl overflow-hidden cursor-pointer border border-white/10 bg-neutral-900">
                            
-                            <img src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy5_v4kkgy.png" alt="Build Your Wishlist" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                            <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy5_v4kkgy.png" alt="Build Your Wishlist" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
                         </div>
                     </div>
                 </div>
@@ -318,7 +309,7 @@
                 class="group relative block w-full overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-800 p-8 sm:p-12 transition-all duration-300 hover:border-neutral-700">
                 
                 <div class="absolute inset-0 z-0">
-                    <img src="./image/ujobme.png" alt="UJobMe Portal preview"
+                    <img loading="lazy" decoding="async" src="./image/ujobme.png" alt="UJobMe Portal preview"
                         class="h-full w-full object-cover object-center opacity-25 group-hover:opacity-40 group-hover:scale-105 transition-all duration-500 ease-out">
                     <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/60 to-transparent"></div>
                 </div>
@@ -372,7 +363,7 @@
                     <span class="text-[10px] font-mono tracking-[0.15em] uppercase text-white font-semibold flex items-center gap-2">
                         Back to Top
                         <iconify-icon icon="lucide:arrow-up"
-                            class="text-sm text-[#0adee5] group-hover:-translate-y-0.5 transition-transform duration-300"></iconify-icon>
+                            class="text-sm text-[#e75681] group-hover:-translate-y-0.5 transition-transform duration-300"></iconify-icon>
                     </span>
                 </button>
             </div>

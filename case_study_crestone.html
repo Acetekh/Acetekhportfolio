@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crestone Living</title>
-    <link rel="icon" href="./image/Acetekhlogo.PNG" type="image/png">
+    <link rel="icon" href="./image/acetekh-logo.png" type="image/png">
 
     <!-- Google Fonts (Inter + JetBrains Mono) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,48 +45,38 @@ html {
     <meta property="og:url" content="https://acetekhportfolio.vercel.app/">
     <meta property="og:title" content="ACETEKH — Frontend Developer & UI/UX Designer Portfolio">
     <meta property="og:description" content="Explore my latest projects, case studies, and UI/UX design work.">
-    <meta property="og:image" content="./image/Acetekhlogo.PNG">
+    <meta property="og:image" content="https://acetekhportfolio.vercel.app/image/acetekh-logo.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://acetekh.vercel.app/">
     <meta property="twitter:title" content="ACETEKH — Frontend Developer & UI/UX Designer Portfolio">
     <meta property="twitter:description" content="Explore my latest projects, case studies, and UI/UX design work.">
-    <meta property="twitter:image" content="./image/Acetekhlogo.PNG">
+    <meta property="twitter:image" content="https://acetekhportfolio.vercel.app/image/acetekh-logo.png">
+    <link rel="stylesheet" href="./nav.css">
+    <script src="./nav.js" defer></script>
 </head>
 <body class="min-h-screen flex flex-col justify-between relative overflow-x-hidden pb-32">
 
     <!-- NAVBAR / HEADER -->
-<header class="fixed top-0 left-0 right-0 z-50 w-full bg-neutral-950/50 backdrop-blur-md border-b border-white/10 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4 grid grid-cols-3 items-center gap-1 sm:gap-3">
+<header class="site-nav" data-nav>
+    <div class="site-nav__inner">
 
         <!-- Left: Logo -->
-        <a href="./index.html" class="justify-self-start text-sm sm:text-lg font-bold tracking-wider text-white flex-shrink-0 hover:text-neutral-400 transition-colors">
-            ACETEKH
-        </a>
+        <a href="./index.html" class="site-nav__brand" aria-label="ACETEKH home"><img src="./image/acetekh-logo.png" alt="" width="28" height="27" decoding="async"></a>
 
         <!-- Center: Social Icons -->
-        <div
-            class="justify-self-center flex items-center gap-2 sm:gap-4 px-2.5 sm:px-4 py-1.5 sm:py-2 bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-full flex-shrink-0">
-                <a href="https://x.com/acetekh" target="_blank" class="text-neutral-400 hover:text-white transition-colors">
-                    <iconify-icon icon="simple-icons:x" class="text-xs sm:text-sm"></iconify-icon>
-                </a>
-                <a href="https://github.com/Ace-tech1" target="_blank" class="text-neutral-400 hover:text-white transition-colors">
-                    <iconify-icon icon="simple-icons:github" class="text-xs sm:text-sm"></iconify-icon>
-                </a>
-                <a href="https://www.instagram.com/armanii_beecroft/" target="_blank" class="text-neutral-400 hover:text-[#E4405F] transition-colors">
-                    <iconify-icon icon="simple-icons:instagram" class="text-xs sm:text-sm"></iconify-icon>
-                </a>
-                <a href="https://wa.me/2349167270900" target="_blank" class="text-neutral-400 hover:text-[#25D366] transition-colors">
-                    <iconify-icon icon="simple-icons:whatsapp" class="text-xs sm:text-sm"></iconify-icon>
-                </a>
+        <div class="site-nav__socials">
+                <a href="https://x.com/acetekh" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+                <a href="https://github.com/Ace-tech1" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+                <a href="https://www.instagram.com/armanii_beecroft/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+                <a href="https://wa.me/2349167270900" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><iconify-icon icon="simple-icons:whatsapp"></iconify-icon></a>
         </div>
 
         <!-- Right: Location & Time Widget -->
-        <div class="justify-self-end flex items-center gap-1 sm:gap-2 text-[9px] sm:text-xs font-mono text-neutral-400 flex-shrink-0">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#0adee5] animate-pulse flex-shrink-0"></span>
-            <span>Lagos</span>
-            <span>•</span>
+        <div class="site-nav__meta">
+            <span class="site-nav__dot" aria-hidden="true"></span>
+            <span class="site-nav__city">Lagos <span aria-hidden="true">•</span></span>
             <span id="live-clock">04:38 PM</span>
         </div>
 
@@ -103,7 +93,7 @@ html {
         <span class="absolute bottom-0 right-0 w-2.5 h-2.5 border-b-2 border-r-2 border-white/80 pointer-events-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"></span>
 
         <span class="text-xs font-mono tracking-[0.15em] uppercase text-white font-semibold flex items-center gap-2 whitespace-nowrap">
-          <iconify-icon icon="lucide:arrow-left" class="text-sm text-[#0adee5] transition-transform duration-300 group-hover:-translate-x-1"></iconify-icon>
+          <iconify-icon icon="lucide:arrow-left" class="text-sm text-[#e75681] transition-transform duration-300 group-hover:-translate-x-1"></iconify-icon>
           Back to project
         </span>
       </a>
@@ -145,7 +135,7 @@ html {
         <!-- IMAGE SHOWCASE SECTION -->
         <section class="pt-6">
             <div data-lightbox-src="/image/crestone.png" class="lightbox-trigger group relative w-full h-[300px] sm:h-[400px] rounded-3xl overflow-hidden cursor-pointer">
-                <img src="./image/crestone.png" alt="Crestone Living project mockup" class="w-full h-[600px] sm:h-[690px]   object-cover rounded-3xl group-hover:scale-105 transition-transform duration-700 ease-out">
+                <img fetchpriority="high" decoding="async" src="./image/crestone.png" alt="Crestone Living project mockup" class="w-full h-[600px] sm:h-[690px]   object-cover rounded-3xl group-hover:scale-105 transition-transform duration-700 ease-out">
             </div>
         </section>
 
@@ -171,7 +161,7 @@ html {
                 <div class="lg:col-span-4 lg:sticky lg:top-24">
                     <div class="flex items-center gap-3 text-neutral-400">
                         <span class="w-8 h-[1px] bg-neutral-600"></span>
-                        <span class="text-xs font-mono uppercase tracking-widest text-[#0adee5]">01 / Problem</span>
+                        <span class="text-xs font-mono uppercase tracking-widest text-[#e75681]">01 / Problem</span>
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-bold text-white mt-3">Understanding the challenge</h2>
                 </div>
@@ -180,7 +170,7 @@ html {
                         High end interior design firms and project management consultants require digital platforms that seamlessly showcase complex architectural layouts, specialized services like timeline and budget tracking, and dramatic visual transformations without sacrificing minimalist elegance.
                     </p>
                     <div data-lightbox-src="./image/crestone-specialized.png" class="lightbox-trigger group relative w-full h-[340px] sm:h-[350px] rounded-3xl overflow-hidden cursor-pointer mt-6 border border-white/10">
-                        <img src="./image/crestone-specialized.png" alt="Challenge Overview" class="w-full h-full object-cover rounded-3xl group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <img loading="lazy" decoding="async" src="./image/crestone-specialized.png" alt="Challenge Overview" class="w-full h-full object-cover rounded-3xl group-hover:scale-105 transition-transform duration-700 ease-out">
                     </div>
                 </div>
             </div>
@@ -192,7 +182,7 @@ html {
                 <div class="lg:col-span-4 lg:sticky lg:top-24">
                     <div class="flex items-center gap-3 text-neutral-400">
                         <span class="w-8 h-[1px] bg-neutral-600"></span>
-                        <span class="text-xs font-mono uppercase tracking-widest text-[#0adee5]">02 / Approach & Solution</span>
+                        <span class="text-xs font-mono uppercase tracking-widest text-[#e75681]">02 / Approach & Solution</span>
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-bold text-white mt-3">Designing a seamless experience</h2>
                 </div>
@@ -203,7 +193,7 @@ html {
                         <li><strong class="text-white">Interactive Portfolio & Before/After Gallery:</strong> Built category filters (Living Room, Kitchen, Outdoor) alongside immersive visual transformations to demonstrate real project impact.</li>
                     </ul>
                     <div data-lightbox-src="./image/crestone-portfolio-all.png" class="lightbox-trigger group relative w-full h-[340px] sm:h-[350px] rounded-3xl overflow-hidden cursor-pointer mt-6 border border-white/10">
-                        <img src="./image/crestone-portfolio-all.png" alt="Design Solution Mockups" class="w-full h-full object-cover rounded-3xl group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <img loading="lazy" decoding="async" src="./image/crestone-portfolio-all.png" alt="Design Solution Mockups" class="w-full h-full object-cover rounded-3xl group-hover:scale-105 transition-transform duration-700 ease-out">
                     </div>
                 </div>
             </div>
@@ -215,7 +205,7 @@ html {
                 <div class="lg:col-span-4 lg:sticky lg:top-24">
                     <div class="flex items-center gap-3 text-neutral-400">
                         <span class="w-8 h-[1px] bg-neutral-600"></span>
-                        <span class="text-xs font-mono uppercase tracking-widest text-[#0adee5]">03 / Result</span>
+                        <span class="text-xs font-mono uppercase tracking-widest text-[#e75681]">03 / Result</span>
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-bold text-white mt-3">Design solution & results</h2>
                 </div>
@@ -225,7 +215,7 @@ html {
                         <li>Successfully met client upgrade requests with clean, performant code additions that elevate user engagement through interactive galleries and structured service breakdowns.</li>
                     </ul>
                     <div data-lightbox-src="./image/crestone-gallery-grid.png" class="lightbox-trigger group relative w-full h-[340px] sm:h-[350px] rounded-3xl overflow-hidden cursor-pointer mt-6 border border-white/10">
-                        <img src="./image/crestone-gallery-grid.png" alt="Conclusion Results" class="w-full h-full object-cover rounded-3xl group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <img loading="lazy" decoding="async" src="./image/crestone-gallery-grid.png" alt="Conclusion Results" class="w-full h-full object-cover rounded-3xl group-hover:scale-105 transition-transform duration-700 ease-out">
                     </div>
                 </div>
             </div>
@@ -260,7 +250,7 @@ I wanted a sophisticated digital platform that positions Crestone Living as a pr
         
         <!-- Background Image with Subtle Hover Zoom -->
         <div class="absolute inset-0 z-0">
-            <img src="./image/guideapp.png" alt="Sustainable Living Guide App preview"
+            <img loading="lazy" decoding="async" src="./image/guideapp.png" alt="Sustainable Living Guide App preview"
                 class="h-full w-full object-cover object-center opacity-25 group-hover:opacity-40 group-hover:scale-105 transition-all duration-500 ease-out">
             <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/60 to-transparent"></div>
         </div>
@@ -310,7 +300,7 @@ I wanted a sophisticated digital platform that positions Crestone Living as a pr
                     <span class="text-[10px] font-mono tracking-[0.15em] uppercase text-white font-semibold flex items-center gap-2">
                         Back to Top
                         <iconify-icon icon="lucide:arrow-up"
-                            class="text-sm text-[#0adee5] group-hover:-translate-y-0.5 transition-transform duration-300"></iconify-icon>
+                            class="text-sm text-[#e75681] group-hover:-translate-y-0.5 transition-transform duration-300"></iconify-icon>
                     </span>
                 </button>
 

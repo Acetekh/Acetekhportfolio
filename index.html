@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ACETEKH Portfolio</title>
-    <link rel="icon" href="./image/Acetekhlogo.PNG" type="image/png">
+    <link rel="icon" href="./image/acetekh-logo.png" type="image/png">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -110,14 +110,14 @@
     <meta property="og:url" content="https://acetekhportfolio.vercel.app/">
     <meta property="og:title" content="ACETEKH — Frontend Developer & UI/UX Designer Portfolio">
     <meta property="og:description" content="Explore my latest projects, case studies, and UI/UX design work.">
-    <meta property="og:image" content="./image/Acetekhlogo.PNG">
+    <meta property="og:image" content="https://acetekhportfolio.vercel.app/image/acetekh-logo.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://acetekh.vercel.app/">
     <meta property="twitter:title" content="ACETEKH — Frontend Developer & UI/UX Designer Portfolio">
     <meta property="twitter:description" content="Explore my latest projects, case studies, and UI/UX design work.">
-    <meta property="twitter:image" content="./image/Acetekhlogo.PNG">
+    <meta property="twitter:image" content="https://acetekhportfolio.vercel.app/image/acetekh-logo.png">
 </head>
 
 <body
@@ -131,8 +131,8 @@
         </div>
 
         <div
-            class="w-20 h-20 sm:w-28 sm:h-28 rounded-full overflow-hidden shadow-[0_0_40px_rgba(255,255,255,0.15)] bg-neutral-900 flex items-center justify-center z-10 animate-pulse">
-            <img src="./image/Acetekhlogo.PNG" alt="ACETEKH" class="w-full h-full object-cover">
+            class="w-20 h-20 sm:w-28 sm:h-28 rounded-full overflow-hidden shadow-[0_0_40px_rgba(231,86,129,0.25)] bg-white p-4 sm:p-5 flex items-center justify-center z-10 animate-pulse">
+            <img fetchpriority="high" decoding="async" src="./image/acetekh-logo.png" alt="ACETEKH" class="w-full h-full object-contain">
         </div>
 
         <div class="absolute top-1/2 left-0 w-full transform -translate-y-1/2 z-20 pointer-events-none">
@@ -155,7 +155,9 @@
     <header
         class="w-full max-w-[1240px] mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 text-xs text-neutral-400 font-medium tracking-wide z-30">
         <div class="flex items-center gap-6">
-            <span class="text-white font-semibold">ACETEKH</span>
+            <a href="./index.html" aria-label="ACETEKH home" class="w-8 h-8 rounded-full bg-white p-1.5 flex items-center justify-center flex-shrink-0 hover:scale-105 transition-transform">
+                <img src="./image/acetekh-logo.png" alt="" width="28" height="27" decoding="async" class="w-full h-full object-contain">
+            </a>
             <span class="text-neutral-500">Frontend & Design Engineer</span>
         </div>
 
@@ -168,7 +170,7 @@
             </button>
             <span class="text-neutral-600">•</span>
             <span id="live-time">--:--</span>
-            <span class="w-2 h-2 rounded-full bg-[#0adee5] ml-1 animate-pulse"></span>
+            <span class="w-2 h-2 rounded-full bg-[#e75681] ml-1 animate-pulse"></span>
         </div>
     </header>
 
@@ -235,7 +237,7 @@
             <!-- 4. PROFILE / HEADSHOT CARD -->
             <div data-title="Hello 🙂"
                 class="glass-card bento-item col-span-12 sm:col-span-6 md:col-span-3 min-h-[260px] md:h-[320px] rounded-3xl overflow-hidden cursor-pointer relative group">
-                <img src="./image/acetekh.jpg" alt="Profile"
+                <img fetchpriority="high" decoding="async" src="./image/acetekh.jpg" alt="Profile"
                     class="w-full h-full object-cover contrast-125 opacity-80 group-hover:scale-105 transition-transform duration-500">
             </div>
 
@@ -359,11 +361,11 @@
         <div id="ai-assistant"
             class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 max-w-[260px] sm:max-w-xs md:max-w-sm glass-card rounded-2xl p-2.5 sm:p-3 sm:px-4 flex items-center gap-3 border border-white/10 shadow-2xl transition-all duration-300 pointer-events-none">
             <div class="relative flex items-center justify-center flex-shrink-0">
-                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
-                <span class="absolute w-4 h-4 rounded-full bg-cyan-400/40 animate-ping"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#e75681]"></span>
+                <span class="absolute w-4 h-4 rounded-full bg-[#e75681]/40 animate-ping"></span>
             </div>
             <p id="ai-message" class="text-[11px] sm:text-xs text-neutral-300 font-medium leading-relaxed">
-                <span class="text-cyan-400 font-semibold">Ace Hint:</span> Hover or click any card
+                <span class="text-[#e75681] font-semibold">Ace Hint:</span> Hover or click any card
             </p>
         </div>
 
@@ -446,8 +448,8 @@
         <!-- Speed & Client Satisfaction Section -->
         <div class="border border-white/10 rounded-2xl p-6 bg-gradient-to-br from-white/[0.03] to-transparent flex flex-col gap-4">
             <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-[#0adee5] animate-pulse"></span>
-                <h3 class="text-xs font-mono uppercase tracking-widest text-[#0adee5]">Speed Metrics & Client Commitments</h3>
+                <span class="w-2 h-2 rounded-full bg-[#e75681] animate-pulse"></span>
+                <h3 class="text-xs font-mono uppercase tracking-widest text-[#e75681]">Speed Metrics & Client Commitments</h3>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
                 <div class="p-3 bg-white/[0.02] rounded-xl border border-white/5">
@@ -613,14 +615,14 @@
             const aiMessage = document.getElementById('ai-message');
 
             const aiHints = {
-                'default': '<span class="text-cyan-400 font-semibold">AI Assistant:</span> Move or click to explore my work',
-                'About': '<span class="text-cyan-400 font-semibold">About:</span> Click to read about my background',
-                'Portfolio': '<span class="text-cyan-400 font-semibold">Portfolio:</span> Click to explore my builds',
-                'Contact': '<span class="text-cyan-400 font-semibold">Contact:</span> Click to send a message',
-                'Hello 🙂': '<span class="text-cyan-400 font-semibold">Profile:</span> Frontend, UI/UX & Flutter engineer',
-                'Stack': '<span class="text-cyan-400 font-semibold">Tech Stack:</span> Hover over individual badges to inspect my toolkit',
-                'Resume': '<span class="text-cyan-400 font-semibold">Resume:</span> Click to view or download my technical CV',
-                'location': '<span class="text-cyan-400 font-semibold">Location:</span> Click to detect your neighborhood'
+                'default': '<span class="text-[#e75681] font-semibold">AI Assistant:</span> Move or click to explore my work',
+                'About': '<span class="text-[#e75681] font-semibold">About:</span> Click to read about my background',
+                'Portfolio': '<span class="text-[#e75681] font-semibold">Portfolio:</span> Click to explore my builds',
+                'Contact': '<span class="text-[#e75681] font-semibold">Contact:</span> Click to send a message',
+                'Hello 🙂': '<span class="text-[#e75681] font-semibold">Profile:</span> Frontend, UI/UX & Flutter engineer',
+                'Stack': '<span class="text-[#e75681] font-semibold">Tech Stack:</span> Hover over individual badges to inspect my toolkit',
+                'Resume': '<span class="text-[#e75681] font-semibold">Resume:</span> Click to view or download my technical CV',
+                'location': '<span class="text-[#e75681] font-semibold">Location:</span> Click to detect your neighborhood'
             };
 
             const techDescriptions = {
@@ -658,7 +660,7 @@
                     e.stopPropagation();
                     const tech = badge.getAttribute('data-tech');
                     const desc = techDescriptions[tech] || 'Core technology tool';
-                    setAIMessage(`<span class="text-cyan-400 font-semibold">${tech}:</span> ${desc}`);
+                    setAIMessage(`<span class="text-[#e75681] font-semibold">${tech}:</span> ${desc}`);
                 });
 
                 badge.addEventListener('mouseleave', (e) => {

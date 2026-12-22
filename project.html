@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>All Projects</title>
-    <link rel="icon" href="./image/Acetekhlogo.PNG" type="image/png">
+    <link rel="icon" href="./image/acetekh-logo.png" type="image/png">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -58,50 +58,40 @@
     <meta property="og:url" content="https://acetekhportfolio.vercel.app/">
     <meta property="og:title" content="ACETEKH — Frontend Developer & UI/UX Designer Portfolio">
     <meta property="og:description" content="Explore my latest projects, case studies, and UI/UX design work.">
-    <meta property="og:image" content="./image/Acetekhlogo.PNG">
+    <meta property="og:image" content="https://acetekhportfolio.vercel.app/image/acetekh-logo.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://acetekh.vercel.app/">
     <meta property="twitter:title" content="ACETEKH — Frontend Developer & UI/UX Designer Portfolio">
     <meta property="twitter:description" content="Explore my latest projects, case studies, and UI/UX design work.">
-    <meta property="twitter:image" content="./image/Acetekhlogo.PNG">
+    <meta property="twitter:image" content="https://acetekhportfolio.vercel.app/image/acetekh-logo.png">
+    <link rel="stylesheet" href="./nav.css">
+    <script src="./nav.js" defer></script>
 </head>
 
 
 <body class="min-h-screen flex flex-col justify-between relative overflow-x-hidden pb-32">
 
      <!-- NAVBAR / HEADER -->
-<header class="fixed top-0 left-0 right-0 z-50 w-full bg-neutral-950/50 backdrop-blur-md border-b border-white/10 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4 grid grid-cols-3 items-center gap-1 sm:gap-3">
+<header class="site-nav" data-nav>
+    <div class="site-nav__inner">
 
         <!-- Left: Logo -->
-        <a href="./home.html" class="justify-self-start text-sm sm:text-lg font-bold tracking-wider text-white flex-shrink-0 hover:text-neutral-400 transition-colors">
-            ACETEKH
-        </a>
+        <a href="./home.html" class="site-nav__brand" aria-label="ACETEKH home"><img src="./image/acetekh-logo.png" alt="" width="28" height="27" decoding="async"></a>
 
         <!-- Center: Social Icons -->
-        <div
-            class="justify-self-center flex items-center gap-2 sm:gap-4 px-2.5 sm:px-4 py-1.5 sm:py-2 bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-full flex-shrink-0">
-               <a href="https://x.com/acetekh" target="_blank" class="text-neutral-400 hover:text-white transition-colors">
-                    <iconify-icon icon="simple-icons:x" class="text-xs sm:text-sm"></iconify-icon>
-                </a>
-                <a href="https://github.com/Ace-tech1" target="_blank" class="text-neutral-400 hover:text-white transition-colors">
-                    <iconify-icon icon="simple-icons:github" class="text-xs sm:text-sm"></iconify-icon>
-                </a>
-                <a href="https://www.instagram.com/armanii_beecroft/" target="_blank" class="text-neutral-400 hover:text-[#E4405F] transition-colors">
-                    <iconify-icon icon="simple-icons:instagram" class="text-xs sm:text-sm"></iconify-icon>
-                </a>
-                <a href="https://wa.me/2349167270900" target="_blank" class="text-neutral-400 hover:text-[#25D366] transition-colors">
-                    <iconify-icon icon="simple-icons:whatsapp" class="text-xs sm:text-sm"></iconify-icon>
-                </a>
+        <div class="site-nav__socials">
+               <a href="https://x.com/acetekh" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><iconify-icon icon="simple-icons:x"></iconify-icon></a>
+                <a href="https://github.com/Ace-tech1" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+                <a href="https://www.instagram.com/armanii_beecroft/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><iconify-icon icon="simple-icons:instagram"></iconify-icon></a>
+                <a href="https://wa.me/2349167270900" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><iconify-icon icon="simple-icons:whatsapp"></iconify-icon></a>
         </div>
 
         <!-- Right: Location & Time Widget -->
-        <div class="justify-self-end flex items-center gap-1 sm:gap-2 text-[9px] sm:text-xs font-mono text-neutral-400 flex-shrink-0">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#0adee5] animate-pulse flex-shrink-0"></span>
-            <span>Lagos</span>
-            <span>•</span>
+        <div class="site-nav__meta">
+            <span class="site-nav__dot" aria-hidden="true"></span>
+            <span class="site-nav__city">Lagos <span aria-hidden="true">•</span></span>
             <span id="live-clock">04:38 PM</span>
         </div>
 
@@ -153,7 +143,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./julia.html" class="block" title="View Julia Ibenacho Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1793881919/Screenshot_2026-11-05_at_1.31.15_PM_nxq78i.png" alt="Portfolio"
+                            <img fetchpriority="high" decoding="async" src="https://res.cloudinary.com/dvcuxyh99/image/upload/v1793881919/Screenshot_2026-11-05_at_1.31.15_PM_nxq78i.png" alt="Portfolio"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -166,13 +156,13 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/70">Frontend /
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/70">Frontend /
                         Portfolio</span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">Julia Ibenacho Portfolio
                     </h3>
                     <div class="pt-2">
                         <a href="https://julia-phi-one.vercel.app/" target="_blank"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -185,7 +175,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./case_study_social.html" class="block" title="View SocialLite Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="./image/sociallite.png" alt="SocialLite"
+                            <img loading="lazy" decoding="async" src="./image/sociallite.png" alt="SocialLite"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -198,12 +188,12 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/70">Frontend / Social Media</span>
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/70">Frontend / Social Media</span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">SocialLite
                     </h3>
                     <div class="pt-2">
                         <a href="https://social-lite-tau.vercel.app/" target="_blank"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -216,7 +206,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./case_study_remote.html" class="block" title="View Remote Work Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="./image/remote.png" alt="Remote Work Platform"
+                            <img loading="lazy" decoding="async" src="./image/remote.png" alt="Remote Work Platform"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -229,13 +219,13 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/70">Frontend /
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/70">Frontend /
                         Job Platform</span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">Remote Work
                     </h3>
                     <div class="pt-2">
                         <a href="https://remote-olive.vercel.app/" target="_blank"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -248,7 +238,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./case_study_aruna.html" class="block" title="View Ace Real Estate Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="./image/aruna.png" alt="Ace Real Estate"
+                            <img loading="lazy" decoding="async" src="./image/aruna.png" alt="Ace Real Estate"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -261,13 +251,13 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/70">Frontend / Real
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/70">Frontend / Real
                         Estate</span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">Aruna Real Estate
                     </h3>
                     <div class="pt-2">
                         <a href="https://acetekh.github.io/aruna-estate/" target="_blank"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -280,7 +270,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./case_study_plug.html" class="block" title="View Plugonjerseys Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="./image/plugonjerseys.png" alt="Plug On Jerseys"
+                            <img loading="lazy" decoding="async" src="./image/plugonjerseys.png" alt="Plug On Jerseys"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -293,13 +283,13 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/70">Frontend /
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/70">Frontend /
                         E-Commerce</span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">Plugonjerseys
                     </h3>
                     <div class="pt-2">
                         <a href="https://www.plugonjerseys.com" target="_blank"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -314,7 +304,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./coming_soon.html" class="block" title="View Finance Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="./image/fams.png" alt="auth"
+                            <img loading="lazy" decoding="async" src="./image/fams.png" alt="auth"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -327,12 +317,12 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/70">Frontend / Auth</span>
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/70">Frontend / Auth</span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">Financial authenticated management system
                     </h3>
                     <div class="pt-2">
                         <a href="https://fams-theta.vercel.app/" target="_blank"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -345,7 +335,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./coming_soon.html" class="block" title="View DesignFlow Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="./image/designflow.png" alt="DesignFlow"
+                            <img loading="lazy" decoding="async" src="./image/designflow.png" alt="DesignFlow"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -358,13 +348,13 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/70">Frontend /
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/70">Frontend /
                         Interior Design</span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">DesignFlow
                     </h3>
                     <div class="pt-2">
                         <a href="https://designflow-chi.vercel.app/" target="_blank"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -380,7 +370,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./case_study_crestone.html" class="block" title="View Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="./image/living.png" alt="Interior design"
+                            <img loading="lazy" decoding="async" src="./image/living.png" alt="Interior design"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -393,13 +383,13 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/80">UIUX /
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/80">UIUX /
                         Portfolio</span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">Crestone Living
                         </h3>
                     <div class="pt-2">
                        <a href="https://acetekh.github.io/Living/" target="_blank"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -412,7 +402,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./coming_soon.html" class="block" title="View Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="./image/guideapp.png" alt="DartCross Mobile App"
+                            <img loading="lazy" decoding="async" src="./image/guideapp.png" alt="DartCross Mobile App"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -425,13 +415,13 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/80">Mobile App /
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/80">Mobile App /
                         Flutter</span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">Sustainable Living Guide app
                         </h3>
                     <div class="pt-2">
                       <a href="./coming_soon.html"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -444,7 +434,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./case_study_awh.html" class="block" title="View Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="./image/awh.png" alt="Course Registration System"
+                            <img loading="lazy" decoding="async" src="./image/awh.png" alt="Course Registration System"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -457,13 +447,13 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/80">Frontend /
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/80">Frontend /
                         E-Commerce</span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">Authenticated Watch Hub
                          </h3>
                     <div class="pt-2">
                          <a href="https://acetekh.github.io/authentic_watch_hub/" target="_blank"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -477,7 +467,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./case_study_ujobme.html" class="block" title="View Ujobme Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="./image/ujobme.png" alt="Ujobme"
+                            <img loading="lazy" decoding="async" src="./image/ujobme.png" alt="Ujobme"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -490,13 +480,13 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/70">UI/UX / Job platform
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/70">UI/UX / Job platform
                         </span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">Ujobme
                     </h3>
                     <div class="pt-2">
                         <a href="./coming_soon.html" target="_blank"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -510,7 +500,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./case_study_sleek.html" class="block" title="View Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="./image/sleek.png" alt="ScentVault Mobile Companion"
+                            <img loading="lazy" decoding="async" src="./image/sleek.png" alt="ScentVault Mobile Companion"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -523,13 +513,13 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/80">UI/UX /
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/80">UI/UX /
                         E-Commerce</span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">Sleek 
                         </h3>
                     <div class="pt-2">
                         <a href="./coming_soon.html" target="_blank"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -543,7 +533,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./case_study_fashion.html" class="block" title="View Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="./image/fashion.png" alt="Fashion Retail UI"
+                            <img loading="lazy" decoding="async" src="./image/fashion.png" alt="Fashion Retail UI"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -556,13 +546,13 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/80">UI/UX /
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/80">UI/UX /
                         Fashion</span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">Fashion Retail
                         UI</h3>
                     <div class="pt-2">
                       <a href="./coming_soon.html" target="_blank"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -575,7 +565,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./case_study_icecream.html" class="block" title="View Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="./image/icey.png" alt="Ice cream Shop UI"
+                            <img loading="lazy" decoding="async" src="./image/icey.png" alt="Ice cream Shop UI"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -588,13 +578,13 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/80">UI/UX /
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/80">UI/UX /
                         E-Commerce</span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">Ice cream Shop
                         </h3>
                     <div class="pt-2">
                         <a href="./coming_soon.html" target="_blank"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -607,7 +597,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./coming_soon.html" class="block" title="View Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="./image/chatp.png" alt="PayFlow Dashboard UI"
+                            <img loading="lazy" decoding="async" src="./image/chatp.png" alt="PayFlow Dashboard UI"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -620,13 +610,13 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/80">UI/UX /
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/80">UI/UX /
                         Chat App </span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">ChatP
                         UI</h3>
                     <div class="pt-2">
                       <a href="./coming_soon.html" target="_blank"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -639,7 +629,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./case_study_pmc.html" class="block" title="View Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="./image/pmc.png" alt="Personal Gadgets Site"
+                            <img loading="lazy" decoding="async" src="./image/pmc.png" alt="Personal Gadgets Site"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -652,13 +642,13 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/80">Frontend /
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/80">Frontend /
                         Healthcare</span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">PMC 
                         </h3>
                     <div class="pt-2">
                          <a href="https://acetekh.github.io/pmc/" target="_blank"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -673,7 +663,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./coming_soon.html" class="block" title="View Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="./image/authentication.png" alt="PayFlow Dashboard UI"
+                            <img loading="lazy" decoding="async" src="./image/authentication.png" alt="PayFlow Dashboard UI"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -686,13 +676,13 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/80">UI/UX /
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/80">UI/UX /
                         Authentication</span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">Authentication Login
                         UI</h3>
                     <div class="pt-2">
                       <a href="./coming_soon.html" target="_blank"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -706,7 +696,7 @@
                 <div class="lg:col-span-7 relative group [perspective:900px]" data-role="media">
                     <a href="./coming_soon.html" class="block" title="View Case Study">
                         <div class="tilt-card relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-                            <img src="./image/living.png" alt="Personal Gadgets Site"
+                            <img loading="lazy" decoding="async" src="./image/living.png" alt="Personal Gadgets Site"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                             <div
                                 class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -719,13 +709,13 @@
                     </a>
                 </div>
                 <div class="lg:col-span-5 space-y-4 lg:px-4" data-role="text">
-                    <span class="text-xs font-mono font-semibold tracking-wider text-[#0adee5]/80">Frontend /
+                    <span class="text-xs font-mono font-semibold tracking-wider text-[#e75681]/80">Frontend /
                         Interior decor</span>
                     <h3 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">Crestone Living
                         </h3>
                     <div class="pt-2">
                          <a href="https://acetekh.github.io/Living/" target="_blank"
-                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#0adee5]/70 text-white hover:text-[#0adee5]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
+                            class="project-link w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-[#e75681]/70 text-white hover:text-[#e75681]/70 flex items-center justify-center transition-all duration-300 hover:scale-105">
                             <iconify-icon icon="lucide:arrow-up-right" class="text-xl"></iconify-icon>
                         </a>
                     </div>
@@ -757,7 +747,7 @@
                     <span class="text-[10px] font-mono tracking-[0.15em] uppercase text-white font-semibold flex items-center gap-2">
                         Back to Top
                         <iconify-icon icon="lucide:arrow-up"
-                            class="text-sm text-[#0adee5] group-hover:-translate-y-0.5 transition-transform duration-300"></iconify-icon>
+                            class="text-sm text-[#e75681] group-hover:-translate-y-0.5 transition-transform duration-300"></iconify-icon>
                     </span>
                 </button>
             </div>
@@ -768,7 +758,7 @@
   <div class="fixed bottom-[95px] right-6 z-50">
     <div id="speak-to-me-container"
         class="group flex items-center gap-3 px-5 py-3 bg-neutral-900/90 backdrop-blur-md border border-white/10 rounded-full shadow-2xl transition-all duration-300 cursor-pointer select-none">
-        <span class="w-2 h-2 rounded-full bg-[#0adee5] animate-pulse"></span>
+        <span class="w-2 h-2 rounded-full bg-[#e75681] animate-pulse"></span>
         <span class="text-xs font-mono uppercase tracking-wider text-white font-medium">Speak to me</span>
 
         <!-- Expanded Actions (Controlled via Hover on Desktop & Click on Mobile/All screens) -->
@@ -791,13 +781,13 @@
         class="fixed bottom-6 right-6 z-50 max-w-xs md:max-w-sm bg-neutral-900/90 backdrop-blur-md rounded-2xl p-3 px-4 flex items-center gap-3 border border-white/10 shadow-2xl transition-all duration-300 pointer-events-none">
         <!-- Glowing AI Pulse Icon -->
         <div class="relative flex items-center justify-center flex-shrink-0">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#0adee5]/70"></span>
-            <span class="absolute w-4 h-4 rounded-full bg-[#0adee5]/70 animate-ping"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#e75681]/70"></span>
+            <span class="absolute w-4 h-4 rounded-full bg-[#e75681]/70 animate-ping"></span>
         </div>
 
         <!-- AI Message Text -->
         <p id="ai-message" class="text-xs text-neutral-300 font-medium leading-relaxed transition-opacity duration-300">
-            <span class="text-[#0adee5] font-semibold">Ace Hint:</span> Welcome to my projects archive! Explore my
+            <span class="text-[#e75681] font-semibold">Ace Hint:</span> Welcome to my projects archive! Explore my
             latest work below.
         </p>
     </div>
@@ -971,21 +961,21 @@ if (speakContainer && speakActions) {
 
             // Initial welcome sequence sequence
             setTimeout(() => {
-                setAIMessage('<span class="text-[#0adee5] font-semibold">ACE Assistant:</span> Click to view case study or the live link arrow on any project card.');
+                setAIMessage('<span class="text-[#e75681] font-semibold">ACE Assistant:</span> Click to view case study or the live link arrow on any project card.');
             }, 4500);
 
             setTimeout(() => {
-                setAIMessage('<span class="text-[#0adee5] font-semibold">ACE Assistant:</span> Click ACETEKH in the top left anytime to head back home.');
+                setAIMessage('<span class="text-[#e75681] font-semibold">ACE Assistant:</span> Click ACETEKH in the top left anytime to head back home.');
             }, 9500);
 
             // Contextual Event Listeners for Hover Interactions
             const logoLink = document.getElementById('logo-link');
             if (logoLink) {
                 logoLink.addEventListener('mouseenter', () => {
-                    setAIMessage('<span class="text-[#0adee5] font-semibold">Navigation:</span> Click to return to the homepage');
+                    setAIMessage('<span class="text-[#e75681] font-semibold">Navigation:</span> Click to return to the homepage');
                 });
                 logoLink.addEventListener('mouseleave', () => {
-                    setAIMessage('<span class="text-[#0adee5] font-semibold">ACE Assistant:</span> Explore frontend, UI/UX & mobile builds');
+                    setAIMessage('<span class="text-[#e75681] font-semibold">ACE Assistant:</span> Explore frontend, UI/UX & mobile builds');
                 });
             }
 
@@ -993,20 +983,20 @@ if (speakContainer && speakActions) {
             filterButtons.forEach(btn => {
                 btn.addEventListener('mouseenter', () => {
                     const categoryName = btn.textContent.trim();
-                    setAIMessage(`<span class="text-[#0adee5] font-semibold">Filter:</span> View only ${categoryName} projects`);
+                    setAIMessage(`<span class="text-[#e75681] font-semibold">Filter:</span> View only ${categoryName} projects`);
                 });
                 btn.addEventListener('mouseleave', () => {
-                    setAIMessage('<span class="text-[#0adee5] font-semibold">ACE Assistant:</span> Explore frontend, UI/UX & mobile builds');
+                    setAIMessage('<span class="text-[#e75681] font-semibold">ACE Assistant:</span> Explore frontend, UI/UX & mobile builds');
                 });
             });
 
             const projectLinks = document.querySelectorAll('.project-link');
             projectLinks.forEach(link => {
                 link.addEventListener('mouseenter', () => {
-                    setAIMessage('<span class="text-[#0adee5] font-semibold">Live Link:</span> Click to open the live deployment');
+                    setAIMessage('<span class="text-[#e75681] font-semibold">Live Link:</span> Click to open the live deployment');
                 });
                 link.addEventListener('mouseleave', () => {
-                    setAIMessage('<span class="text-[#0adee5] font-semibold">ACE Assistant:</span> Explore frontend, UI/UX & mobile builds');
+                    setAIMessage('<span class="text-[#e75681] font-semibold">ACE Assistant:</span> Explore frontend, UI/UX & mobile builds');
                 });
             });
         });
@@ -1015,13 +1005,13 @@ if (speakContainer && speakActions) {
         projectLinks.forEach((link, index) => {
             link.addEventListener('mouseenter', () => {
                 if (index === 0) {
-                    setAIMessage('<span class="text-[#0adee5] font-semibold">Case Study:</span> Click to view the Ace Real Estate case study');
+                    setAIMessage('<span class="text-[#e75681] font-semibold">Case Study:</span> Click to view the Ace Real Estate case study');
                 } else {
-                    setAIMessage('<span class="text-[#0adee5] font-semibold">Live Link:</span> Click to open live deployment');
+                    setAIMessage('<span class="text-[#e75681] font-semibold">Live Link:</span> Click to open live deployment');
                 }
             });
             link.addEventListener('mouseleave', () => {
-                setAIMessage('<span class="text-[#0adee5] font-semibold">ACE Assistant:</span> Explore frontend, UI/UX & mobile builds');
+                setAIMessage('<span class="text-[#e75681] font-semibold">ACE Assistant:</span> Explore frontend, UI/UX & mobile builds');
             });
         });
     </script>
