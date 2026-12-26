@@ -1,0 +1,112 @@
+/* Page-specific rules ported from the legacy home.html <style> block.
+   Unlayered on purpose: these must win over Tailwind utilities, as they did in the legacy page. */
+
+/* 3D flip card utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Flips only when toggled via click/tap */
+.card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* Cursor-following badge */
+.floating-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    transform 0.05s linear;
+  will-change: transform, opacity;
+  z-index: 30;
+}
+
+.group:hover .floating-badge {
+  opacity: 1;
+}
+
+/* Testimonial marquee */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 35s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 35s linear infinite;
+}
+
+/* Pause scroll when hovering over testimonials */
+.marquee-container:hover .animate-marquee-left,
+.marquee-container:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* FAQ accordion. The legacy markup also carried `transition-all duration-300 ease-in-out`,
+   which is what actually applied there, so that timing is used here. */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-item.active .faq-answer {
+  max-height: 200px;
+}
+
+.faq-item.active .faq-chevron {
+  transform: rotate(180deg);
+  color: #e75681;
+}
+
+/* Gentle floating animation for the About section skill pills */
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--rot, 0deg));
+  }
+}
+
+.floating-pill {
+  animation: gentle-float 6s ease-in-out infinite;
+}

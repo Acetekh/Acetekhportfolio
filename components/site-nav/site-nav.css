@@ -1,0 +1,295 @@
+/* =========================================================================
+   SiteNav: floating white-glass pill that melts (gooey) into a MacBook notch.
+
+   Layers (bottom -> top), all centred on the same geometry:
+     .nav-glass    frosted backdrop blur, follows the body shape
+     .nav-goo      SVG goo filter over two white blobs:
+                     .nav-blob--body    the pill / notch itself
+                     .nav-blob--anchor  sits above the viewport; when the body
+                                        rises into it, the filter fuses them and
+                                        forms the concave "ears" of the notch
+     .nav-content  logo, socials, clock (crisp, unfiltered)
+
+   State lives on [data-state="pill" | "notch"] (set by SiteNav.tsx on scroll).
+   Transitions are defined on the DESTINATION state, so each direction can be
+   choreographed: to notch = shrink, then rise with overshoot; back = drop,
+   then stretch out.
+   ========================================================================= */
+
+.site-nav {
+  /* Geometry: pill */
+  --pill-w: min(1240px, calc(100vw - 24px));
+  --pill-h: 60px;
+  --pill-top: 12px;
+  /* Geometry: notch */
+  --notch-w: min(400px, calc(100vw - 48px));
+  --notch-h: 46px;
+  --notch-r: 22px;
+
+  --spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* The goo layer extends above the viewport so the anchor blob has room */
+  --goo-pad: 48px;
+
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: calc(var(--pill-top) + var(--pill-h) + 16px);
+  z-index: 50;
+  pointer-events: none; /* only the shape itself is interactive */
+}
+
+@media (min-width: 640px) {
+  .site-nav {
+    --pill-w: min(1240px, calc(100vw - 48px));
+    --pill-top: 16px;
+  }
+}
+
+/* Shared geometry for body, glass and content */
+.site-nav .nav-shape {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--pill-w);
+  height: var(--pill-h);
+  top: var(--pill-top);
+  border-radius: calc(var(--pill-h) / 2);
+}
+
+/* ---------- Goo layer ---------- */
+.site-nav .nav-goo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-1 * var(--goo-pad));
+  height: calc(var(--goo-pad) + var(--pill-top) + var(--pill-h) + 32px);
+  filter: url(#nav-goo);
+}
+
+.site-nav .nav-goo .nav-shape {
+  top: calc(var(--goo-pad) + var(--pill-top));
+}
+
+.site-nav .nav-blob {
+  background: #ffffff;
+}
+
+.site-nav .nav-blob--anchor {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--notch-w) * 0.6);
+  height: 20px;
+  top: -24px; /* parked well above the viewport */
+  border-radius: 0 0 20px 20px;
+}
+
+/* ---------- Glass layer ---------- */
+.site-nav .nav-glass {
+  backdrop-filter: blur(16px) saturate(160%);
+  /* Shadow only: an edge ring here would not follow the goo's rounded outline */
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Content layer ---------- */
+.site-nav .nav-content {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px 0 18px;
+  color: #18181b;
+}
+
+@media (min-width: 640px) {
+  .site-nav .nav-content {
+    padding: 0 22px 0 26px;
+  }
+}
+
+.site-nav .nav-brand {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-nav .nav-brand img {
+  width: 30px;
+  height: auto;
+  transition:
+    width 0.45s var(--ease-out),
+    transform 0.3s ease;
+}
+
+.site-nav .nav-brand:hover img {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.site-nav .nav-socials {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(24, 24, 27, 0.05);
+  border: 1px solid rgba(24, 24, 27, 0.08);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    padding 0.45s var(--ease-out);
+}
+
+@media (min-width: 640px) {
+  .site-nav .nav-socials {
+    gap: 16px;
+    padding: 7px 16px;
+  }
+}
+
+.site-nav .nav-socials a {
+  display: flex;
+  color: #71717a;
+  font-size: 13px;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .site-nav .nav-socials a {
+    font-size: 15px;
+  }
+}
+
+.site-nav .nav-socials a:hover {
+  color: var(--color-brand);
+  transform: translateY(-1px);
+}
+
+.site-nav .nav-meta {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #52525b;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .site-nav .nav-meta {
+    font-size: 12px;
+    gap: 8px;
+  }
+}
+
+.site-nav .nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-brand);
+  animation: nav-pulse 2s ease-in-out infinite;
+}
+
+.site-nav .nav-city {
+  display: inline-block;
+  max-width: 90px;
+  overflow: hidden;
+  transition:
+    max-width 0.45s var(--ease-out),
+    opacity 0.25s ease;
+}
+
+.site-nav a:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@keyframes nav-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* =================== Transitions per destination =================== */
+
+/* -> PILL: drop down first, then stretch out with a springy overshoot */
+.site-nav[data-state="pill"] .nav-shape {
+  transition:
+    top 0.38s var(--ease-out) 0s,
+    height 0.38s var(--ease-out) 0s,
+    border-radius 0.38s var(--ease-out) 0s,
+    width 0.6s var(--spring) 0.12s;
+}
+
+.site-nav[data-state="pill"] .nav-blob--anchor {
+  /* Lets go late, so a liquid neck stretches before it snaps */
+  transition:
+    top 0.45s cubic-bezier(0.6, 0, 0.4, 1) 0.14s,
+    width 0.3s var(--ease-out) 0.14s;
+}
+
+/* -> NOTCH: shrink first, then rise into the top edge (overshoots slightly
+   upward, hidden above the viewport) while the anchor drips down to meet it */
+.site-nav[data-state="notch"] .nav-shape {
+  width: var(--notch-w);
+  height: var(--notch-h);
+  top: 0;
+  border-radius: 0 0 var(--notch-r) var(--notch-r);
+  transition:
+    width 0.45s var(--ease-out) 0s,
+    border-radius 0.45s var(--ease-out) 0.1s,
+    height 0.45s var(--ease-out) 0.15s,
+    top 0.55s var(--spring) 0.15s;
+}
+
+.site-nav[data-state="notch"] .nav-goo .nav-shape {
+  top: var(--goo-pad);
+}
+
+.site-nav[data-state="notch"] .nav-blob--anchor {
+  /* Wider than the notch so the filter grows concave ears at its corners */
+  width: calc(var(--notch-w) + 44px);
+  top: calc(var(--goo-pad) - 22px);
+  /* Drips down early with a bouncy overshoot to grab the rising body */
+  transition:
+    top 0.6s cubic-bezier(0.3, 1.9, 0.6, 1) 0.1s,
+    width 0.5s var(--ease-out) 0.1s;
+}
+
+.site-nav[data-state="notch"] .nav-content {
+  padding: 0 18px;
+}
+
+.site-nav[data-state="notch"] .nav-brand img {
+  width: 24px;
+}
+
+.site-nav[data-state="notch"] .nav-socials {
+  background: transparent;
+  border-color: transparent;
+  padding: 0;
+}
+
+.site-nav[data-state="notch"] .nav-city {
+  max-width: 0;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav *,
+  .site-nav[data-state] .nav-shape,
+  .site-nav[data-state] .nav-blob--anchor {
+    transition: none !important;
+    animation: none !important;
+  }
+}

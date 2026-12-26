@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* ============ Brand tokens ============
+   Use as Tailwind classes: bg-brand, text-brand-tint, border-brand-tint/30, bg-ink ...
+   brand      #66001f  deep maroon: filled surfaces (buttons, chips) with white text
+   brand-tint #e75681  readable rose: text, icons, thin borders, dots on dark bg
+*/
+@theme {
+  --color-brand: #66001f;
+  --color-brand-hover: #80002a;
+  --color-brand-tint: #e75681;
+  --color-ink: #070707;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: #ffffff;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #ffffff;
+}
+
+/* ============ Shared utilities (used on several pages) ============ */
+
+.glass-card {
+  background: rgba(18, 18, 18, 0.75);
+  backdrop-filter: blur(16px);
+}
+
+/* Scroll reveal: <Reveal> adds .is-visible when the element enters the viewport */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
