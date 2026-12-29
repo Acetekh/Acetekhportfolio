@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 const services = [
   { value: "frontend", label: "Frontend Dev" },
-  { value: "mobile", label: "Flutter App" },
+  { value: "mobile", label: "Mobile App" },
   { value: "uiux", label: "UI/UX Design" },
   { value: "database", label: "Database" },
 ];

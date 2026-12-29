@@ -81,14 +81,20 @@
 
 /* FAQ accordion. The legacy markup also carried `transition-all duration-300 ease-in-out`,
    which is what actually applied there, so that timing is used here. */
+/* Grid-rows trick: animates to the answer's real height, so long answers never get clipped */
 .faq-answer {
-  max-height: 0;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-answer > * {
   overflow: hidden;
-  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 0;
 }
 
 .faq-item.active .faq-answer {
-  max-height: 200px;
+  grid-template-rows: 1fr;
 }
 
 .faq-item.active .faq-chevron {
@@ -109,4 +115,395 @@
 
 .floating-pill {
   animation: gentle-float 6s ease-in-out infinite;
+}
+
+/* ---------- FAQ hand drop (states set by FaqList via data-faq) ---------- */
+
+/* Drop timing: when the first card leaves, time between cards, how long each fall takes */
+.faq-drop {
+  --faq-start: 1000ms;
+  --faq-gap: 420ms;
+  --faq-fall: 1700ms;
+}
+
+.faq-drop[data-faq="armed"] .faq-hand {
+  opacity: 0;
+  transform: translate(55%, -12%) rotate(-6deg);
+}
+
+.faq-drop[data-faq="armed"] .faq-card {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.faq-drop[data-faq="drop"] .faq-hand {
+  animation: faq-hand-in 1100ms cubic-bezier(0.22, 0.8, 0.3, 1.04) both;
+}
+
+/* one little release dip per card, starting when the first card leaves */
+.faq-drop[data-faq="drop"] .faq-hand-dip {
+  transform-origin: 80% 10%;
+  animation: faq-hand-dip var(--faq-gap) ease-in-out var(--faq-start) var(--n) both;
+}
+
+.faq-drop[data-faq="drop"] .faq-hand-float {
+  animation: faq-hand-float 6s ease-in-out calc(var(--faq-start) + var(--n) * var(--faq-gap)) infinite;
+}
+
+.faq-drop[data-faq="drop"] .faq-card {
+  animation: faq-fall var(--faq-fall) linear calc(var(--faq-start) + var(--i) * var(--faq-gap)) both;
+}
+
+@keyframes faq-hand-in {
+  from {
+    opacity: 0;
+    transform: translate(55%, -12%) rotate(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes faq-hand-dip {
+  50% {
+    transform: rotate(-3deg) translateY(6px);
+  }
+}
+
+@keyframes faq-hand-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+/* Leaves the pinch small and tilted, drifts down and settles softly into place */
+@keyframes faq-fall {
+  0% {
+    opacity: 0;
+    transform: translate(var(--fx, 0px), var(--fy, -80px)) rotate(var(--r)) scale(var(--s, 0.55));
+    animation-timing-function: ease-out;
+  }
+  12% {
+    opacity: 1;
+    transform: translate(var(--fx, 0px), calc(var(--fy, -80px) + 10px)) rotate(var(--r)) scale(var(--s, 0.55));
+    animation-timing-function: cubic-bezier(0.45, 0, 0.6, 1);
+  }
+  80% {
+    transform: translate(0, 4px) rotate(calc(var(--r) * -0.15)) scale(1);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-drop .faq-hand,
+  .faq-drop .faq-hand-dip,
+  .faq-drop .faq-hand-float,
+  .faq-drop .faq-card {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ---------- FAQ white background preview (class on the section in Faq.tsx) ---------- */
+
+/* Full width white band, edge to edge of the screen. The spread shadow paints the white out
+   sideways and the section's clip-path (inset 0 -100vmax) trims it top and bottom. Works in Safari. */
+.faq-light {
+  background: #fff;
+  box-shadow: 0 0 0 100vmax #fff;
+}
+
+.faq-light .text-white {
+  color: #0a0a0a;
+}
+
+.faq-light .text-neutral-400 {
+  color: #525252;
+}
+
+.faq-light .faq-card {
+  background: #f5f5f5;
+  border-color: rgb(0 0 0 / 0.08);
+  backdrop-filter: none;
+}
+
+.faq-light .faq-card:hover {
+  border-color: #a3a3a3;
+}
+
+/* 3D pile: grab cursor over a toy, grabbing while dragging (classes set by pile.ts) */
+.faq-pile.hot {
+  cursor: grab;
+}
+.faq-pile.held {
+  cursor: grabbing;
+}
+
+/* ---------- Stack: web + glossy tiles ---------- */
+
+/* Full-bleed white band; the section's clip-path keeps it from bleeding up or down */
+.stack-white {
+  background: #fff;
+  box-shadow: 0 0 0 100vmax #fff;
+}
+
+/* Animated every scroll frame: keep them on their own layers so nothing else repaints */
+.stack-pop,
+.stack-hand {
+  will-change: transform, opacity;
+}
+
+/* Tile pop-in, driven by --t (0 to 1) from scroll. Defaults to the resting state. */
+.stack-pop {
+  opacity: var(--t, 1);
+  transform: translate(calc((1 - var(--t, 1)) * var(--dx, 0px)), calc((1 - var(--t, 1)) * var(--dy, 0px)))
+    scale(calc(0.55 + 0.45 * var(--t, 1))) rotate(var(--rot, 0deg));
+}
+
+/* Glossy app-icon tile built from a single base colour (--bg) */
+.gloss {
+  --bg: #151515;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 26%;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 30% 0%, rgb(255 255 255 / 0.26), transparent 55%),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--bg) 80%, white) 0%,
+      var(--bg) 45%,
+      color-mix(in srgb, var(--bg) 70%, black) 100%
+    );
+  box-shadow:
+    inset 0 2px 1px rgb(255 255 255 / 0.35),
+    inset 0 -8px 14px rgb(0 0 0 / 0.35),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    0 7px 0 color-mix(in srgb, var(--bg) 55%, black),
+    0 22px 30px -12px rgb(0 0 0 / 0.45);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Sheen across the top half */
+.gloss::after {
+  content: "";
+  position: absolute;
+  inset: 4% 8% auto;
+  height: 42%;
+  border-radius: 40% 40% 50% 50% / 30% 30% 70% 70%;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0));
+  pointer-events: none;
+}
+
+.gloss-back {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 13%;
+}
+
+.gloss-icon {
+  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.25)) drop-shadow(0 6px 6px rgb(0 0 0 / 0.35));
+}
+
+/* Staggered tile columns. `top` (not transform) so offsetTop, which the web is measured from, sees it. */
+.stack-cluster > * {
+  position: relative;
+}
+.stack-cluster > :nth-child(3n + 2) {
+  top: calc(var(--tile) * 0.35);
+}
+@media (min-width: 768px) {
+  .stack-cluster > :nth-child(3n + 2) {
+    top: 0;
+  }
+  .stack-cluster > :nth-child(even) {
+    top: calc(var(--tile) * 0.6);
+  }
+}
+
+/* Safari can show the back face through the front when face children get their own layers,
+   so each face also switches visibility halfway through the 700ms flip. */
+.card-inner .gloss-front,
+.card-inner .gloss-back {
+  transition: visibility 0s linear 0.35s;
+}
+.card-inner .gloss-back,
+.card-inner.is-flipped .gloss-front {
+  visibility: hidden;
+}
+.card-inner.is-flipped .gloss-back {
+  visibility: visible;
+}
+
+/* Stack hand: slides in from the left edge (--hs) and swaps poses (--o1..3).
+   Defaults show the finished state: in place, shooting pose. */
+/* Phones: tilted so it reaches in from the top left and fires down onto the tiles */
+.stack-hand {
+  transform: translate(calc((1 - var(--hs, 1)) * -80%), calc((1 - var(--hs, 1)) * -80%)) rotate(var(--hand-tilt, 0deg));
+}
+@media (min-width: 768px) {
+  .stack-hand {
+    transform: translateX(calc((1 - var(--hs, 1)) * -105%));
+  }
+}
+.stack-pose-1 {
+  opacity: var(--o1, 0);
+}
+.stack-pose-2 {
+  opacity: var(--o2, 0);
+}
+.stack-pose-3 {
+  opacity: var(--o3, 1);
+}
+
+/* ---------- Bottom dock: glossy capsules joined by gooey necks ---------- */
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 50;
+  width: var(--w);
+  height: var(--h);
+  transform: translateX(-50%);
+  transition: width 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 640px) {
+  .dock {
+    bottom: 24px;
+  }
+}
+
+.dock-measure {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.dock-measure span {
+  position: absolute;
+}
+
+.dock-tilt {
+  position: absolute;
+  inset: 0;
+}
+
+/* Every layer shares the same capsule geometry and moves with the same spring */
+.dock-blob,
+.dock-logo,
+.dock-tabs,
+.dock-say,
+.dock-tab {
+  position: absolute;
+  top: 0;
+  border-radius: 999px;
+  transition:
+    left 0.45s cubic-bezier(0.34, 1.4, 0.64, 1),
+    width 0.45s cubic-bezier(0.34, 1.4, 0.64, 1),
+    color 0.25s ease;
+}
+
+/* Solid glossy white like the reference: even a few percent of see-through let page text bleed
+   into the labels. The soft shadow follows the gooey outline and keeps the dock visible on white. */
+.dock-goo {
+  position: absolute;
+  inset: -20px -12px;
+  filter: url(#dock-goo) drop-shadow(0 8px 18px rgb(0 0 0 / 0.16));
+  pointer-events: none;
+}
+.dock-goo .dock-blob {
+  top: 20px;
+  margin-left: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f1f3 100%);
+}
+
+.dock-drops {
+  position: absolute;
+  inset: -56px -16px -12px;
+  filter: url(#dock-drop-goo);
+  pointer-events: none;
+}
+.dock-drops .dock-drop {
+  position: absolute;
+  margin: 56px 0 0 16px;
+  border-radius: 999px;
+}
+
+.dock-logo,
+.dock-say {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dock-say {
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* Say hi has its own colour, like the tabs */
+.dock-say-pill {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #66001f; /* brand burgundy */
+  color: #ffffff;
+  transition: transform 0.3s cubic-bezier(0.34, 1.6, 0.64, 1);
+}
+.dock-say:hover .dock-say-pill {
+  transform: scale(1.05);
+}
+.dock-say:active .dock-say-pill {
+  transform: scale(0.95);
+}
+
+.dock-tabs {
+  touch-action: none;
+}
+.dock-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+}
+.dock-label {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  transition:
+    opacity 0.25s ease 0.12s,
+    max-width 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.dock a:focus-visible,
+.dock button:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock,
+  .dock * {
+    transition: none !important;
+  }
 }

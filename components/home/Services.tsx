@@ -34,8 +34,8 @@ export default function Services() {
             </div>
             <h3 className="text-2xl font-bold text-white mb-3">Mobile App Development</h3>
             <p className="text-neutral-300 text-sm leading-relaxed">
-              Crafting high-performance, native-feel cross-platform mobile applications using Flutter and Dart with
-              reactive state management and fluid animations.
+              Mobile apps for iPhone and Android built with React Native. Fast, smooth and they feel at home on
+              both.
             </p>
           </div>
         </Reveal>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const skills = ["FRONTEND DEV", "UI/UX DESIGNER", "FLUTTER DEV"];
+const skills = ["FRONTEND DEV", "UI/UX DESIGNER", "REACT NATIVE DEV"];
 
 // out: fade up and away; below: parked under the line (invisible); in: settled
 type Phase = "in" | "out" | "below";
@@ -37,7 +37,7 @@ export default function RotatingSkill() {
 
   return (
     <span
-      className={`text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter uppercase text-white transition-all duration-500 block ${phaseClass[phase]}`}
+      className={`text-4xl sm:text-6xl md:text-7xl lg:text-8xl whitespace-nowrap font-black tracking-tighter uppercase text-white transition-all duration-500 block ${phaseClass[phase]}`}
     >
       {skills[index]}
     </span>

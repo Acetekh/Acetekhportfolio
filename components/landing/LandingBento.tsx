@@ -138,21 +138,20 @@ export default function LandingBento() {
         <div
           data-title="Hello 🙂"
           data-hint-label="Profile"
-          data-hint="Frontend, UI/UX & Flutter engineer"
+          data-hint="Frontend, UI/UX & React Native engineer"
           onMouseEnter={() => updateTitle("Hello 🙂")}
           className="glass-card bento-item col-span-12 sm:col-span-6 md:col-span-3 min-h-[260px] md:h-[320px] rounded-3xl overflow-hidden cursor-pointer relative group"
         >
-          <Image
-            src="/image/acetekh.jpg"
-            alt="Profile"
-            // Intrinsic size (not `fill`): below md the card's height comes from the photo, as in legacy
-            width={1007}
-            height={824}
-            sizes="(min-width: 1240px) 300px, (min-width: 768px) 25vw, (min-width: 640px) 50vw, 100vw"
-            loading="eager"
-            fetchPriority="high"
-            className="w-full h-full object-cover contrast-125 opacity-80 group-hover:scale-105 transition-transform duration-500"
-          />
+          <div className="w-full h-full min-h-[260px] flex items-center justify-center">
+            <Image
+              src="/image/acetekh-logo.png"
+              alt="ACETEKH logo"
+              width={1024}
+              height={974}
+              sizes="130px"
+              className="w-[42%] h-auto group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
         </div>
 
         {/* 5. RIGHT COLUMN (Stack + Resume) */}

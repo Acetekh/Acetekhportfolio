@@ -48,8 +48,8 @@ const rightPills: Pill[] = [
     align: "self-end",
   },
   {
-    label: "Flutter & Dart",
-    icon: "devicon:flutter",
+    label: "React Native",
+    icon: "logos:react",
     chip: "bg-sky-500/20 border-sky-400/30 text-sky-400",
     rot: "-3deg",
     delay: "1.8s",
@@ -70,7 +70,7 @@ const mobileChips = [
   { label: "UI/UX Design", icon: "lucide:layout-template", chip: "bg-brand/60 text-brand-tint", size: "text-xs" },
   { label: "Frontend Dev", icon: "lucide:code-2", chip: "bg-amber-500/20 text-amber-400", size: "text-xs" },
   { label: "Mobile App", icon: "lucide:smartphone", chip: "bg-emerald-500/20 text-emerald-400", size: "text-xs" },
-  { label: "Flutter & Dart", icon: "devicon:flutter", chip: "bg-sky-500/20 text-sky-400", size: "text-base" },
+  { label: "React Native", icon: "logos:react", chip: "bg-sky-500/20 text-sky-400", size: "text-base" },
   { label: "Database Design", icon: "lucide:database", chip: "bg-pink-500/20 text-pink-400", size: "text-xs" },
   { label: "SQL & MongoDB", icon: "lucide:server", chip: "bg-yellow-500/20 text-yellow-400", size: "text-xs" },
 ];
@@ -84,7 +84,7 @@ const focusCards = [
   {
     icon: "lucide:code-2",
     title: "Frontend & Mobile Build",
-    text: "Semantic web components, Tailwind CSS styling, and cross-platform apps built with Flutter & Dart.",
+    text: "Semantic web components, Tailwind CSS styling, and mobile apps built with React Native.",
   },
 ];
 
@@ -143,7 +143,7 @@ export default function About() {
         <p className="mt-6 text-neutral-400 text-base leading-relaxed sm:text-lg/7 max-w-3xl mx-auto pt-2">
           I&apos;m a <strong className="text-white font-medium">Frontend Developer &amp; UI/UX Designer</strong> who
           cares about how things look, feel, and function on screen. I build fast, responsive websites and mobile apps
-          using modern web tools and Flutter.
+          using modern web tools and React Native.
         </p>
         <p className="mt-6 text-neutral-400 text-sm leading-relaxed sm:text-base/6 max-w-2xl mx-auto">
           From drafting wireframes in Figma to writing crisp frontend code and structuring databases, I bring projects

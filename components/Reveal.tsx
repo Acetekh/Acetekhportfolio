@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ElementType, type ComponentPropsWithoutRef } from "react";
+import { useEffect, useRef, useState, type ElementType, type ComponentPropsWithoutRef } from "react";
 
 type Props<T extends ElementType> = {
   as?: T;
@@ -21,6 +21,8 @@ export default function Reveal<T extends ElementType = "div">({
 }: Props<T>) {
   const Tag = (as ?? "div") as ElementType;
   const ref = useRef<HTMLElement>(null);
+  // Kept in state (not classList) so React re-renders that change className don't drop it
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -28,7 +30,7 @@ export default function Reveal<T extends ElementType = "div">({
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          el.classList.add("is-visible");
+          setVisible(true);
           observer.disconnect();
         }
       },
@@ -41,7 +43,7 @@ export default function Reveal<T extends ElementType = "div">({
   return (
     <Tag
       ref={ref}
-      className={`reveal ${className ?? ""}`}
+      className={`reveal${visible ? " is-visible" : ""} ${className ?? ""}`}
       style={{ transitionDelay: delay ? `${delay}ms` : undefined, ...style }}
       {...rest}
     />

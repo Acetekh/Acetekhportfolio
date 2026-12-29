@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { site } from "@/lib/site";
+import BottomBlur from "@/components/BottomBlur";
 import "./globals.css";
 
 const inter = Inter({
@@ -39,8 +40,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable} antialiased`}>
-      <body className="min-h-screen font-sans">{children}</body>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${jetbrains.variable} antialiased`}>
+      <body className="min-h-screen font-sans">
+        {children}
+        <BottomBlur />
+      </body>
     </html>
   );
 }

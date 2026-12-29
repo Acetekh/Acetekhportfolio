@@ -7,6 +7,7 @@ type Particle = { x: number; y: number; dx: number; dy: number; size: number };
 /**
  * Particle constellation, scoped to its positioned parent (the hero section).
  * Dots drift, link up when close, and are pushed away by the cursor.
+ * Only animates while the hero is on screen, so it costs nothing further down the page.
  */
 export default function ParticleCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -88,7 +89,9 @@ export default function ParticleCanvas() {
       }
     };
 
+    let running = false;
     const animate = () => {
+      if (!running) return;
       frame = requestAnimationFrame(animate);
       ctx.clearRect(0, 0, width, height);
       particles.forEach(update);
@@ -114,9 +117,18 @@ export default function ParticleCanvas() {
     window.addEventListener("resize", onResize);
     resize();
     init();
-    animate();
+
+    const io = new IntersectionObserver(([entry]) => {
+      const was = running;
+      running = entry.isIntersecting;
+      if (running && !was) animate();
+      if (!running) cancelAnimationFrame(frame);
+    });
+    io.observe(canvas);
 
     return () => {
+      running = false;
+      io.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseout", onMouseOut);

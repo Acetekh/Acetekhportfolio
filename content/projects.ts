@@ -118,11 +118,11 @@ export const projects: Project[] = [
   },
   {
     title: "Sustainable Living Guide app",
-    label: "Mobile App / Flutter",
+    label: "Mobile App",
     labelTone: 80,
     filter: "mobile",
     image: "/image/guideapp.png",
-    alt: "DartCross Mobile App",
+    alt: "Sustainable Living Guide app",
     href: "/coming-soon",
     linkTitle: "View Case Study",
     liveUrl: "/coming-soon",

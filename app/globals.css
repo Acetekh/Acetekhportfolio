@@ -57,3 +57,46 @@ body {
     transition: none;
   }
 }
+
+/* ---------- Bottom progressive blur (see components/BottomBlur.tsx) ---------- */
+.bottom-blur {
+  position: fixed;
+  inset: auto 0 0 0;
+  height: 96px;
+  z-index: 40; /* under the dock and Ace Hint (z-50) */
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .bottom-blur {
+    height: 120px;
+  }
+}
+.bottom-blur > div {
+  position: absolute;
+  inset: 0;
+}
+.bottom-blur > div:nth-child(1) {
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 40%, transparent 60%);
+}
+.bottom-blur > div:nth-child(2) {
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  mask-image: linear-gradient(to bottom, transparent 20%, #000 40%, #000 60%, transparent 80%);
+}
+.bottom-blur > div:nth-child(3) {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  mask-image: linear-gradient(to bottom, transparent 40%, #000 60%, #000 80%, transparent 100%);
+}
+.bottom-blur > div:nth-child(4) {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  mask-image: linear-gradient(to bottom, transparent 60%, #000 80%);
+}
+.bottom-blur > div:nth-child(5) {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  mask-image: linear-gradient(to bottom, transparent 80%, #000 100%);
+}

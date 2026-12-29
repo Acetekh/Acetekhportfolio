@@ -19,7 +19,7 @@ const steps = [
   },
   {
     step: "03 / Mobile",
-    tool: "Flutter / Dart",
+    tool: "React Native",
     title: "Cross-Platform Mobile Apps",
     text: "Building native-performance mobile applications linked directly to powerful application state and backends.",
   },
