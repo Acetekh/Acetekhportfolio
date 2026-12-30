@@ -62,7 +62,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     const known = caseStudySlugs.join("|");
     return {
-      beforeFiles: [{ source: `/projects/:slug((?!(?:${known})$)[^/]+)`, destination: "/404" }],
+      beforeFiles: [{ source: `/projects/:slug((?!(?:${known})$)[^/]+)`, destination: "/no-such-page" }],
       afterFiles: [],
       fallback: [],
     };
