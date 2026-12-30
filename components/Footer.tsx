@@ -29,7 +29,7 @@ export default function Footer() {
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             data-hint-label="Navigation"
-            data-hint="Jumps back to the top of the page"
+            data-hint="Back to the top"
             className="relative group inline-flex items-center justify-center px-5 py-2.5 bg-white/3 hover:bg-white/8 backdrop-blur-md border border-white/10 transition-all duration-300 cursor-pointer"
           >
             <Brackets size="w-2 h-2" color="border-white/60" hover={false} />

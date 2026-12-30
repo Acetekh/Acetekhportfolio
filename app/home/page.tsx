@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import SiteNav from "@/components/site-nav/SiteNav";
 import Footer from "@/components/Footer";
-import AceHint from "@/components/AceHint";
+import Ace from "@/components/ace/Ace";
 import Hero from "@/components/home/Hero";
 import FeaturedProjects from "@/components/home/FeaturedProjects";
 import About from "@/components/home/About";
@@ -18,12 +18,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/home" },
 };
 
-const defaultHint = { label: "Ace Hint", text: "Explore my work, stack, and get in touch below." };
-const initialHint = { label: "ACE Hint", text: "Welcome! Explore my work, stack, and get in touch below." };
-const timedHints = [
-  { at: 4500, label: "Ace Hint", text: "Scroll down to see projects, my stack, and testimonials." },
-  { at: 9500, label: "Ace Hint", text: "Ready to work together? Hit Hire Me to jump to the contact form." },
-];
+const greeting = "Hey, I'm Ace. Point at anything and I'll tell you what it does.";
+const nudges = [{ at: 16000, text: "Want to work together? Tap Say hi on the dock." }];
 
 export default function HomePage() {
   return (
@@ -44,7 +40,7 @@ export default function HomePage() {
       <Contact />
       <Footer />
 
-      <AceHint defaultHint={defaultHint} initialHint={initialHint} timed={timedHints} aboveDock />
+      <Ace greeting={greeting} nudges={nudges} aboveDock />
       <Dock />
     </div>
   );

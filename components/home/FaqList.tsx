@@ -107,7 +107,7 @@ export default function FaqList() {
               aria-expanded={open}
               onClick={() => setOpenIndex(open ? null : i)}
               data-hint-label="FAQ"
-              data-hint="Tap a question to see the answer"
+              data-hint="Tap a question to open it"
               className="w-full flex items-center justify-between p-5 sm:px-6 sm:py-4 text-left focus:outline-hidden cursor-pointer"
             >
               <span className="text-white font-medium text-sm sm:text-base pr-4">{f.q}</span>

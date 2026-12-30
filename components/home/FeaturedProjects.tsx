@@ -82,7 +82,7 @@ export default function FeaturedProjects() {
                       rel="noopener noreferrer"
                       aria-label={`Open ${p.title} live site`}
                       data-hint-label="Live Link"
-                      data-hint="Click to open the live deployment"
+                      data-hint="Opens the live site"
                       className="w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-brand-tint/70 text-white hover:text-brand-tint/70 flex items-center justify-center transition-all duration-300 hover:scale-105"
                     >
                       <Icon icon="lucide:arrow-up-right" className="text-xl" />
@@ -99,7 +99,7 @@ export default function FeaturedProjects() {
           <Link
             href="/projects"
             data-hint-label="Projects"
-            data-hint="See all my work with category filters"
+            data-hint="See everything, sorted by type"
             className="relative group inline-flex items-center justify-center px-8 py-4 bg-white/3 hover:bg-white/8 backdrop-blur-md border border-white/10 transition-all duration-300"
           >
             <Brackets size="w-3 h-3" color="border-white" offset />

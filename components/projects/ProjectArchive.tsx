@@ -72,7 +72,7 @@ function ProjectRow({
               rel="noopener noreferrer"
               aria-label={`${project.title} live site`}
               data-hint-label="Live Link"
-              data-hint="Click to open the live deployment"
+              data-hint="Opens the live site"
               className={liveLinkClass}
             >
               {arrow}
@@ -82,7 +82,7 @@ function ProjectRow({
               href={project.liveUrl}
               aria-label={`${project.title}: coming soon`}
               data-hint-label="Live Link"
-              data-hint="Click to open the live deployment"
+              data-hint="Opens the live site"
               className={liveLinkClass}
             >
               {arrow}
@@ -177,7 +177,7 @@ export default function ProjectArchive() {
       <div
         className="flex flex-col gap-24"
         data-hint-label="ACE Assistant"
-        data-hint="Explore frontend, UI/UX & mobile builds"
+        data-hint="Filter by frontend, UI/UX or mobile"
       >
         {projects.map((project, i) => {
           const visible = filter === "all" || project.filter === filter;

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import AceHint from "@/components/AceHint";
+import Ace from "@/components/ace/Ace";
 import LandingBento from "@/components/landing/LandingBento";
 import LocationTime from "@/components/landing/LocationTime";
 import PageLoader from "@/components/landing/PageLoader";
@@ -35,7 +35,7 @@ export default function LandingPage() {
 
       <LandingBento />
 
-      <AceHint defaultHint={{ label: "Ace Hint", text: "Hover or click any card" }} />
+      <Ace greeting="Hey, I'm Ace. Point at any card and I'll tell you what's inside." />
     </div>
   );
 }

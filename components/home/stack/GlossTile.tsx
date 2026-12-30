@@ -54,7 +54,7 @@ export default function GlossTile({ tool, flipped, onFlip, className, style, til
           aria-label={`${tool.name}: flip tile`}
           onClick={onFlip}
           data-hint-label="Tip"
-          data-hint="Tap or click any tile to flip it over"
+          data-hint="Tap a tile to flip it"
           className={`card-inner absolute inset-0 transform-style-3d transition-transform duration-700 cursor-pointer ${flipped ? "is-flipped" : ""}`}
         >
           <span className="gloss gloss-front" style={bg}>

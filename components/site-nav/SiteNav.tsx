@@ -75,7 +75,7 @@ export default function SiteNav({ homeHref = "/home" }: { homeHref?: string }) {
 
       <div className="nav-content nav-shape">
         <Link href={homeHref} className="nav-brand" aria-label={`${site.name} home`}
-          data-hint-label="Navigation" data-hint="Click the logo to head back home">
+          data-hint-label="Navigation" data-hint="Back home">
           {/* eslint-disable-next-line @next/next/no-img-element -- tiny logo, width animates */}
           <img src={site.logo} alt="" width={30} height={29} />
         </Link>

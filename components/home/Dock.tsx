@@ -406,7 +406,7 @@ export default function Dock() {
           href="/"
           aria-label={`${site.name} home`}
           data-hint-label="Navigation"
-          data-hint="Click to return to the homepage"
+          data-hint="Back to the start"
           className="dock-logo"
           style={capsule(0, S.h)}
         >

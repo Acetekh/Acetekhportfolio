@@ -45,7 +45,7 @@ function Card({ t, onOpen }: { t: Testimonial; onOpen: (t: Testimonial) => void 
         type="button"
         onClick={() => onOpen(t)}
         data-hint-label="Testimonial"
-        data-hint="Click to read the full review"
+        data-hint="Read the whole review"
         className="mt-3 text-xs font-mono text-brand-tint hover:underline cursor-pointer text-left self-start flex items-center gap-1"
       >
         Read more <Icon icon="lucide:arrow-up-right" className="text-xs" />

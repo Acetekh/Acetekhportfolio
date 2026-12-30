@@ -507,3 +507,134 @@
     transition: none !important;
   }
 }
+
+/* ---------- Contact: receipt printer (components/home/Receipt.tsx) ---------- */
+.receipt-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.printer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 340px;
+  height: 68px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #2c2c33 0%, #18181c 100%);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  animation:
+    printer-in 0.5s cubic-bezier(0.34, 1.5, 0.64, 1) both,
+    printer-buzz 0.09s linear 0.6s 26 alternate;
+}
+.printer-brand {
+  position: absolute;
+  left: 18px;
+  top: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: #a1a1aa;
+}
+/* Status light blinks while printing, then stays on */
+.printer-light {
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9be815;
+  animation: printer-blink 0.3s steps(2, jump-none) 0.6s 8;
+}
+.printer-slot {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 14px;
+  height: 8px;
+  border-radius: 999px;
+  background: #050506;
+  box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.8);
+}
+/* The paper sits behind the printer and feeds out of the slot */
+.paper-window {
+  position: relative;
+  z-index: 1;
+  width: 78%;
+  max-width: 270px;
+  margin-top: -18px;
+  overflow: hidden;
+  padding: 0 2px 6px;
+}
+.paper {
+  background: #fbfbf7;
+  color: #17171c;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 30px 16px 26px;
+  transform: translateY(-100%);
+  animation: paper-print 2.4s steps(20, end) 0.55s forwards;
+  /* torn zigzag bottom edge */
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+}
+.paper-rule {
+  border-top: 1.5px dashed #c4c4c4;
+  margin: 10px 0;
+}
+.paper-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+}
+.receipt-again {
+  opacity: 0;
+  animation: fade-in 0.4s ease 3s forwards;
+}
+
+@keyframes printer-in {
+  from {
+    transform: translateY(-14px) scale(0.96);
+    opacity: 0;
+  }
+}
+@keyframes printer-buzz {
+  from {
+    translate: -0.6px 0;
+  }
+  to {
+    translate: 0.6px 0;
+  }
+}
+@keyframes printer-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes paper-print {
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .printer,
+  .printer-light,
+  .paper,
+  .receipt-again {
+    animation: none;
+  }
+  .paper {
+    transform: none;
+  }
+  .receipt-again {
+    opacity: 1;
+  }
+}

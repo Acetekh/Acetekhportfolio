@@ -61,7 +61,7 @@ export default function LocationTime() {
         type="button"
         onClick={onClick}
         data-hint-label="Location"
-        data-hint="Click to detect your neighborhood"
+        data-hint="Tap and I'll guess your area"
         className="hover:text-white transition-colors cursor-pointer flex items-center gap-1.5 px-2 py-1 rounded-full hover:bg-neutral-800/60 border border-transparent hover:border-neutral-700/50"
         title="Click to detect exact location"
       >

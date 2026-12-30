@@ -89,7 +89,7 @@ export default function LandingBento() {
         className="grid grid-cols-12 gap-4 relative z-20"
         onMouseLeave={() => updateTitle(DEFAULT_TEXT)}
         data-hint-label="AI Assistant"
-        data-hint="Move or click to explore my work"
+        data-hint="Have a look around my work"
       >
         {/* 1. ABOUT CARD */}
         <div
@@ -98,7 +98,7 @@ export default function LandingBento() {
           aria-haspopup="dialog"
           data-title="About"
           data-hint-label="About"
-          data-hint="Click to read about my background"
+          data-hint="A bit about me"
           onMouseEnter={() => updateTitle("About")}
           onClick={() => setAboutOpen(true)}
           onKeyDown={onAboutKey}
@@ -113,7 +113,7 @@ export default function LandingBento() {
           href="/home"
           data-title="Portfolio"
           data-hint-label="Portfolio"
-          data-hint="Click to explore my builds"
+          data-hint="Everything I've built"
           onMouseEnter={() => updateTitle("Portfolio")}
           className={`${cardBase} col-span-12 sm:col-span-6 md:col-span-9 min-h-[200px] md:h-[280px]`}
         >
@@ -126,7 +126,7 @@ export default function LandingBento() {
           href="/home#contact"
           data-title="Contact"
           data-hint-label="Contact"
-          data-hint="Click to send a message"
+          data-hint="Send me a message"
           onMouseEnter={() => updateTitle("Contact")}
           className={`${cardBase} col-span-12 md:col-span-6 min-h-[220px] md:h-[320px]`}
         >
@@ -138,7 +138,7 @@ export default function LandingBento() {
         <div
           data-title="Hello 🙂"
           data-hint-label="Profile"
-          data-hint="Frontend, UI/UX & React Native engineer"
+          data-hint="Hey, that's me"
           onMouseEnter={() => updateTitle("Hello 🙂")}
           className="glass-card bento-item col-span-12 sm:col-span-6 md:col-span-3 min-h-[260px] md:h-[320px] rounded-3xl overflow-hidden cursor-pointer relative group"
         >
@@ -160,7 +160,7 @@ export default function LandingBento() {
           <div
             data-title="Stack"
             data-hint-label="Tech Stack"
-            data-hint="Hover over individual badges to inspect my toolkit"
+            data-hint="Point at a badge to see what I use it for"
             onMouseEnter={() => updateTitle("Stack")}
             className="glass-card bento-item h-[120px] md:h-[150px] rounded-3xl cursor-pointer relative overflow-hidden flex items-center"
           >
@@ -171,7 +171,7 @@ export default function LandingBento() {
           <div
             data-title="Resume"
             data-hint-label="Resume"
-            data-hint="Click to view or download my technical CV"
+            data-hint="View or download my CV"
             onMouseEnter={() => updateTitle("Resume")}
             onClick={onResumeClick}
             className="glass-card bento-item h-[126px] md:h-[154px] rounded-3xl p-6 flex flex-col justify-between cursor-pointer group relative overflow-hidden transition-all duration-300"

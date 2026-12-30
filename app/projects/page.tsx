@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AceHint from "@/components/AceHint";
+import Ace from "@/components/ace/Ace";
 import Footer from "@/components/Footer";
 import ProjectArchive from "@/components/projects/ProjectArchive";
 import SpeakToMe from "@/components/projects/SpeakToMe";
@@ -23,20 +23,9 @@ export default function ProjectsPage() {
 
       <SpeakToMe />
 
-      <AceHint
-        defaultHint={{ label: "Ace Hint", text: "Welcome to my projects archive! Explore my latest work below." }}
-        timed={[
-          {
-            at: 4500,
-            label: "ACE Assistant",
-            text: "Click to view case study or the live link arrow on any project card.",
-          },
-          {
-            at: 9500,
-            label: "ACE Assistant",
-            text: "Click ACETEKH in the top left anytime to head back home.",
-          },
-        ]}
+      <Ace
+        greeting="This is everything I've built. Use the filters to narrow it down."
+        nudges={[{ at: 12000, text: "Tap a card for the full story, or the arrow for the live site." }]}
       />
     </div>
   );

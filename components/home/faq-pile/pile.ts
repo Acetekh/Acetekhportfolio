@@ -298,6 +298,8 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
     { rot: [0, 0.26, 0], body: { fixedRotation: true, material: monMat } },
   );
 
+  await breathe();
+
   /* chunky stands that lift the monitor and the question mark above the pile */
   const knob = (x: number) => mesh(new T.SphereGeometry(0.14, 20, 16), M.yellow, x, 0, 1.02);
   item(
@@ -390,6 +392,8 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
     ], { cap: 1 });
   });
 
+  await breathe();
+
   /* alarm clock showing the visitor's real time: "how long does a project take" */
   const hh = mesh(cap(0.075, 0.42), M.pink);
   const mm = mesh(cap(0.06, 0.68), M.ink);
@@ -430,6 +434,8 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
     [2.3, 0, 0.5],
     { rot: [-0.1, -0.35, 0.12] },
   );
+
+  await breathe();
 
   /* phone with a curly cord: "are you open to new work" */
   const coil: V[] = [];
@@ -475,6 +481,8 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
     [-2.1, 0, 1.2],
     { rot: [0, 0.3, 0] },
   );
+
+  await breathe();
 
   /* mobile: "how do we work together" (web and mobile, start to finish) */
   const ui = cv(300, 600, (g) => {

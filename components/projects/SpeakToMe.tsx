@@ -24,7 +24,7 @@ export default function SpeakToMe() {
   }, [open]);
 
   return (
-    <div className="fixed bottom-[95px] right-6 z-50">
+    <div className="fixed bottom-[150px] sm:bottom-[116px] right-4 sm:right-6 z-50">
       <div
         ref={ref}
         onClick={(e) => {
