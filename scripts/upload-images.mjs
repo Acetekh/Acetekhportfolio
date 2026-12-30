@@ -1,12 +1,12 @@
-// Uploads public/image to Cloudinary under acetekh/, which is where lib/media.ts looks.
+// Uploads images to Cloudinary under acetekh/, which is where lib/media.ts looks.
+// The file name becomes the id, so ~/Downloads/hero.png is served as /image/hero.png.
 // Reads CLOUDINARY_URL from the shell or .env.local. Safe to run again.
-// node scripts/upload-images.mjs [file names]
+// node scripts/upload-images.mjs ~/Downloads/hero.png ~/Downloads/other.png
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync, existsSync } from "node:fs";
-import { join, extname, basename } from "node:path";
+import { readFileSync, existsSync } from "node:fs";
+import { extname, basename } from "node:path";
 
 const FOLDER = "acetekh";
-const DIR = "public/image";
 
 let url = process.env.CLOUDINARY_URL;
 if (!url && existsSync(".env.local")) {
@@ -20,9 +20,11 @@ if (!m) {
 }
 const [, key, secret, cloud] = m;
 
-// pass file names to upload only those
-const only = process.argv.slice(2);
-const files = (only.length ? only : readdirSync(DIR)).filter((f) => /\.(png|jpe?g|webp|gif|avif)$/i.test(f));
+const files = process.argv.slice(2).filter((f) => /\.(png|jpe?g|webp|gif|avif)$/i.test(f));
+if (!files.length) {
+  console.error("Pass the image files to upload");
+  process.exit(1);
+}
 let failed = 0;
 for (const file of files) {
   const public_id = `${FOLDER}/${basename(file, extname(file))}`;
@@ -31,7 +33,7 @@ for (const file of files) {
   const signature = createHash("sha1").update(toSign + secret).digest("hex");
 
   const form = new FormData();
-  form.append("file", new Blob([readFileSync(join(DIR, file))]), file);
+  form.append("file", new Blob([readFileSync(file)]), basename(file));
   form.append("public_id", public_id);
   form.append("overwrite", "true");
   form.append("invalidate", "true");

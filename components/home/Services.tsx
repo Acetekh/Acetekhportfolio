@@ -1,10 +1,10 @@
 import Image from "next/image";
-import type { ComponentType } from "react";
 import Reveal from "@/components/Reveal";
-import { DatabaseDesignIcon, FrontendDevIcon, MobileIcon, UiUxDesignIcon } from "@/components/icons/PillIcons";
 
-const card =
-  "group relative bg-neutral-900/40 backdrop-blur-md border border-white/10 hover:border-neutral-500 rounded-3xl overflow-hidden transition-all duration-500 flex flex-col justify-between";
+const card = "group relative rounded-3xl overflow-hidden flex flex-col justify-end";
+const art =
+  "object-contain transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-2 motion-safe:group-hover:-rotate-2";
+const dark = "text-[#17171c]";
 
 export default function Services() {
   return (
@@ -16,69 +16,68 @@ export default function Services() {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-        {/* Mobile */}
-        <Reveal delay={0} className={`${card} md:row-span-2 min-h-[500px]`}>
-          <div className="absolute inset-0 z-0 overflow-hidden">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <Reveal delay={0} className={`${card} bg-[#ffcb1f] lg:row-span-2 min-h-[540px]`}>
+          {/* stop above the text so the phone never runs into the heading */}
+          <div className="absolute inset-x-0 top-0 bottom-44">
             <Image
-              src="/image/mobileapp.jpg"
-              alt="Mobile App UI Mockup"
+              src="/image/services-bold-mobile-cutout.png"
+              alt="Phone with app screens"
               fill
-              sizes="(min-width: 768px) 33vw, 100vw"
-              className="object-cover object-bottom transition-transform duration-700 group-hover:scale-105"
+              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+              className={`${art} object-top`}
             />
-            <div className="absolute inset-0 bg-linear-to-b from-[#0b0c0e]/90 via-[#0b0c0e]/60 to-transparent" />
           </div>
-          <div className="p-8 z-10 relative">
-            <MobileIcon size={48} className="mb-6" />
-            <h3 className="text-2xl font-bold text-white mb-3">Mobile App Development</h3>
-            <p className="text-neutral-300 text-sm leading-relaxed">
+          <div className={`p-8 relative ${dark}`}>
+            <h3 className="text-2xl font-bold mb-3">Mobile App Development</h3>
+            <p className="text-sm leading-relaxed opacity-80">
               Mobile apps for iPhone and Android built with React Native. Fast, smooth and they feel at home on
               both.
             </p>
           </div>
         </Reveal>
 
-        {/* UI/UX */}
-        <Reveal delay={90} className={`${card} md:col-span-2 min-h-[260px]`}>
-          <div className="absolute inset-0 z-0 overflow-hidden">
-            <Image
-              src="/image/uiuxwireframe.jpg"
-              alt="Figma UI Design"
-              fill
-              sizes="(min-width: 768px) 66vw, 100vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-linear-to-r from-[#0b0c0e]/95 via-[#0b0c0e]/70 to-[#0b0c0e]/20" />
-          </div>
-          <div className="p-8 z-10 relative h-full flex flex-col justify-between max-w-xl">
-            <div>
-              <UiUxDesignIcon size={48} className="mb-6" />
-              <h3 className="text-2xl font-bold text-white mb-2">UI/UX &amp; Interactive Systems</h3>
-              <p className="text-neutral-300 text-sm leading-relaxed">
-                Designing accessible user interfaces, component design systems, and wireframes in Figma before writing a
-                single line of code.
-              </p>
-            </div>
+        <Reveal delay={90} className={`${card} bg-[#ff4f7b] lg:col-span-2 min-h-[420px] lg:min-h-[260px] lg:justify-center`}>
+          {/* the wide image leaves no room for text below lg, so smaller screens get the stacked one */}
+          <Image
+            src="/image/services-bold-uiux-small-cutout.png"
+            alt="Interface wireframe with a cursor"
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className={`${art} object-top lg:hidden`}
+          />
+          <Image
+            src="/image/services-bold-uiux-cutout.png"
+            alt="Interface wireframe with a cursor"
+            fill
+            sizes="66vw"
+            className={`${art} object-right hidden lg:block`}
+          />
+          <div className={`p-8 relative max-w-md ${dark}`}>
+            <h3 className="text-2xl font-bold mb-2">UI/UX &amp; Interactive Systems</h3>
+            <p className="text-sm leading-relaxed opacity-80">
+              Designing accessible user interfaces, component design systems, and wireframes in Figma before writing a
+              single line of code.
+            </p>
           </div>
         </Reveal>
 
-        {/* Frontend */}
         <SmallCard
           delay={180}
-          image="/image/frontend.jpg"
-          alt="Frontend Web Development"
-          Art={FrontendDevIcon}
+          bg="bg-[#3b55f6]"
+          ink="text-white"
+          image="/image/services-bold-frontend-cutout.png"
+          alt="Code window"
           title="Frontend Web Dev"
           text="Building fast, responsive web interfaces using Tailwind CSS and modern DOM structures optimized for user retention."
         />
 
-        {/* Database */}
         <SmallCard
           delay={270}
-          image="/image/database.jpg"
-          alt="Database Node Architecture"
-          Art={DatabaseDesignIcon}
+          bg="bg-[#a6e22e]"
+          ink={dark}
+          image="/image/services-bold-database-cutout.png"
+          alt="Stacked database discs"
           title="Database Architecture"
           text="Designing clean relational and document schemas using MySQL, PostgreSQL, and MongoDB for seamless data persistence."
         />
@@ -87,23 +86,21 @@ export default function Services() {
   );
 }
 
-function SmallCard(props: { delay: number; image: string; alt: string; Art: ComponentType<{ size?: number; className?: string }>; title: string; text: string }) {
+function SmallCard(props: {
+  delay: number;
+  bg: string;
+  ink: string;
+  image: string;
+  alt: string;
+  title: string;
+  text: string;
+}) {
   return (
-    <Reveal delay={props.delay} className={`${card} min-h-[280px]`}>
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <Image
-          src={props.image}
-          alt={props.alt}
-          fill
-          sizes="(min-width: 768px) 33vw, 100vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-110 opacity-60"
-        />
-        <div className="absolute inset-0 bg-linear-to-t from-[#0b0c0e]/95 via-[#0b0c0e]/60 to-transparent" />
-      </div>
-      <div className="p-8 z-10 relative h-full flex flex-col justify-end">
-        <props.Art size={40} className="mb-4" />
-        <h3 className="text-lg font-bold text-white mb-2">{props.title}</h3>
-        <p className="text-neutral-300 text-xs leading-relaxed">{props.text}</p>
+    <Reveal delay={props.delay} className={`${card} ${props.bg} min-h-[320px] lg:min-h-[340px]`}>
+      <Image src={props.image} alt={props.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className={`${art} object-top`} />
+      <div className={`p-8 relative ${props.ink}`}>
+        <h3 className="text-lg font-bold mb-2">{props.title}</h3>
+        <p className="text-xs leading-relaxed opacity-80">{props.text}</p>
       </div>
     </Reveal>
   );
