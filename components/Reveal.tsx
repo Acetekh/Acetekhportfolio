@@ -4,14 +4,11 @@ import { useEffect, useRef, useState, type ElementType, type ComponentPropsWitho
 
 type Props<T extends ElementType> = {
   as?: T;
-  /** Stagger delay in ms (e.g. index * 90 inside a list) */
+  // ms
   delay?: number;
 } & Omit<ComponentPropsWithoutRef<T>, "as">;
 
-/**
- * Fades + slides children up when they scroll into view (styles: .reveal in globals.css).
- * Replaces the legacy `.reveal` + `data-reveal-group` script.
- */
+// fades children up when they scroll into view
 export default function Reveal<T extends ElementType = "div">({
   as,
   delay = 0,
@@ -21,7 +18,7 @@ export default function Reveal<T extends ElementType = "div">({
 }: Props<T>) {
   const Tag = (as ?? "div") as ElementType;
   const ref = useRef<HTMLElement>(null);
-  // Kept in state (not classList) so React re-renders that change className don't drop it
+  // in state so a re-render doesn't wipe the class
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {

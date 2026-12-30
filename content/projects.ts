@@ -1,21 +1,17 @@
-// Projects shown on /projects, in display order (ported from legacy/project.html).
+// Projects on /projects, in display order
 
 export type ProjectFilter = "frontend" | "uiux" | "mobile";
 
 export type Project = {
   title: string;
-  /** Small label above the title, e.g. "Frontend / Real Estate" */
   label: string;
-  /** Legacy used two strengths of the rose label colour */
   labelTone: 70 | 80;
   filter: ProjectFilter;
   image: string;
   alt: string;
-  /** Where the image card goes: a case study route or /coming-soon */
   href: string;
-  /** Tooltip (title attribute) on the image card */
   linkTitle: string;
-  /** Arrow button: external live deployment, or an internal route */
+  // live site or an internal page
   liveUrl: string;
 };
 
@@ -216,7 +212,6 @@ export const projects: Project[] = [
     liveUrl: "/coming-soon",
   },
   {
-    // Duplicate "Crestone Living" entry carried over from legacy as-is
     title: "Crestone Living",
     label: "Frontend / Interior decor",
     labelTone: 80,

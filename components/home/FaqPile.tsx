@@ -5,14 +5,9 @@ import type { Pile } from "./faq-pile/pile";
 import { emitFaq, onFaq } from "./faq-bus";
 import { faqs, idleSay } from "./faq-data";
 
-/**
- * Left side of the FAQ: a pile of 3D toys, one per question, that crash in as the hand drops each card.
- * three.js only loads when the section gets close, so it costs nothing on first load.
- *
- * Desktop: the list sits beside the pile, so each object lands when the hand lets go of its card.
- * Phones and tablets: the pile sits above the list (not on screen at the same time), so it builds itself
- * when it scrolls into view.
- */
+// 3D toy pile next to the FAQ. three.js only loads when the section is close.
+// On desktop toys drop as the hand lets go of each card. On phones the list isn't
+// visible at the same time, so the pile builds itself when it scrolls into view.
 export default function FaqPile() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -29,7 +24,7 @@ export default function FaqPile() {
     const timers: ReturnType<typeof setTimeout>[] = [];
     let selfPlay: IntersectionObserver | null = null;
 
-    // Hand drops that happen before the pile is ready are queued and replayed
+    // drops that happen before the pile loads get replayed
     const offBus = onFaq((e) => {
       if (e.type === "drop" && wide) {
         if (pile) pile.drop(e.i);
@@ -65,7 +60,6 @@ export default function FaqPile() {
           return;
         }
         if (wide) {
-          // The pile holds these until its stands have landed, then lets them in one by one
           pending.splice(0).forEach((i) => pile!.drop(i));
           return;
         }

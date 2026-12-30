@@ -5,13 +5,11 @@ import { Icon } from "@iconify/react";
 import Brackets from "@/components/Brackets";
 import { site } from "@/lib/site";
 
-// Fallback for the prerendered HTML; the real year is read in the browser (Next 16
-// disallows reading the current time during prerender without a Suspense fallback).
+// used in the prerendered html, the browser swaps in the real year
 const BUILD_YEAR = 2026;
 const noopSubscribe = () => () => {};
 
 export default function Footer() {
-  // Server/prerender snapshot = BUILD_YEAR; the browser reads the real year.
   const year = useSyncExternalStore(noopSubscribe, () => new Date().getFullYear(), () => BUILD_YEAR);
 
   return (

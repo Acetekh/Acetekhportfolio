@@ -39,9 +39,8 @@ const metrics = [
 
 const bracket = "absolute w-2 h-2 border-neutral-400 group-hover:border-white transition-colors";
 
-/** "How Work Gets Done" panel opened from the About card. */
 export default function AboutOverlay({ open, onClose }: Props) {
-  // Lock page scroll while open; the cleanup also runs when the route is hidden/unmounted.
+  // lock page scroll while open
   useEffect(() => {
     if (!open) return;
     document.body.style.overflow = "hidden";
@@ -69,7 +68,6 @@ export default function AboutOverlay({ open, onClose }: Props) {
       }`}
     >
       <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#0a0a0a] border border-neutral-800/80 rounded-3xl p-6 md:p-10 shadow-2xl flex flex-col gap-8">
-        {/* Header & Close Button */}
         <div className="flex justify-between items-center border-b border-neutral-800/60 pb-6">
           <div>
             <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
@@ -89,14 +87,13 @@ export default function AboutOverlay({ open, onClose }: Props) {
           </button>
         </div>
 
-        {/* Bio / Introduction */}
         <div className="text-neutral-300 text-sm md:text-base leading-relaxed">
           As a Frontend and Design Engineer, my process bridges raw creative layouts and robust system architecture.
           Every product moves systematically from initial concept to high-performance execution, built for speed and
           complete client satisfaction.
         </div>
 
-        {/* Process Pipeline Grid */}
+        {/* Process */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {steps.map((s) => (
             <div
@@ -115,7 +112,6 @@ export default function AboutOverlay({ open, onClose }: Props) {
           ))}
         </div>
 
-        {/* Speed & Client Satisfaction */}
         <div className="border border-white/10 rounded-2xl p-6 bg-linear-to-br from-white/[0.03] to-transparent flex flex-col gap-4">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-brand-tint animate-pulse" />
@@ -133,7 +129,6 @@ export default function AboutOverlay({ open, onClose }: Props) {
           </div>
         </div>
 
-        {/* Footer CTA */}
         <div className="border-t border-neutral-800/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <span className="text-xs text-neutral-400">Built to exceed expectations, ship fast, and scale smoothly.</span>
           <button

@@ -22,12 +22,11 @@ type Props = {
   onFlip: () => void;
   className?: string;
   style?: CSSProperties;
-  /** The square tile itself (not the label), used to measure web anchors */
+  // the tile without its label, for measuring
   tileRef?: Ref<HTMLDivElement>;
   wrapRef?: Ref<HTMLDivElement>;
 };
 
-/** Glossy app-icon tile. Tap flips it; a "Tap to Flip" badge follows the cursor. */
 export default function GlossTile({ tool, flipped, onFlip, className, style, tileRef, wrapRef }: Props) {
   const badgeRef = useRef<HTMLSpanElement>(null);
 

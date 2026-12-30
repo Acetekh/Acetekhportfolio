@@ -2,20 +2,17 @@
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { Icon } from "@iconify/react";
+import { media } from "@/lib/media";
 
 type Ctx = { open: (src: string) => void };
 const LightboxContext = createContext<Ctx | null>(null);
 
 type ProviderProps = {
   children: ReactNode;
-  /** Colour of the Close button (one legacy page used the brand tint) */
   closeTone?: "neutral" | "brand";
 };
 
-/**
- * Full-screen image preview shared by every image on a case-study page.
- * Wrap the page in <LightboxProvider>, wrap each image in <LightboxTrigger src>.
- */
+// Wrap the page in LightboxProvider and each image in LightboxTrigger
 export function LightboxProvider({ children, closeTone = "neutral" }: ProviderProps) {
   const [src, setSrc] = useState<string | null>(null);
   const open = useCallback((next: string) => setSrc(next), []);
@@ -59,9 +56,9 @@ export function LightboxProvider({ children, closeTone = "neutral" }: ProviderPr
               <span>Close</span>
               <Icon icon="lucide:x" className="text-base" />
             </button>
-            {/* eslint-disable-next-line @next/next/no-img-element -- full-size preview of an arbitrary image, intrinsic size unknown */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- size isn't known ahead of time */}
             <img
-              src={src}
+              src={media(src, { width: 2400 })}
               alt="Expanded Preview"
               className="max-w-full max-h-[85vh] object-contain rounded-3xl shadow-2xl border border-white/10"
             />
@@ -79,7 +76,6 @@ type TriggerProps = {
   children: ReactNode;
 };
 
-/** Clickable image frame that opens `src` in the lightbox */
 export function LightboxTrigger({ src, label, className = "", children }: TriggerProps) {
   const ctx = useContext(LightboxContext);
   return (

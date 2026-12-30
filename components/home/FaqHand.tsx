@@ -1,10 +1,6 @@
 import Image from "next/image";
 
-/**
- * Chrome hand for the FAQ drop animation (public/image/faq-hand-open.png, transparent PNG, 1410x1792).
- * If the image changes, move `.faq-hand-pinch` in FaqList so it sits in the gap between the
- * thumb and the middle finger.
- */
+// If this image changes, move .faq-hand-pinch in FaqList to the gap between thumb and middle finger
 export default function FaqHand() {
   return (
     <div className="relative aspect-[1410/1792]">

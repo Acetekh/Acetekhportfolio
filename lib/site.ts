@@ -1,4 +1,3 @@
-// Single source of truth for links and identity used across the site.
 export const site = {
   name: "ACETEKH",
   owner: "Philip Clement",

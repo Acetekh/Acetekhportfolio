@@ -12,17 +12,14 @@ export default function Hero() {
         id="home"
         className="min-h-[75vh] mt-5 flex flex-col justify-center items-center text-center px-4 py-12 relative overflow-hidden"
       >
-        {/* Particle constellation, scoped to this section */}
         <ParticleCanvas />
 
         <div className="relative z-10 w-full flex flex-col items-center">
-          {/* Availability badge */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neutral-900 border border-white/10 text-neutral-300 text-xs font-medium tracking-wide mb-8 shadow-inner">
             <span className="w-2 h-2 rounded-full bg-brand-tint animate-pulse" />
             <span className="text-neutral-200">Available for Work</span>
           </div>
 
-          {/* Title + rotating skill */}
           <div className="space-y-1 mb-10 max-w-5xl mx-auto">
             <h2 className="text-3xl sm:text-5xl md:text-7xl font-extrabold tracking-tight uppercase text-neutral-500">
               CREATIVE
@@ -32,7 +29,6 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* CTAs */}
           <div className="mt-4 sm:mt-2 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 z-10 relative mb-16">
             <a
               href="#contact"
@@ -69,7 +65,6 @@ export default function Hero() {
         </div>
       </section>
 
-      {/* Scroll down indicator */}
       <a
         href="#featured-work"
         aria-label="Scroll to featured work"

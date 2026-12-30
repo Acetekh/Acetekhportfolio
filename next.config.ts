@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
+import { caseStudySlugs } from "./content/case-studies";
 
-// Old static-site URLs (Vercel cleanUrls served /case_study_aruna etc.) -> new routes.
-// Kept permanent so links already shared on LinkedIn/WhatsApp keep working.
+// old site URLs, so links people already shared still work
 const caseStudyRedirects: Record<string, string> = {
   case_study_ace: "ace",
   case_study_aruna: "aruna",
@@ -12,8 +12,8 @@ const caseStudyRedirects: Record<string, string> = {
   case_study_fams: "fams",
   case_study_fashion: "fashion",
   case_study_icecream: "icecream",
-  case_study_nkiruuiux: "nkiru-uiux",
-  case_study_nkiruventures: "nkiru-ventures",
+  // case_study_nkiruuiux: "nkiru-uiux",
+  // case_study_nkiruventures: "nkiru-ventures",
   case_study_plug: "plug",
   case_study_pmc: "pmc",
   case_study_remote: "remote",
@@ -46,6 +46,8 @@ const nextConfig: NextConfig = {
   },
 
   images: {
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
     remotePatterns: [
       {
         protocol: "https",
@@ -53,6 +55,17 @@ const nextConfig: NextConfig = {
         pathname: "/dvcuxyh99/**",
       },
     ],
+  },
+
+  // Case study pages stream, so a missing one would still answer 200.
+  // Anything that isn't a real slug goes to a path with no route, which is a proper 404.
+  async rewrites() {
+    const known = caseStudySlugs.join("|");
+    return {
+      beforeFiles: [{ source: `/projects/:slug((?!(?:${known})$)[^/]+)`, destination: "/404" }],
+      afterFiles: [],
+      fallback: [],
+    };
   },
 
   async redirects() {
@@ -72,7 +85,6 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  // Carried over from the old vercel.json
   async headers() {
     return [
       {
@@ -82,10 +94,6 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "same-origin" },
         ],
-      },
-      {
-        source: "/image/(.*)",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
     ];
   },

@@ -47,7 +47,7 @@ export default function FeaturedProjects() {
 
         <div className="space-y-24">
           {projects.map((p, i) => {
-            // Odd rows flip: text left, image right (on lg)
+            // odd rows swap sides
             const flipped = i % 2 === 1;
             return (
               <Reveal
@@ -94,7 +94,6 @@ export default function FeaturedProjects() {
           })}
         </div>
 
-        {/* View more projects */}
         <div className="mt-16 sm:mt-20 flex justify-center">
           <Link
             href="/projects"

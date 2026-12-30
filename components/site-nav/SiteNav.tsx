@@ -1,23 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { media } from "@/lib/media";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 import LiveClock from "@/components/LiveClock";
 import { site, socials } from "@/lib/site";
 import "./site-nav.css";
 
-// Scroll thresholds with hysteresis so it doesn't flicker around one point
+// two thresholds so it doesn't flicker back and forth at one point
 const ENTER_NOTCH = 64;
 const EXIT_NOTCH = 24;
 
-/** How see-through the white surface is: 1 = solid, lower = more glass */
+// 1 is solid white, lower is more see-through
 const FILL_ALPHA = 0.94;
 
-/**
- * Floating white-glass pill that melts into a MacBook-style notch on scroll.
- * Styling and choreography: ./site-nav.css
- */
 export default function SiteNav({ homeHref = "/home" }: { homeHref?: string }) {
   const [notch, setNotch] = useState(false);
 
@@ -46,7 +43,7 @@ export default function SiteNav({ homeHref = "/home" }: { homeHref?: string }) {
 
   return (
     <header className="site-nav" data-state={notch ? "notch" : "pill"}>
-      {/* Goo filter: blur, then sharpen alpha so touching blobs fuse like liquid */}
+      {/* goo filter */}
       <svg width="0" height="0" aria-hidden className="absolute">
         <defs>
           <filter id="nav-goo" x="-10%" y="-50%" width="120%" height="200%" colorInterpolationFilters="sRGB">
@@ -77,7 +74,7 @@ export default function SiteNav({ homeHref = "/home" }: { homeHref?: string }) {
         <Link href={homeHref} className="nav-brand" aria-label={`${site.name} home`}
           data-hint-label="Navigation" data-hint="Back home">
           {/* eslint-disable-next-line @next/next/no-img-element -- tiny logo, width animates */}
-          <img src={site.logo} alt="" width={30} height={29} />
+          <img src={media(site.logo)} alt="" width={30} height={29} />
         </Link>
 
         <div className="nav-socials">

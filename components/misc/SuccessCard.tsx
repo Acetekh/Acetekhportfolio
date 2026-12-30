@@ -13,14 +13,13 @@ const cardBracket = "absolute w-3 h-3 border-brand-tint";
 
 type Dispatch = { id: number; timestamp: string };
 
-/** "Message Received" card: random dispatch id, timestamp, 5s auto-redirect home. */
 export default function SuccessCard() {
   const router = useRouter();
   const [dispatch, setDispatch] = useState<Dispatch | null>(null);
   const [timeLeft, setTimeLeft] = useState(REDIRECT_SECONDS);
 
   useEffect(() => {
-    // Random/time values are produced in the browser, never during prerender.
+    // made in the browser so prerender doesn't freeze them
     let left = REDIRECT_SECONDS;
     const start = setTimeout(() => {
       setDispatch({
@@ -50,7 +49,6 @@ export default function SuccessCard() {
       <span className={`${cardBracket} -bottom-1 -left-1 border-b-2 border-l-2`} />
       <span className={`${cardBracket} -bottom-1 -right-1 border-b-2 border-r-2`} />
 
-      {/* Header Meta (Dynamic Dispatch ID) */}
       <div className="flex items-center justify-between font-mono text-[10px] text-neutral-500 uppercase tracking-widest border-b border-neutral-800 pb-4 mb-6">
         <span>SYS_DISPATCH // {dispatch ? `#${dispatch.id}` : "--"}</span>
         <span className="text-brand-tint">STATUS: CONFIRMED</span>
@@ -63,7 +61,6 @@ export default function SuccessCard() {
         </p>
       </div>
 
-      {/* Terminal Status Bar */}
       <div className="bg-black/60 border border-neutral-800 p-3 mb-8 font-mono text-[11px] text-neutral-400 space-y-1">
         <div className="flex justify-between">
           <span>PACKET_STATE:</span>

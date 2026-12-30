@@ -1,12 +1,5 @@
-/**
- * The four corner brackets used on ACETEKH buttons.
- * Place inside a `relative group` element.
- *
- * size:   corner square size (Tailwind size class), default "w-2.5 h-2.5"
- * color:  border colour class, default "border-white/80"
- * offset: push corners outward (e.g. "-1" -> -top-1 -left-1 ...), default flush
- * hover:  nudge corners outward on group hover
- */
+// Corner brackets for buttons. Put it inside a relative group element.
+// offset pushes the corners out, e.g. "-1" gives -top-1 -left-1.
 type Props = {
   size?: string;
   color?: string;
@@ -22,7 +15,7 @@ export default function Brackets({
   offset = false,
   hover = true,
 }: Props) {
-  // Full literal class names: Tailwind can't see classes assembled at runtime.
+  // full class names so Tailwind picks them up
   const b =
     thickness === "2"
       ? { tl: "border-t-2 border-l-2", tr: "border-t-2 border-r-2", bl: "border-b-2 border-l-2", br: "border-b-2 border-r-2" }

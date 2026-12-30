@@ -1,6 +1,5 @@
 import type { CaseStudy } from "./types";
 
-// Ported 1:1 from legacy/case_study_plug.html
 const plug: CaseStudy = {
   slug: "plug",
   legacyFile: "case_study_plug.html",

@@ -8,8 +8,9 @@ import designflow from "./designflow";
 import fams from "./fams";
 import fashion from "./fashion";
 import icecream from "./icecream";
-import nkiruUiux from "./nkiru-uiux";
-import nkiruVentures from "./nkiru-ventures";
+// nkiru is hidden until the images are ready
+// import nkiruUiux from "./nkiru-uiux";
+// import nkiruVentures from "./nkiru-ventures";
 import plug from "./plug";
 import pmc from "./pmc";
 import remote from "./remote";
@@ -32,8 +33,8 @@ const caseStudies: Record<string, CaseStudy> = {
   "fams": fams,
   "fashion": fashion,
   "icecream": icecream,
-  "nkiru-uiux": nkiruUiux,
-  "nkiru-ventures": nkiruVentures,
+  // "nkiru-uiux": nkiruUiux,
+  // "nkiru-ventures": nkiruVentures,
   "plug": plug,
   "pmc": pmc,
   "remote": remote,

@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { Icon } from "@iconify/react";
+import type { ComponentType } from "react";
 import Reveal from "@/components/Reveal";
+import { DatabaseDesignIcon, FrontendDevIcon, MobileIcon, UiUxDesignIcon } from "@/components/icons/PillIcons";
 
 const card =
   "group relative bg-neutral-900/40 backdrop-blur-md border border-white/10 hover:border-neutral-500 rounded-3xl overflow-hidden transition-all duration-500 flex flex-col justify-between";
@@ -16,7 +17,7 @@ export default function Services() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-        {/* 1. Featured: mobile app development */}
+        {/* Mobile */}
         <Reveal delay={0} className={`${card} md:row-span-2 min-h-[500px]`}>
           <div className="absolute inset-0 z-0 overflow-hidden">
             <Image
@@ -29,9 +30,7 @@ export default function Services() {
             <div className="absolute inset-0 bg-linear-to-b from-[#0b0c0e]/90 via-[#0b0c0e]/60 to-transparent" />
           </div>
           <div className="p-8 z-10 relative">
-            <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 text-brand-tint backdrop-blur-lg">
-              <Icon icon="lucide:smartphone" className="text-2xl" />
-            </div>
+            <MobileIcon size={48} className="mb-6" />
             <h3 className="text-2xl font-bold text-white mb-3">Mobile App Development</h3>
             <p className="text-neutral-300 text-sm leading-relaxed">
               Mobile apps for iPhone and Android built with React Native. Fast, smooth and they feel at home on
@@ -40,7 +39,7 @@ export default function Services() {
           </div>
         </Reveal>
 
-        {/* 2. UI/UX & interactive design */}
+        {/* UI/UX */}
         <Reveal delay={90} className={`${card} md:col-span-2 min-h-[260px]`}>
           <div className="absolute inset-0 z-0 overflow-hidden">
             <Image
@@ -54,9 +53,7 @@ export default function Services() {
           </div>
           <div className="p-8 z-10 relative h-full flex flex-col justify-between max-w-xl">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 text-brand-tint backdrop-blur-lg">
-                <Icon icon="lucide:figma" className="text-2xl" />
-              </div>
+              <UiUxDesignIcon size={48} className="mb-6" />
               <h3 className="text-2xl font-bold text-white mb-2">UI/UX &amp; Interactive Systems</h3>
               <p className="text-neutral-300 text-sm leading-relaxed">
                 Designing accessible user interfaces, component design systems, and wireframes in Figma before writing a
@@ -66,22 +63,22 @@ export default function Services() {
           </div>
         </Reveal>
 
-        {/* 3. Frontend web development */}
+        {/* Frontend */}
         <SmallCard
           delay={180}
           image="/image/frontend.jpg"
           alt="Frontend Web Development"
-          icon="lucide:code-2"
+          Art={FrontendDevIcon}
           title="Frontend Web Dev"
           text="Building fast, responsive web interfaces using Tailwind CSS and modern DOM structures optimized for user retention."
         />
 
-        {/* 4. Database & architecture */}
+        {/* Database */}
         <SmallCard
           delay={270}
           image="/image/database.jpg"
           alt="Database Node Architecture"
-          icon="lucide:database"
+          Art={DatabaseDesignIcon}
           title="Database Architecture"
           text="Designing clean relational and document schemas using MySQL, PostgreSQL, and MongoDB for seamless data persistence."
         />
@@ -90,7 +87,7 @@ export default function Services() {
   );
 }
 
-function SmallCard(props: { delay: number; image: string; alt: string; icon: string; title: string; text: string }) {
+function SmallCard(props: { delay: number; image: string; alt: string; Art: ComponentType<{ size?: number; className?: string }>; title: string; text: string }) {
   return (
     <Reveal delay={props.delay} className={`${card} min-h-[280px]`}>
       <div className="absolute inset-0 z-0 overflow-hidden">
@@ -104,9 +101,7 @@ function SmallCard(props: { delay: number; image: string; alt: string; icon: str
         <div className="absolute inset-0 bg-linear-to-t from-[#0b0c0e]/95 via-[#0b0c0e]/60 to-transparent" />
       </div>
       <div className="p-8 z-10 relative h-full flex flex-col justify-end">
-        <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-4 text-brand-tint backdrop-blur-lg">
-          <Icon icon={props.icon} className="text-xl" />
-        </div>
+        <props.Art size={40} className="mb-4" />
         <h3 className="text-lg font-bold text-white mb-2">{props.title}</h3>
         <p className="text-neutral-300 text-xs leading-relaxed">{props.text}</p>
       </div>

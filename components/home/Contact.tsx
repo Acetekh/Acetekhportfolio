@@ -8,7 +8,6 @@ const actionCard =
 export default function Contact() {
   return (
     <section id="contact" className="py-28 relative overflow-x-hidden z-10 border-t border-white/5 bg-[#0b0b0e]">
-      {/* Full-bleed map background */}
       <div className="absolute inset-0 w-full h-full z-0 opacity-25 pointer-events-none">
         <div className="absolute inset-0 w-full h-full bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center grayscale contrast-125 brightness-50" />
         <div className="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 z-0 flex flex-col items-center">
@@ -21,7 +20,6 @@ export default function Contact() {
         </div>
       </div>
 
-      {/* Vignette to blend the map edges */}
       <div className="absolute inset-0 bg-linear-to-t from-[#0b0b0e] via-transparent to-[#0b0b0e] pointer-events-none z-0" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">

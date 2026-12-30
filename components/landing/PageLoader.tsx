@@ -1,15 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { media } from "@/lib/media";
 import { site } from "@/lib/site";
 
 type Phase = "loading" | "fading" | "done";
 
-/**
- * Full-width fake loader: a counter rides a bar from 0 to 100% in random steps,
- * then the overlay fades out and is removed.
- * State survives Next's hidden-route <Activity>, so revisiting "/" doesn't replay it.
- */
+// Intro loader. It only plays once, coming back to / doesn't replay it.
 export default function PageLoader() {
   const [progress, setProgress] = useState(0);
   const [phase, setPhase] = useState<Phase>("loading");
@@ -52,7 +49,7 @@ export default function PageLoader() {
 
       <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full overflow-hidden shadow-[0_0_40px_rgba(231,86,129,0.25)] bg-white p-4 sm:p-5 flex items-center justify-center z-10 animate-pulse">
         {/* eslint-disable-next-line @next/next/no-img-element -- small logo, must paint instantly */}
-        <img fetchPriority="high" decoding="async" src={site.logo} alt="ACETEKH" className="w-full h-full object-contain" />
+        <img fetchPriority="high" decoding="async" src={media(site.logo)} alt="ACETEKH" className="w-full h-full object-contain" />
       </div>
 
       <div className="absolute top-1/2 left-0 w-full -translate-y-1/2 z-20 pointer-events-none">

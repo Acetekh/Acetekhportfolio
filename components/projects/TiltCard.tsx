@@ -2,13 +2,10 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-const MAX_TILT = 7; // degrees — kept subtle
+const MAX_TILT = 7; // degrees
 const FLAT = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0) scale3d(1,1,1)";
 
-/**
- * Subtle mouse-follow tilt. Skipped on touch devices (no hover) and for
- * prefers-reduced-motion. Transform is written straight to the element per frame.
- */
+// tilts toward the mouse, off on touch screens and for reduced motion
 export default function TiltCard({ className, children }: { className: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const enabled = useRef(false);

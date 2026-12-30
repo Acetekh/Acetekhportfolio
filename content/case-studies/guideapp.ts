@@ -1,6 +1,5 @@
 import type { CaseStudy } from "./types";
 
-// Ported 1:1 from legacy/flutter_casestudy_guideapp.html
 const guideapp: CaseStudy = {
   slug: "guideapp",
   legacyFile: "flutter_casestudy_guideapp.html",

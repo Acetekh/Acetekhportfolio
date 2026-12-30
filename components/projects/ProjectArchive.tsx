@@ -94,7 +94,6 @@ function ProjectRow({
   );
 }
 
-/** Heading, filter pills and the alternating project list. */
 export default function ProjectArchive() {
   const [filter, setFilter] = useState<Filter>("all");
   const [displayed, setDisplayed] = useState<boolean[]>(() => projects.map(() => true));
@@ -125,8 +124,7 @@ export default function ProjectArchive() {
       return;
     }
 
-    // Leaving cards fade out first; entering cards become display:grid while still
-    // "hidden", then (after two frames, so the browser registers that state) fade in.
+    // fade out first, then show the new cards and wait two frames so the fade in actually runs
     setDisplayed((prev) => prev.map((d, i) => shows[i] || d));
     setHidden(hiddenRef.current.map((h, i) => (shows[i] ? h : true)));
 
@@ -141,12 +139,11 @@ export default function ProjectArchive() {
     );
   }
 
-  // Alternate image/text sides across the cards visible under the current filter
+  // alternate sides based on the visible cards
   let visibleIndex = 0;
 
   return (
     <>
-      {/* Header & Category Filter Bar */}
       <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-20">
         <div>
           <span className="text-xs uppercase font-mono tracking-widest text-neutral-400">Archive</span>

@@ -6,10 +6,6 @@ import { site, socials } from "@/lib/site";
 
 const whatsapp = socials.find((s) => s.label === "WhatsApp")!.href;
 
-/**
- * "Speak to me" pill (bottom right, above the hint). Expands to email / call actions
- * on hover (desktop) or on click (all screens); clicking outside closes it.
- */
 export default function SpeakToMe() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -24,11 +20,11 @@ export default function SpeakToMe() {
   }, [open]);
 
   return (
-    <div className="fixed bottom-[150px] sm:bottom-[116px] right-4 sm:right-6 z-50">
+    <div className="fixed bottom-[calc(150px+env(safe-area-inset-bottom))] sm:bottom-[calc(116px+env(safe-area-inset-bottom))] right-4 sm:right-6 z-50">
       <div
         ref={ref}
         onClick={(e) => {
-          // Don't toggle when the email / calendar link itself is clicked
+          // let the links work without closing it
           if ((e.target as Element).closest("a")) return;
           setOpen((o) => !o);
         }}

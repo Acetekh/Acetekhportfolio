@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   const ogDescription = seo.ogDescription ?? seo.description;
   const images = seo.ogImage ? [seo.ogImage] : undefined;
   return {
-    // Legacy <title>s already carry their own suffix (or none), so skip the layout template
+    // these titles already have the site name
     title: { absolute: seo.title },
     description: seo.description,
     alternates: { canonical: `/projects/${study.slug}` },
@@ -38,8 +38,7 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   };
 }
 
-// The slug is URL data: read it inside Suspense so the nav/footer shell stays shared
-// across links (partial prefetching). All slugs are still prerendered at build time.
+// read the slug inside Suspense so the nav and footer stay shared between case studies
 export default function Page({ params }: PageProps<"/projects/[slug]">) {
   return (
     <CaseStudyShell>

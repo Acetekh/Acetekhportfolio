@@ -30,7 +30,7 @@ function CardFooter({ label }: { label: string }) {
   );
 }
 
-/** Big background title + bento grid. Hovering a card swaps the title to the card's name. */
+// hovering a card swaps the big title to that card's name
 export default function LandingBento() {
   const [title, setTitle] = useState(DEFAULT_TEXT);
   const [swapping, setSwapping] = useState(false);
@@ -73,7 +73,6 @@ export default function LandingBento() {
 
   return (
     <main className="relative w-full max-w-[1240px] mx-auto my-auto pt-12 sm:pt-16 pb-8">
-      {/* DYNAMIC BACKGROUND HEADER TEXT */}
       <div className="absolute -top-2 sm:-top-4 left-1/2 -translate-x-1/2 z-10 pointer-events-none w-full text-center">
         <h1
           className={`dynamic-title text-[14vw] sm:text-[110px] font-semibold tracking-tight leading-none drop-shadow-2xl ${
@@ -84,14 +83,13 @@ export default function LandingBento() {
         </h1>
       </div>
 
-      {/* BENTO GRID */}
       <div
         className="grid grid-cols-12 gap-4 relative z-20"
         onMouseLeave={() => updateTitle(DEFAULT_TEXT)}
         data-hint-label="AI Assistant"
         data-hint="Have a look around my work"
       >
-        {/* 1. ABOUT CARD */}
+        {/* About */}
         <div
           role="button"
           tabIndex={0}
@@ -108,7 +106,7 @@ export default function LandingBento() {
           <CardFooter label="About" />
         </div>
 
-        {/* 2. PORTFOLIO CARD */}
+        {/* Portfolio */}
         <Link
           href="/home"
           data-title="Portfolio"
@@ -121,7 +119,7 @@ export default function LandingBento() {
           <CardFooter label="Portfolio" />
         </Link>
 
-        {/* 3. CONTACT CARD */}
+        {/* Contact */}
         <Link
           href="/home#contact"
           data-title="Contact"
@@ -134,7 +132,7 @@ export default function LandingBento() {
           <CardFooter label="Contact" />
         </Link>
 
-        {/* 4. PROFILE / HEADSHOT CARD */}
+        {/* Profile */}
         <div
           data-title="Hello 🙂"
           data-hint-label="Profile"
@@ -154,9 +152,8 @@ export default function LandingBento() {
           </div>
         </div>
 
-        {/* 5. RIGHT COLUMN (Stack + Resume) */}
+        {/* Stack and resume */}
         <div className="col-span-12 sm:col-span-6 md:col-span-3 flex flex-col gap-4">
-          {/* Tech Stack Card */}
           <div
             data-title="Stack"
             data-hint-label="Tech Stack"
@@ -167,7 +164,6 @@ export default function LandingBento() {
             <TechMarquee />
           </div>
 
-          {/* Resume Card */}
           <div
             data-title="Resume"
             data-hint-label="Resume"
@@ -179,7 +175,7 @@ export default function LandingBento() {
             <div />
             <CardFooter label="Resume" />
 
-            {/* Options overlay (toggles on click) */}
+            {/* opens on click */}
             <div
               inert={!resumeOpen}
               className={`absolute inset-0 bg-neutral-900/90 backdrop-blur-md p-6 flex flex-col justify-center gap-3 transition-all duration-300 z-10 ${

@@ -1,12 +1,11 @@
-/** FAQ content shared by the question list and the 3D pile. Order matters: index i links question i to its object. */
+// order matters, each question is linked to a toy in the pile by its index
 export type Faq = {
   q: string;
   a: string;
-  /** What the pile's monitor types when this question is open (two short lines) */
+  // typed on the monitor, keep it to two short lines
   say: string;
 };
 
-/** What the monitor types when no question is open */
 export const idleSay = "ask me\nanything";
 
 export const faqs: Faq[] = [

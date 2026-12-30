@@ -6,10 +6,7 @@ import { site } from "@/lib/site";
 
 const DEFAULT_CITY = site.city;
 
-/**
- * "Lagos • 04:38 PM" widget. Clicking the city asks for the visitor's position and
- * reverse-geocodes it (bigdatacloud); further clicks toggle between the two.
- */
+// Clicking the city switches to the visitor's own city, clicking again switches back
 export default function LocationTime() {
   const [label, setLabel] = useState<string>(DEFAULT_CITY);
   const detailedArea = useRef("");

@@ -3,7 +3,7 @@
 import { Icon } from "@iconify/react";
 import Brackets from "@/components/Brackets";
 
-/** Launch-alert email form on /coming-soon. Front-end only, like the legacy page. */
+// not connected to anything yet
 export default function NotifyForm() {
   return (
     <form

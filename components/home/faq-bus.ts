@@ -1,10 +1,8 @@
-/** Tiny event bus so the question list (right) and the 3D pile (left) can talk without sharing state. */
+// lets the FAQ list and the 3D pile talk to each other
 export type FaqEvent =
-  /** The hand let go of card i */
   | { type: "drop"; i: number }
-  /** Question i opened, or null when all are closed */
+  // null when everything is closed
   | { type: "open"; i: number | null }
-  /** Someone tapped the object for question i in the pile */
   | { type: "select"; i: number };
 
 const target = typeof window === "undefined" ? null : new EventTarget();

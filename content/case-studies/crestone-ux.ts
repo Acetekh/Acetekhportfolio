@@ -1,6 +1,5 @@
 import type { CaseStudy } from "./types";
 
-// Ported 1:1 from legacy/ux_caseStudy_crestone.html
 const crestoneUx: CaseStudy = {
   slug: "crestone-ux",
   legacyFile: "ux_caseStudy_crestone.html",

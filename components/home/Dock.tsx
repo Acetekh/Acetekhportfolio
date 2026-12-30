@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Icon, loadIcons } from "@iconify/react";
 import { site } from "@/lib/site";
 
-/** Tabs in page order, each with its own colour. `ink` is the icon/label colour on top of it. */
+// ink is the icon and label colour on top of the tab colour
 const tabs = [
   { id: "home", label: "Lobby", icon: "solar:home-smile", color: "#ff2f6b", ink: "#ffffff" },
   { id: "projects", label: "Works", icon: "solar:folder-with-files", color: "#2a3bff", ink: "#ffffff" },
@@ -14,23 +14,21 @@ const tabs = [
   { id: "services", label: "Toolkit", icon: "solar:magic-stick-3", color: "#9be815", ink: "#17171c" },
 ];
 
-/* Geometry for phones and for wider screens. Everything (goo, buttons, the colour drop)
-   is positioned from these numbers so all layers move together. */
+// every layer is positioned from these so they all line up
 const SIZES = {
   small: { h: 50, tab: 40, pad: 5, gap: 7, label: 13, icon: 20 },
   large: { h: 56, tab: 46, pad: 6, gap: 8, label: 14, icon: 22 },
 };
-// Both versions of every icon, fetched up front so nothing blinks out mid-bounce
+// load both icon styles up front so nothing blinks during the bounce
 loadIcons(tabs.flatMap((t) => [`${t.icon}-linear`, `${t.icon}-bold`]));
 
-const LABEL_GAP = 12; // icon to label spacing plus right padding inside the active tab
+const LABEL_GAP = 12;
 const SAY_PAD = 18;
 
 type Rect = { x: number; w: number };
 
-/** Only called from event handlers and effects */
 const now = () => performance.now();
-/** The page uses CSS smooth scrolling; the tab glide turns it off while it steers each frame itself */
+// the glide turns off CSS smooth scrolling while it runs
 const setScrollBehavior = (v: string) => {
   document.documentElement.style.scrollBehavior = v;
 };
@@ -47,18 +45,14 @@ function useSmall() {
   return small;
 }
 
-/**
- * Bottom dock: logo, section tabs and "Say hi" as three glossy capsules joined by gooey necks.
- * The active tab shows its name in its own colour. Switching tabs sends the colour across as a
- * drop that jumps out, arcs over and splashes into the new tab, and the bar rocks when it lands.
- * Holding the tabs and sliding (like iOS) drags a lens across them; letting go picks that tab.
- */
+// Bottom dock. Switching tabs sends the colour across as a drop that bounces into the
+// new tab. Press and slide over the tabs to drag a lens, let go to pick one.
 export default function Dock() {
   const small = useSmall();
   const S = small ? SIZES.small : SIZES.large;
 
   const [active, setActive] = useState(0);
-  // The tab that shows as lit (coloured icon + label). Lags `active` until the drop lands.
+  // trails active until the drop lands
   const [lit, setLit] = useState(0);
   const litTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [labelW, setLabelW] = useState<number[]>(() => tabs.map(() => 44));
@@ -78,7 +72,7 @@ export default function Dock() {
   const lensMove = useRef({ target: 0, pos: 0, over: 0, raf: 0 });
   const glide = useRef(0);
 
-  // Label widths come from hidden copies of the labels, so the layout fits each word exactly
+  // measure the labels so each tab fits its word
   useLayoutEffect(() => {
     const measure = () => {
       const el = measureRef.current;
@@ -91,7 +85,7 @@ export default function Dock() {
     document.fonts?.ready.then(measure);
   }, [small]);
 
-  /* ---------- layout ---------- */
+  // layout
   const tabW = (k: number, act: number) => (k === act ? S.tab + labelW[k] + LABEL_GAP : S.tab);
   const layout = (act: number) => {
     const navX = S.h + S.gap;
@@ -109,7 +103,7 @@ export default function Dock() {
   const L = layout(active);
   const inner = S.h - S.pad * 2;
 
-  /* ---------- the bounce ---------- */
+  // bounce
   const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const bounceTo = useCallback(
@@ -125,7 +119,6 @@ export default function Dock() {
         setLit(to);
         return;
       }
-      // The old tab goes plain as the drop leaves; the new one lights up when it splashes in
       setLit(-1);
       litTimer.current = setTimeout(() => setLit(to), 640);
 
@@ -154,12 +147,12 @@ export default function Dock() {
       ];
       const timing: KeyframeAnimationOptions = { duration: 760, easing: "cubic-bezier(0.33, 0, 0.25, 1)" };
       drop.animate(frames, timing);
-      // A smaller drop a beat behind; the goo filter melts the two into one stretchy blob
+      // a smaller drop just behind, the goo filter joins them
       trail.animate(
         frames.map((f) => ({ ...f, width: `${parseFloat(String(f.width)) * 0.62}px`, left: `${parseFloat(String(f.left)) + parseFloat(String(f.width)) * 0.19}px` })),
         { ...timing, delay: 30 },
       );
-      // The bar rocks toward the side the drop lands on
+      // tilt the bar toward where it lands
       const dir = cb > layout(to).total / 2 ? 1 : -1;
       tiltRef.current?.animate(
         [
@@ -177,7 +170,7 @@ export default function Dock() {
     [S, labelW, sayW],
   );
 
-  /* ---------- scroll spy ---------- */
+  // scroll spy
   useEffect(() => {
     let raf = 0;
     const check = () => {
@@ -202,14 +195,13 @@ export default function Dock() {
     };
   }, [bounceTo]);
 
-  /* Eased glide to a section: starts gently, cruises, settles. Longer trips take a bit longer but
-     never rush. Stops the moment the visitor scrolls themselves. While it runs the tabs stay put. */
+  // Slow eased scroll to a section. Stops as soon as the user scrolls.
   const glideTo = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
     cancelAnimationFrame(glide.current);
     const start = window.scrollY;
-    // Measured live each frame, in case something above changes height on the way
+    // re-measured each frame in case the layout shifts
     const target = () => Math.max(0, el.getBoundingClientRect().top + window.scrollY);
     const dist = Math.abs(target() - start);
     lockUntil.current = Infinity;
@@ -246,8 +238,7 @@ export default function Dock() {
     glideTo(tabs[k].id);
   };
 
-  /* ---------- hold and slide ---------- */
-  // Latest layout for handlers that run between renders
+  // hold and slide
   const layoutRef = useRef(L);
   useLayoutEffect(() => {
     layoutRef.current = L;
@@ -260,11 +251,9 @@ export default function Dock() {
   };
   const localX = (e: PointerEvent) => {
     const r = navRef.current!.getBoundingClientRect();
-    // The nav capsule sits at navX inside the dock
     return e.clientX - r.left + layoutRef.current.navX;
   };
-  /* The lens glides after the finger every frame (not on every pointer event), with a little
-     liquid stretch when moving fast. React only re-renders when it crosses into another tab. */
+  // runs every frame, so it only re-renders when the lens moves onto another tab
   const placeLens = (pos: number, stretch: number) => {
     const lay = layoutRef.current;
     const w = lensW + stretch;
@@ -331,12 +320,12 @@ export default function Dock() {
     const m = lensMove.current;
     cancelAnimationFrame(m.raf);
     if (p.sliding) {
-      // Swallow the click the browser may fire right after letting go, but only that one
+      // ignore the click that fires right after letting go
       suppressClick.current = true;
       setTimeout(() => (suppressClick.current = false), 0);
       const k = m.over;
       setLens(null);
-      // Coming out of the lens the drop just settles into place; no jump
+      // no bounce when picking with the lens
       activeRef.current = k;
       setActive(k);
       setLit(k);
@@ -345,11 +334,11 @@ export default function Dock() {
   };
   useEffect(() => () => cancelAnimationFrame(lensMove.current.raf), []);
 
-  /* ---------- drop position at rest / under the lens ---------- */
+  // drop position
   const rest = L.tabRects[active];
   const dropStyle: CSSProperties = lens
     ? {
-        // Position comes from --lx/--lw, written every frame by the lens loop
+        // --lx and --lw are set by the lens loop
         left: "var(--lx)",
         width: "var(--lw)",
         top: S.pad - 4,
@@ -373,7 +362,7 @@ export default function Dock() {
 
   return (
     <nav aria-label="Sections" className="dock" style={geo}>
-      {/* Hidden copies of the labels, only used for measuring */}
+      {/* for measuring label widths */}
       <div ref={measureRef} aria-hidden className="dock-measure" style={{ fontSize: S.label }}>
         {tabs.map((t) => (
           <span key={t.id} data-m>
@@ -384,14 +373,14 @@ export default function Dock() {
       </div>
 
       <div ref={tiltRef} className="dock-tilt">
-        {/* 1. white capsules through the goo filter, which grows the liquid necks between them */}
+        {/* white capsules, joined by the goo filter */}
         <div className="dock-goo" aria-hidden>
           <div className="dock-blob" style={capsule(0, S.h)} />
           <div className="dock-blob" style={capsule(L.navX, L.navW)} />
           <div className="dock-blob" style={capsule(L.sayX, sayW)} />
         </div>
 
-        {/* 2. the colour drop, in its own goo so the drop and its trail melt together */}
+        {/* colour drop */}
         <div ref={dropsRef} className="dock-drops" aria-hidden>
           <div ref={trailRef} className="dock-drop" style={{ ...dropStyle, opacity: 0.9 }} />
           <div
@@ -401,7 +390,7 @@ export default function Dock() {
           />
         </div>
 
-        {/* 3. crisp content */}
+        {/* icons and labels */}
         <Link
           href="/"
           aria-label={`${site.name} home`}
@@ -466,7 +455,7 @@ export default function Dock() {
         </a>
       </div>
 
-      {/* Goo: blur, then sharpen the alpha back up so nearby shapes fuse with soft necks */}
+      {/* blur then sharpen the alpha so nearby shapes merge */}
       <svg width="0" height="0" className="absolute" aria-hidden>
         <defs>
           <filter id="dock-goo" x="-5%" y="-40%" width="110%" height="180%" colorInterpolationFilters="sRGB">

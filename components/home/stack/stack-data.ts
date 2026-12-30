@@ -1,18 +1,16 @@
 export type Tool = {
   name: string;
-  /** Iconify id. Multicolour sets (logos:, devicon:) ignore fg. */
+  // multicolour icon sets ignore fg
   icon: string;
-  /** Logo colour on the tile */
   fg: string;
-  /** Tile base colour; the gloss is built on top of it */
   bg: string;
   blurb: string;
   tag: string;
-  /** React Native shares React's atom, so it gets its own phone glyph */
+  // React Native would share React's logo, so it gets a phone icon
   glyph?: "react-native";
 };
 
-/** The five tools caught in the web, in branch order. */
+// the five tiles caught in the web
 export const featured: Tool[] = [
   {
     name: "React",
@@ -57,7 +55,7 @@ export const featured: Tool[] = [
   },
 ];
 
-/** Everything else from the CV, shown behind the "more" tile. */
+// the rest, behind the more tile
 export const more: Tool[] = [
   { name: "JavaScript", icon: "simple-icons:javascript", fg: "#f7df1e", bg: "#1c1c1c", blurb: "The language under everything I build.", tag: "Language" },
   { name: "HTML5", icon: "simple-icons:html5", fg: "#ffffff", bg: "#e34f26", blurb: "Clean structure that works for everyone.", tag: "Frontend" },

@@ -22,7 +22,7 @@ const wrong = "border-red-500/80 focus:border-red-500";
 type Field = "name" | "email" | "message";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/** First thing wrong with the form, in plain words for Ace to say */
+// first problem with the form, for Ace to say
 function problem(data: FormData): [Field, string] | null {
   const v = (k: string) => String(data.get(k) ?? "").trim();
   if (!v("name")) return ["name", "What should I call you? Your name is missing."];
@@ -33,11 +33,8 @@ function problem(data: FormData): [Field, string] | null {
   return null;
 }
 
-/**
- * Contact form. Sends to Web3Forms in the background so the page stays put: Ace reacts to
- * mistakes, sending and success, and a receipt prints when it goes through.
- * Without JavaScript the plain form still posts and Web3Forms redirects to /success.
- */
+// Sends to Web3Forms without leaving the page. Without JS the form still posts
+// normally and Web3Forms redirects to /success.
 export default function ContactForm() {
   const [bad, setBad] = useState<Field | null>(null);
   const [sending, setSending] = useState(false);
@@ -90,14 +87,14 @@ export default function ContactForm() {
     }
   }
 
-  // Typing: Ace watches, and a field marked wrong clears once it's being fixed
+  // clear the error on a field once they start fixing it
   function onChange(e: ChangeEvent<HTMLFormElement>) {
     const name = (e.target as unknown as HTMLInputElement).name as Field;
     if (name === bad) setBad(null);
     if (name === "name" || name === "email" || name === "message") aceSay({ mood: "focus", ms: 2500 });
   }
 
-  // Catch a wrong email as soon as they leave the field
+  // check the email when they leave the field
   function onBlur(e: FocusEvent<HTMLInputElement>) {
     const v = e.target.value.trim();
     if (v && !EMAIL.test(v)) {

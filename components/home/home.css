@@ -1,7 +1,6 @@
-/* Page-specific rules ported from the legacy home.html <style> block.
-   Unlayered on purpose: these must win over Tailwind utilities, as they did in the legacy page. */
+/* Not in a layer on purpose, so these win over Tailwind utilities */
 
-/* 3D flip card utilities */
+/* Flip cards */
 .perspective-1000 {
   perspective: 1000px;
 }
@@ -19,12 +18,12 @@
   transform: rotateY(180deg);
 }
 
-/* Flips only when toggled via click/tap */
+/* flips on tap */
 .card-inner.is-flipped {
   transform: rotateY(180deg);
 }
 
-/* Cursor-following badge */
+/* Badge that follows the cursor */
 .floating-badge {
   position: absolute;
   top: 0;
@@ -73,15 +72,13 @@
   animation: marquee-right 35s linear infinite;
 }
 
-/* Pause scroll when hovering over testimonials */
+/* pause on hover */
 .marquee-container:hover .animate-marquee-left,
 .marquee-container:hover .animate-marquee-right {
   animation-play-state: paused;
 }
 
-/* FAQ accordion. The legacy markup also carried `transition-all duration-300 ease-in-out`,
-   which is what actually applied there, so that timing is used here. */
-/* Grid-rows trick: animates to the answer's real height, so long answers never get clipped */
+/* FAQ accordion. Animating grid rows lets it open to the answer's real height. */
 .faq-answer {
   display: grid;
   grid-template-rows: 0fr;
@@ -102,7 +99,7 @@
   color: #e75681;
 }
 
-/* Gentle floating animation for the About section skill pills */
+/* Floating skill pills in About */
 @keyframes gentle-float {
   0%,
   100% {
@@ -117,9 +114,8 @@
   animation: gentle-float 6s ease-in-out infinite;
 }
 
-/* ---------- FAQ hand drop (states set by FaqList via data-faq) ---------- */
+/* FAQ hand drop, state comes from data-faq */
 
-/* Drop timing: when the first card leaves, time between cards, how long each fall takes */
 .faq-drop {
   --faq-start: 1000ms;
   --faq-gap: 420ms;
@@ -140,7 +136,7 @@
   animation: faq-hand-in 1100ms cubic-bezier(0.22, 0.8, 0.3, 1.04) both;
 }
 
-/* one little release dip per card, starting when the first card leaves */
+/* the hand dips a little for each card */
 .faq-drop[data-faq="drop"] .faq-hand-dip {
   transform-origin: 80% 10%;
   animation: faq-hand-dip var(--faq-gap) ease-in-out var(--faq-start) var(--n) both;
@@ -181,7 +177,6 @@
   }
 }
 
-/* Leaves the pinch small and tilted, drifts down and settles softly into place */
 @keyframes faq-fall {
   0% {
     opacity: 0;
@@ -214,10 +209,10 @@
   }
 }
 
-/* ---------- FAQ white background preview (class on the section in Faq.tsx) ---------- */
+/* FAQ white background */
 
-/* Full width white band, edge to edge of the screen. The spread shadow paints the white out
-   sideways and the section's clip-path (inset 0 -100vmax) trims it top and bottom. Works in Safari. */
+/* The spread shadow stretches the white to both screen edges and the section's
+   clip-path trims it top and bottom. Safari is fine with this. */
 .faq-light {
   background: #fff;
   box-shadow: 0 0 0 100vmax #fff;
@@ -241,7 +236,7 @@
   border-color: #a3a3a3;
 }
 
-/* 3D pile: grab cursor over a toy, grabbing while dragging (classes set by pile.ts) */
+/* pile.ts sets these on the canvas */
 .faq-pile.hot {
   cursor: grab;
 }
@@ -249,28 +244,27 @@
   cursor: grabbing;
 }
 
-/* ---------- Stack: web + glossy tiles ---------- */
+/* Stack section */
 
-/* Full-bleed white band; the section's clip-path keeps it from bleeding up or down */
 .stack-white {
   background: #fff;
   box-shadow: 0 0 0 100vmax #fff;
 }
 
-/* Animated every scroll frame: keep them on their own layers so nothing else repaints */
+/* these change every scroll frame */
 .stack-pop,
 .stack-hand {
   will-change: transform, opacity;
 }
 
-/* Tile pop-in, driven by --t (0 to 1) from scroll. Defaults to the resting state. */
+/* --t goes from 0 to 1 with scroll */
 .stack-pop {
   opacity: var(--t, 1);
   transform: translate(calc((1 - var(--t, 1)) * var(--dx, 0px)), calc((1 - var(--t, 1)) * var(--dy, 0px)))
     scale(calc(0.55 + 0.45 * var(--t, 1))) rotate(var(--rot, 0deg));
 }
 
-/* Glossy app-icon tile built from a single base colour (--bg) */
+/* Glossy tile, everything comes from --bg */
 .gloss {
   --bg: #151515;
   position: absolute;
@@ -298,7 +292,6 @@
   -webkit-backface-visibility: hidden;
 }
 
-/* Sheen across the top half */
 .gloss::after {
   content: "";
   position: absolute;
@@ -320,7 +313,7 @@
   filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.25)) drop-shadow(0 6px 6px rgb(0 0 0 / 0.35));
 }
 
-/* Staggered tile columns. `top` (not transform) so offsetTop, which the web is measured from, sees it. */
+/* uses top instead of transform because the web is measured with offsetTop */
 .stack-cluster > * {
   position: relative;
 }
@@ -336,8 +329,7 @@
   }
 }
 
-/* Safari can show the back face through the front when face children get their own layers,
-   so each face also switches visibility halfway through the 700ms flip. */
+/* Safari sometimes shows the back through the front, so swap visibility halfway through the flip */
 .card-inner .gloss-front,
 .card-inner .gloss-back {
   transition: visibility 0s linear 0.35s;
@@ -350,9 +342,7 @@
   visibility: visible;
 }
 
-/* Stack hand: slides in from the left edge (--hs) and swaps poses (--o1..3).
-   Defaults show the finished state: in place, shooting pose. */
-/* Phones: tilted so it reaches in from the top left and fires down onto the tiles */
+/* Stack hand. --hs slides it in, --o1 to --o3 swap the poses. Tilted on phones. */
 .stack-hand {
   transform: translate(calc((1 - var(--hs, 1)) * -80%), calc((1 - var(--hs, 1)) * -80%)) rotate(var(--hand-tilt, 0deg));
 }
@@ -371,11 +361,11 @@
   opacity: var(--o3, 1);
 }
 
-/* ---------- Bottom dock: glossy capsules joined by gooey necks ---------- */
+/* Dock */
 .dock {
   position: fixed;
   left: 50%;
-  bottom: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
   z-index: 50;
   width: var(--w);
   height: var(--h);
@@ -385,7 +375,7 @@
 }
 @media (min-width: 640px) {
   .dock {
-    bottom: 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom));
   }
 }
 
@@ -405,7 +395,6 @@
   inset: 0;
 }
 
-/* Every layer shares the same capsule geometry and moves with the same spring */
 .dock-blob,
 .dock-logo,
 .dock-tabs,
@@ -420,8 +409,7 @@
     color 0.25s ease;
 }
 
-/* Solid glossy white like the reference: even a few percent of see-through let page text bleed
-   into the labels. The soft shadow follows the gooey outline and keeps the dock visible on white. */
+/* has to be fully opaque or page text shows through the labels */
 .dock-goo {
   position: absolute;
   inset: -20px -12px;
@@ -456,7 +444,6 @@
   font-weight: 600;
   white-space: nowrap;
 }
-/* Say hi has its own colour, like the tabs */
 .dock-say-pill {
   position: absolute;
   display: flex;
@@ -508,7 +495,7 @@
   }
 }
 
-/* ---------- Contact: receipt printer (components/home/Receipt.tsx) ---------- */
+/* Receipt printer */
 .receipt-scene {
   display: flex;
   flex-direction: column;
@@ -537,7 +524,6 @@
   letter-spacing: 0.25em;
   color: #a1a1aa;
 }
-/* Status light blinks while printing, then stays on */
 .printer-light {
   position: absolute;
   right: 18px;
@@ -558,7 +544,6 @@
   background: #050506;
   box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.8);
 }
-/* The paper sits behind the printer and feeds out of the slot */
 .paper-window {
   position: relative;
   z-index: 1;
@@ -576,7 +561,7 @@
   padding: 30px 16px 26px;
   transform: translateY(-100%);
   animation: paper-print 2.4s steps(20, end) 0.55s forwards;
-  /* torn zigzag bottom edge */
+  /* torn edge */
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
 }
 .paper-rule {

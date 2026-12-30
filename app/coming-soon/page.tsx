@@ -15,7 +15,6 @@ export default function ComingSoonPage() {
     <div className="bg-[#050507] text-neutral-200 font-sans min-h-screen flex flex-col justify-between selection:bg-brand selection:text-white overflow-x-hidden relative">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
 
-      {/* Top Navigation */}
       <header className="w-full relative z-10 border-b border-neutral-800 bg-[#050507]/80 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
           <Link
@@ -34,11 +33,9 @@ export default function ComingSoonPage() {
         </div>
       </header>
 
-      {/* Main Grid */}
       <main className="flex-grow flex items-center py-12 relative z-10">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Left: Terminal Console Box */}
             <div className="lg:col-span-7">
               <div className="bg-[#0b0b0f] border border-white/10 p-6 sm:p-8 relative shadow-2xl">
                 <span className={`${consoleBracket} -top-1 -left-1 border-t-2 border-l-2`} />
@@ -51,7 +48,6 @@ export default function ComingSoonPage() {
                   <span className="text-brand-tint">STATUS: IN PROGRESS</span>
                 </div>
 
-                {/* Mock Console Output */}
                 <div className="bg-black/70 border border-neutral-800 p-4 font-mono text-xs text-neutral-400 space-y-2 h-64 overflow-hidden flex flex-col justify-end">
                   <p className="text-neutral-600">&gt; GIT INIT CASE STUDY ASSETS...</p>
                   <p className="text-neutral-600">&gt; COMPILING UI/UX FRONT END &amp; MOBILE APP</p>
@@ -62,7 +58,6 @@ export default function ComingSoonPage() {
               </div>
             </div>
 
-            {/* Right: Content & Form */}
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-2">
                 <span className="text-xs font-mono text-neutral-500 uppercase tracking-widest block">

@@ -1,6 +1,5 @@
 import type { CaseStudy } from "./types";
 
-// Ported 1:1 from legacy/case_study_nkiruuiux.html
 const nkiruUiux: CaseStudy = {
   slug: "nkiru-uiux",
   legacyFile: "case_study_nkiruuiux.html",

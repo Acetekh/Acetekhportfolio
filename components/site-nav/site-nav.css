@@ -1,27 +1,14 @@
-/* =========================================================================
-   SiteNav: floating white-glass pill that melts (gooey) into a MacBook notch.
-
-   Layers (bottom -> top), all centred on the same geometry:
-     .nav-glass    frosted backdrop blur, follows the body shape
-     .nav-goo      SVG goo filter over two white blobs:
-                     .nav-blob--body    the pill / notch itself
-                     .nav-blob--anchor  sits above the viewport; when the body
-                                        rises into it, the filter fuses them and
-                                        forms the concave "ears" of the notch
-     .nav-content  logo, socials, clock (crisp, unfiltered)
-
-   State lives on [data-state="pill" | "notch"] (set by SiteNav.tsx on scroll).
-   Transitions are defined on the DESTINATION state, so each direction can be
-   choreographed: to notch = shrink, then rise with overshoot; back = drop,
-   then stretch out.
-   ========================================================================= */
+/* Top nav. A glass pill that melts into a notch at the top of the screen on scroll.
+   The anchor blob sits above the screen and the goo filter joins it to the body,
+   which makes the curved corners of the notch. Each state holds the transition
+   used to get to it, so both directions can move differently. */
 
 .site-nav {
-  /* Geometry: pill */
+  /* pill */
   --pill-w: min(1240px, calc(100vw - 24px));
   --pill-h: 60px;
   --pill-top: 12px;
-  /* Geometry: notch */
+  /* notch */
   --notch-w: min(400px, calc(100vw - 48px));
   --notch-h: 46px;
   --notch-r: 22px;
@@ -29,7 +16,7 @@
   --spring: cubic-bezier(0.34, 1.45, 0.64, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* The goo layer extends above the viewport so the anchor blob has room */
+  /* extra room above the screen for the anchor blob */
   --goo-pad: 48px;
 
   position: fixed;
@@ -46,7 +33,6 @@
   }
 }
 
-/* Shared geometry for body, glass and content */
 .site-nav .nav-shape {
   position: absolute;
   left: 50%;
@@ -57,7 +43,7 @@
   border-radius: calc(var(--pill-h) / 2);
 }
 
-/* ---------- Goo layer ---------- */
+/* Goo */
 .site-nav .nav-goo {
   position: absolute;
   left: 0;
@@ -85,14 +71,14 @@
   border-radius: 0 0 20px 20px;
 }
 
-/* ---------- Glass layer ---------- */
+/* Glass */
 .site-nav .nav-glass {
   backdrop-filter: blur(16px) saturate(160%);
-  /* Shadow only: an edge ring here would not follow the goo's rounded outline */
+  /* a border wouldn't follow the goo shape */
   box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
 }
 
-/* ---------- Content layer ---------- */
+/* Content */
 .site-nav .nav-content {
   pointer-events: auto;
   display: grid;
@@ -220,9 +206,7 @@
   }
 }
 
-/* =================== Transitions per destination =================== */
-
-/* -> PILL: drop down first, then stretch out with a springy overshoot */
+/* to pill: drop, then stretch out */
 .site-nav[data-state="pill"] .nav-shape {
   transition:
     top 0.38s var(--ease-out) 0s,
@@ -232,14 +216,13 @@
 }
 
 .site-nav[data-state="pill"] .nav-blob--anchor {
-  /* Lets go late, so a liquid neck stretches before it snaps */
+  /* lets go late so the neck stretches before it snaps */
   transition:
     top 0.45s cubic-bezier(0.6, 0, 0.4, 1) 0.14s,
     width 0.3s var(--ease-out) 0.14s;
 }
 
-/* -> NOTCH: shrink first, then rise into the top edge (overshoots slightly
-   upward, hidden above the viewport) while the anchor drips down to meet it */
+/* to notch: shrink, then rise while the anchor drips down to meet it */
 .site-nav[data-state="notch"] .nav-shape {
   width: var(--notch-w);
   height: var(--notch-h);
@@ -257,10 +240,9 @@
 }
 
 .site-nav[data-state="notch"] .nav-blob--anchor {
-  /* Wider than the notch so the filter grows concave ears at its corners */
+  /* wider than the notch so the corners curve */
   width: calc(var(--notch-w) + 44px);
   top: calc(var(--goo-pad) - 22px);
-  /* Drips down early with a bouncy overshoot to grab the rising body */
   transition:
     top 0.6s cubic-bezier(0.3, 1.9, 0.6, 1) 0.1s,
     width 0.5s var(--ease-out) 0.1s;

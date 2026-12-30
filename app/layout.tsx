@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { site } from "@/lib/site";
+import { media } from "@/lib/media";
 import BottomBlur from "@/components/BottomBlur";
 import "./globals.css";
 
@@ -22,20 +23,25 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: title, template: "%s | ACETEKH" },
   description,
-  icons: { icon: site.logo },
+  icons: { icon: media(site.logo, { width: 64 }) },
   openGraph: {
     type: "website",
     url: "/",
     title,
     description: "Explore my latest projects, case studies, and UI/UX design work.",
-    images: [site.logo],
+    images: [media(site.logo, { width: 1200 })],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description: "Explore my latest projects, case studies, and UI/UX design work.",
-    images: [site.logo],
+    images: [media(site.logo, { width: 1200 })],
   },
+};
+
+// "cover" lets the page (and the bottom blur) reach the very bottom of the phone screen
+export const viewport: Viewport = {
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

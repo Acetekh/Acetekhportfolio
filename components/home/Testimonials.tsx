@@ -55,7 +55,7 @@ function Card({ t, onOpen }: { t: Testimonial; onOpen: (t: Testimonial) => void 
 }
 
 export default function Testimonials() {
-  // Keep the last opened review while the modal fades out
+  // keep the review while the modal fades out
   const [active, setActive] = useState<Testimonial["modal"] | null>(null);
   const [open, setOpen] = useState(false);
 
@@ -90,7 +90,6 @@ export default function Testimonials() {
         </div>
 
         <div className="marquee-container relative w-full overflow-hidden flex flex-col gap-6">
-          {/* Edge fade masks */}
           <div className="pointer-events-none absolute inset-y-0 left-0 w-24 sm:w-48 bg-linear-to-r from-black via-black/70 to-transparent z-20" />
           <div className="pointer-events-none absolute inset-y-0 right-0 w-24 sm:w-48 bg-linear-to-l from-black via-black/70 to-transparent z-20" />
 
@@ -112,7 +111,7 @@ export default function Testimonials() {
         </div>
       </section>
 
-      {/* Full review modal: outside the section so the section's z-10 doesn't trap it (as in the legacy DOM) */}
+      {/* outside the section so its z-index doesn't trap the modal */}
       <div
         role="dialog"
         aria-modal="true"

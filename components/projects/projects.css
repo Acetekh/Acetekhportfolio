@@ -1,14 +1,10 @@
-/* Page-specific rules carried over from legacy/project.html <style>. */
-
-/* Tilt-on-hover: transform is driven by JS (mousemove), this just
-   smooths each frame and the return-to-flat on mouseleave. */
+/* JS sets the transform, this smooths it */
 .projects-page .tilt-card {
   transition: transform 0.15s ease-out;
   will-change: transform;
 }
 
-/* Animated filter transitions: cards fade + settle instead of
-   snapping in/out when the filter changes. */
+/* cards fade in and out when the filter changes */
 .projects-page .project-item {
   transition:
     opacity 0.4s ease,

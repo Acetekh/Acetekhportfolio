@@ -11,7 +11,7 @@ export type ReceiptData = {
   note: string;
 };
 
-/** Barcode bars made from the receipt number, so each receipt gets its own */
+// bars come from the receipt number so every receipt is different
 function bars(seed: string) {
   const out: { w: number; gap: number }[] = [];
   let h = 7;
@@ -22,7 +22,6 @@ function bars(seed: string) {
   return out;
 }
 
-/** A little printer pops up and prints a receipt for the message that was just sent. */
 export default function Receipt({ data, onReset }: { data: ReceiptData; onReset: () => void }) {
   const note = data.note.length > 90 ? `${data.note.slice(0, 88).trimEnd()}...` : data.note;
 

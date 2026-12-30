@@ -1,6 +1,6 @@
 import type { ListItem, Rich as RichText } from "@/content/case-studies/types";
 
-/** Renders `**bold**` spans as <strong className="text-white">; the rest verbatim */
+// **text** becomes bold
 export function Rich({ text }: { text: RichText }) {
   const parts = text.split(/\*\*(.+?)\*\*/g);
   return (
@@ -18,7 +18,6 @@ export function Rich({ text }: { text: RichText }) {
   );
 }
 
-/** "<strong>Lead:</strong> rest of the line" */
 export function LeadText({ item, leadClassName = "text-white" }: { item: ListItem; leadClassName?: string }) {
   return (
     <>

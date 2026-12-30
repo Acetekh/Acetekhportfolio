@@ -7,8 +7,7 @@ import GlossTile from "./GlossTile";
 import { featured, more, type Tool } from "./stack-data";
 import { buildWeb, type Fiber, type Rect, type Web } from "./web-geometry";
 
-/* Scroll timeline, as progress (0 to 1) through the pinned section:
-   hand slides in relaxed, opens to aim, fires, then the web shoots and catches the tiles. */
+// Timeline as scroll progress through the pinned section
 const HAND_IN: [number, number] = [0, 0.16];
 const TO_AIM: [number, number] = [0.17, 0.22];
 const TO_SHOOT: [number, number] = [0.26, 0.29];
@@ -22,9 +21,9 @@ const landAt = (i: number) => branchAt(i) + BRANCH_LEN;
 
 const TILT = [-6, 5, -3, 6, -4, 4];
 
-// Where the web leaves the shooting hand: tips of the folded middle and ring fingers (image is 1144 x 720)
+// fingertips in the shooting pose, the image is 1144x720
 const FIRE_AT = { x: 858 / 1144, y: 393 / 720 };
-// Phones only: same left hand as desktop, tilted down so it reaches in from the top left and fires onto the tiles
+// phones tilt the hand so it comes in from the top left
 const MOBILE_TILT = 40;
 const POSES = ["/image/stack-hand-1.png", "/image/stack-hand-2.png", "/image/stack-hand-3.png"];
 
@@ -39,7 +38,7 @@ function subscribe(cb: () => void) {
   return () => m.removeEventListener("change", cb);
 }
 
-/** Layout position inside `root`, ignoring transforms (tiles are mid-animation when measured) */
+// position inside root, ignoring transforms
 function rectIn(el: HTMLElement, root: HTMLElement): Rect {
   let x = 0;
   let y = 0;
@@ -52,8 +51,7 @@ function rectIn(el: HTMLElement, root: HTMLElement): Rect {
   return { x, y, w: el.offsetWidth, h: el.offsetHeight };
 }
 
-/** One fiber plus a faint shadow line under it. Drawn shadows instead of a CSS filter:
-    a filter would be recalculated on every scroll frame, this costs nothing extra. */
+// The shadow is a second path because a CSS filter would redraw on every scroll frame
 function Strand({ f, a, b, motion }: { f: Fiber; a: number; b: number; motion: boolean }) {
   const dash = {
     "data-a": a,
@@ -73,7 +71,7 @@ function Strand({ f, a, b, motion }: { f: Fiber; a: number; b: number; motion: b
 }
 
 export default function StackWeb() {
-  // Server and reduced-motion users get the finished layout with no pinning
+  // reduced motion gets the finished layout
   const motion = useSyncExternalStore(subscribe, () => !window.matchMedia(REDUCED).matches, () => false);
 
   const trackRef = useRef<HTMLDivElement>(null);
@@ -91,7 +89,7 @@ export default function StackWeb() {
 
   const flip = (name: string) => setFlipped((f) => ({ ...f, [name]: !f[name] }));
 
-  // Measure tiles and rebuild the web whenever the stage changes size
+  // rebuild the web when the stage resizes
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
@@ -100,9 +98,8 @@ export default function StackWeb() {
       const hand = handRef.current;
       if (!hand || els.length < featured.length + 1 || els.some((el) => !el)) return;
       const rects = els.map((el) => rectIn(el!, stage));
-      // Same breakpoint as the CSS (md, on the viewport), not the stage width. Phones get the corner hand.
+      // match the md breakpoint in the CSS
       const wide = window.matchMedia("(min-width: 768px)").matches;
-      // Place the hand so its fingertips sit where the web should start
       const hw = hand.offsetWidth;
       const hh = hand.offsetHeight;
       let origin;
@@ -111,7 +108,7 @@ export default function StackWeb() {
         hand.style.top = `${fireY - hh * FIRE_AT.y}px`;
         origin = { x: hand.offsetLeft + hw * FIRE_AT.x, y: fireY };
       } else {
-        // Fingertip offset from the hand's centre after rotate(MOBILE_TILT)
+        // fingertip position after the rotation
         const t = (MOBILE_TILT * Math.PI) / 180;
         const dx = (FIRE_AT.x - 0.5) * hw;
         const dy = (FIRE_AT.y - 0.5) * hh;
@@ -128,7 +125,6 @@ export default function StackWeb() {
     return () => ro.disconnect();
   }, [motion]);
 
-  // Drive the strands and tiles from scroll position
   useEffect(() => {
     const track = trackRef.current;
     const svg = svgRef.current;
@@ -154,7 +150,7 @@ export default function StackWeb() {
       raf = 0;
       const total = track.offsetHeight - window.innerHeight;
       const p = total > 0 ? clamp(-track.getBoundingClientRect().top / total) : 1;
-      // Above or below the section progress sits at 0 or 1: nothing to redraw
+      // nothing to redraw outside the section
       if (p === lastP) return;
       lastP = p;
       for (const { el, a, b } of paths) el.style.strokeDashoffset = String(1 - ease(seg(p, a, b)));
@@ -162,7 +158,7 @@ export default function StackWeb() {
         const aim = seg(p, ...TO_AIM);
         const shoot = seg(p, ...TO_SHOOT);
         hand.style.setProperty("--hs", String(ease(seg(p, ...HAND_IN))));
-        // Each new pose fades in on top; the old one fades out over the second half so there's no see-through gap
+        // fade the old pose out late so there's no see-through gap
         hand.style.setProperty("--o1", String(1 - seg(aim, 0.5, 1)));
         hand.style.setProperty("--o2", String(Math.min(aim, 1 - seg(shoot, 0.5, 1))));
         hand.style.setProperty("--o3", String(shoot));
@@ -249,7 +245,7 @@ export default function StackWeb() {
     </div>
   );
 
-  // Phones: 3 columns, 2 rows. Desktop: 2 staggered columns (stagger offsets live in home.css)
+  // 3x2 on phones, 2 staggered columns on desktop
   const items = [...featured.map(tile), moreTile];
 
   return (
@@ -266,7 +262,7 @@ export default function StackWeb() {
             </h2>
           </div>
 
-          {/* Bottom padding keeps the tiles clear of the dock */}
+          {/* room for the dock */}
           <div className="relative z-10 grow flex items-center justify-center md:justify-end md:pr-[10%] pb-28 md:pb-36 pt-24 md:pt-0 [--tile:clamp(72px,11svh,100px)] md:[--tile:clamp(76px,11svh,128px)]">
             <div className="stack-cluster grid grid-cols-3 md:grid-cols-2 gap-x-4 sm:gap-x-8 md:gap-x-10 gap-y-5">{items}</div>
           </div>
@@ -292,7 +288,7 @@ export default function StackWeb() {
 
           {web && (
             <>
-              {/* Main strand and branches run behind the tiles */}
+              {/* behind the tiles */}
               <svg
                 ref={svgRef}
                 viewBox={`0 0 ${web.w} ${web.h}`}
@@ -308,7 +304,7 @@ export default function StackWeb() {
                   )),
                 )}
               </svg>
-              {/* Webbing wraps over the front of each tile */}
+              {/* in front of the tiles */}
               <svg
                 ref={frontRef}
                 viewBox={`0 0 ${web.w} ${web.h}`}
@@ -316,7 +312,7 @@ export default function StackWeb() {
                 aria-hidden
               >
                 {web.wraps.map((fibers, i) => (
-                  // Strands thin out over a flipped tile so the text on its back stays readable
+                  // fade over flipped tiles so the text is readable
                   <g
                     key={`w${i}`}
                     className="transition-opacity duration-500"

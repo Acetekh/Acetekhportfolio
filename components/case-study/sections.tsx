@@ -22,18 +22,10 @@ import type {
   TokenLine,
 } from "@/content/case-studies/types";
 
-// Display serif used by the Nkiru hero titles (legacy `.font-serif-luxury`)
+// serif for the Nkiru titles
 const cinzel = Cinzel({ subsets: ["latin"], weight: ["400", "600", "700"] });
 
-/* Literal class maps: Tailwind only sees complete class names */
-
-/*
- * Line heights: in the legacy Tailwind v3 CDN build a responsive font size (sm:text-xl)
- * also reset line-height and won over a base `leading-*`. v4 keeps the `leading-*`, so the
- * matching `sm:leading-*` is spelled out to keep the original rhythm.
- * Spacing: v4 `space-y-*` puts margin under each child (v3: above), so blocks inside a
- * `space-y-6` column drop their legacy `mt-6` (v3 overrode it anyway).
- */
+// Full class names only, Tailwind can't see classes built from pieces
 
 const eyebrowTone: Record<EyebrowTone, string> = {
   neutral: "bg-neutral-800/80 border-white/10 text-neutral-300",
@@ -58,7 +50,7 @@ const cropHeight: Record<Extract<Mockup, { kind: "cropped" }>["crop"], string> =
 const IMAGE_HOVER = "group-hover:scale-105 transition-transform duration-700 ease-out";
 const SCREEN_HOVER = "group-hover:scale-105 transition-transform duration-500";
 
-/* ---------------- Back link ---------------- */
+// Back link
 
 export function BackLink({ label }: { label: string }) {
   return (
@@ -78,7 +70,7 @@ export function BackLink({ label }: { label: string }) {
   );
 }
 
-/* ---------------- Hero ---------------- */
+// Hero
 
 export function Hero({ hero, spacing }: { hero: CaseStudy["hero"]; spacing: CaseStudyLook["heroSpacing"] }) {
   return (
@@ -106,7 +98,7 @@ export function Hero({ hero, spacing }: { hero: CaseStudy["hero"]; spacing: Case
   );
 }
 
-/* ---------------- Metadata grid ---------------- */
+// Metadata grid
 
 export function MetaGrid({ items, card }: { items: CaseStudy["meta"]; card: CaseStudyLook["metaCard"] }) {
   return (
@@ -124,7 +116,7 @@ export function MetaGrid({ items, card }: { items: CaseStudy["meta"]; card: Case
   );
 }
 
-/* ---------------- Screens at natural height (phone mockups) ---------------- */
+// Screens at natural height (phone mockups)
 
 function Screen({ image, sizes, eager = false }: { image: SizedImage; sizes: string; eager?: boolean }) {
   return (
@@ -146,7 +138,7 @@ function Screen({ image, sizes, eager = false }: { image: SizedImage; sizes: str
   );
 }
 
-/* ---------------- Main mockup ---------------- */
+// Main mockup
 
 const MOCKUP_SIZES = "(min-width: 1280px) 1248px, 100vw";
 
@@ -181,7 +173,7 @@ export function MainMockup({ mockup, pad }: { mockup: Mockup; pad: CaseStudyLook
   }
 
   if (mockup.kind === "cropped") {
-    // Fixed frame that shows the top part of a taller cover-fitted image
+    // shows the top of a taller image
     return (
       <section className={sectionClass}>
         <LightboxTrigger
@@ -228,7 +220,7 @@ export function MainMockup({ mockup, pad }: { mockup: Mockup; pad: CaseStudyLook
   );
 }
 
-/* ---------------- Section label ("01 / Problem") ---------------- */
+// Section label
 
 function SectionLabel({ text, tone = "neutral" }: { text: string; tone?: CaseStudyLook["beatLabel"] }) {
   return (
@@ -245,7 +237,7 @@ function SectionLabel({ text, tone = "neutral" }: { text: string; tone?: CaseStu
   );
 }
 
-/* ---------------- Design tokens ---------------- */
+// Design tokens
 
 function swatchColor(s: Swatch) {
   if (s.alpha === undefined) return s.hex;
@@ -340,7 +332,7 @@ export function Tokens({ tokens }: { tokens: DesignTokens }) {
   );
 }
 
-/* ---------------- Beats ---------------- */
+// Beats
 
 const BEAT_SIZES = "(min-width: 1024px) 740px, 100vw";
 
@@ -438,7 +430,7 @@ export function Beats({ beats, look }: { beats: Beat[]; look: CaseStudyLook }) {
   );
 }
 
-/* ---------------- Testimonial ---------------- */
+// Testimonial
 
 export function QuoteBlock({ quote }: { quote: Quote }) {
   return (
@@ -460,7 +452,7 @@ export function QuoteBlock({ quote }: { quote: Quote }) {
   );
 }
 
-/* ---------------- Next project ---------------- */
+// Next project
 
 export function NextProject({ next }: { next: CaseStudy["next"] }) {
   return (

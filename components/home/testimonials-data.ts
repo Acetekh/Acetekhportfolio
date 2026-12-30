@@ -1,15 +1,10 @@
-// Copy kept verbatim from the legacy page, including its known mismatches between the
-// card and the "Read more" modal (e.g. Vivian's card opens "Olivia Martinez").
-// These get fixed in the content pass, not in the port.
-
 export type Testimonial = {
   name: string;
   role: string;
   avatar: string;
   alt: string;
-  /** Text shown (clamped) on the card */
   text: string;
-  /** What the "Read more" modal shows */
+  // full text for the read more modal
   modal: { name: string; role: string; avatar: string; message: string };
 };
 

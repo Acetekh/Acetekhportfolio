@@ -4,11 +4,7 @@ import { useEffect, useRef } from "react";
 
 type Particle = { x: number; y: number; dx: number; dy: number; size: number };
 
-/**
- * Particle constellation, scoped to its positioned parent (the hero section).
- * Dots drift, link up when close, and are pushed away by the cursor.
- * Only animates while the hero is on screen, so it costs nothing further down the page.
- */
+// Hero particles. Only animates while the hero is on screen.
 export default function ParticleCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 

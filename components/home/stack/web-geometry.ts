@@ -1,4 +1,4 @@
-/** Builds the web strands as SVG paths from measured tile positions (stage pixel space). */
+// Builds the web as SVG paths from the measured tile positions
 
 type Pt = { x: number; y: number };
 export type Rect = { x: number; y: number; w: number; h: number };
@@ -9,13 +9,12 @@ export type Web = {
   main: Fiber[];
   branches: Fiber[][];
   wraps: Fiber[][];
-  /** Where each tile starts its pop-in from, relative to its resting spot */
   pop: Pt[];
 };
 
 const PALETTE = ["#ffffff", "#f5f5f5", "#e5e5e5", "#d4d4d4", "#c4c4c4"];
 
-// Seeded so the web looks the same on every render and resize
+// seeded so the web looks the same every time
 function mulberry32(seed: number) {
   return () => {
     seed |= 0;
@@ -35,7 +34,7 @@ const quadD = (p: Pt, c: Pt, q: Pt, t: number): Pt => ({
 });
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
-/** Control point that bows the segment P→Q sideways by `amount` of its length */
+// control point that bends the line from p to q sideways
 function bend(p: Pt, q: Pt, amount: number): Pt {
   const m = lerp(p, q, 0.5);
   const l = dist(p, q) || 1;
@@ -56,7 +55,7 @@ function catmull(pts: Pt[]) {
   return d;
 }
 
-/** A twisted rope of `n` fibers along the curve P→C→Q. Fibers meet at both ends. */
+// a twisted rope of n fibers that meet at both ends
 function rope(p: Pt, c: Pt, q: Pt, n: number, amp: number, rng: () => number, width: [number, number]): Fiber[] {
   const len = dist(p, c) + dist(c, q);
   const steps = Math.max(6, Math.round(len / 16));
@@ -82,7 +81,7 @@ function rope(p: Pt, c: Pt, q: Pt, n: number, amp: number, rng: () => number, wi
   });
 }
 
-/** Closest point on the tile to `from`, pulled slightly onto the tile */
+// closest point on the tile, nudged slightly inside it
 function anchor(r: Rect, from: Pt): Pt {
   const x = Math.min(Math.max(from.x, r.x), r.x + r.w);
   const y = Math.min(Math.max(from.y, r.y), r.y + r.h);
@@ -99,7 +98,6 @@ function nearestSide(r: Rect, p: Pt): "left" | "right" | "top" | "bottom" {
 type Input = {
   w: number;
   h: number;
-  /** Where the web leaves the hand */
   origin: Pt;
   rects: Rect[];
   wide: boolean;
@@ -111,7 +109,7 @@ export function buildWeb({ w, h, origin, rects, wide }: Input): Web {
   const minY = Math.min(...rects.map((r) => r.y));
   const maxY = Math.max(...rects.map((r) => r.y + r.h));
 
-  // Desktop: straight out of the hand to a fork left of the tiles. Phones: down from the hand in the top right corner onto them.
+  // desktop goes out to a fork left of the tiles, phones come down from the top left
   const fork = wide
     ? lerp(origin, { x: minX, y: (minY + maxY) / 2 }, 0.72)
     : { x: w / 2, y: Math.max(origin.y + 30, minY - 28) };
@@ -125,7 +123,7 @@ export function buildWeb({ w, h, origin, rects, wide }: Input): Web {
 
   const wraps = rects.map((r) => {
     const a = anchor(r, fork);
-    // Webbing hugs the half of the tile facing the fork: u runs along that edge, v goes into the tile
+    // wrap the side of the tile facing the fork
     const side = nearestSide(r, a);
     const at = (u: number, v: number): Pt =>
       side === "left"

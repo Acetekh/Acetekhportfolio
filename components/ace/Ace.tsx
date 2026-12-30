@@ -6,15 +6,14 @@ import { onAce, type AceMood } from "./ace-bus";
 
 type Nudge = { at: number; text: string };
 type Props = {
-  /** First thing he says after the page loads */
   greeting?: string;
-  /** Extra lines at set times (ms after load) */
+  // at is ms after load
   nudges?: Nudge[];
-  /** Sit above the fixed bottom dock on phones (home page) */
+  // sit above the dock on phones
   aboveDock?: boolean;
 };
 
-/* Eye openings in the 400x400 bust image (measured from the render) */
+// eye positions in the 400x400 image
 const EYES = [
   { cx: 142.2, cy: 206.5 },
   { cx: 257.8, cy: 206.5 },
@@ -22,7 +21,7 @@ const EYES = [
 const RX = 39.8;
 const RY = 42.5;
 
-/** lid: 0 open .. 1 shut. tilt: brow angle (+ angry, - sad). low: lower lid rising for smiling eyes. */
+// lid goes from 0 (open) to 1 (shut). positive tilt looks angry, negative looks sad.
 const FACES: Record<AceMood, { lid: number; tilt: number; low: number; gaze?: [number, number]; red?: boolean }> = {
   idle: { lid: 0.42, tilt: 0, low: 0 },
   curious: { lid: 0.1, tilt: 0, low: 0 },
@@ -34,19 +33,12 @@ const FACES: Record<AceMood, { lid: number; tilt: number; low: number; gaze?: [n
   sleep: { lid: 1, tilt: 0, low: 0 },
 };
 
-/** Bubble colours per mood */
 const TONES: Partial<Record<AceMood, string>> = { error: "ace-bubble--red", happy: "ace-bubble--yellow", sad: "ace-bubble--blue" };
 
 const SLEEP_AFTER = 30000;
 
-/**
- * Ace, the site mascot (replaces the old hint box). A 3D render with eyes drawn in code on top,
- * so he can blink, follow the cursor and change mood instantly without loading anything extra.
- *
- * Hints: any element can describe itself and Ace reads it out on hover:
- *   <a data-hint="My resume, opens in a new tab">...</a>
- * Other code can make him react with aceSay() from ./ace-bus.
- */
+// Ace, the mascot. The eyes are drawn in SVG over the render so he can blink and react.
+// Give any element a data-hint and he'll say it on hover. Use aceSay() to make him react.
 export default function Ace({ greeting, nudges = [], aboveDock = false }: Props) {
   const [mood, setMood] = useState<AceMood>("idle");
   const [bubble, setBubble] = useState<{ text: string; mood: AceMood } | null>(null);
@@ -64,7 +56,7 @@ export default function Ace({ greeting, nudges = [], aboveDock = false }: Props)
     moodRef.current = mood;
   }, [mood]);
 
-  // Speak / change mood, then drift back to idle
+  // say something, then go back to idle
   useEffect(() => {
     const important = (m: AceMood) => m === "error" || m === "thinking" || m === "happy" || m === "sad";
     const say = (m: AceMood, text: string | undefined, ms: number) => {
@@ -80,7 +72,7 @@ export default function Ace({ greeting, nudges = [], aboveDock = false }: Props)
 
     const off = onAce((e) => say(e.mood, e.text, e.ms ?? 4500));
 
-    // Hover hints (skipped while he is telling you something important)
+    // hover hints, skipped while he's showing a form message
     const onOver = (e: PointerEvent) => {
       const el = (e.target as Element | null)?.closest<HTMLElement>("[data-hint]");
       if (!el || el === hintOwner.current || important(moodRef.current)) return;
@@ -113,11 +105,10 @@ export default function Ace({ greeting, nudges = [], aboveDock = false }: Props)
       timers.forEach(clearTimeout);
       if (resetTimer.current) clearTimeout(resetTimer.current);
     };
-    // greeting/nudges are fixed per page
+    // greeting and nudges never change on a page
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Blink every few seconds
   useEffect(() => {
     let t: ReturnType<typeof setTimeout>;
     const next = () => {
@@ -133,7 +124,7 @@ export default function Ace({ greeting, nudges = [], aboveDock = false }: Props)
     return () => clearTimeout(t);
   }, []);
 
-  // Eyes follow the cursor; doze off after a while with no activity
+  // eyes follow the cursor, he falls asleep when nothing happens for a while
   useEffect(() => {
     let raf = 0;
     let px = 0;
@@ -190,7 +181,7 @@ export default function Ace({ greeting, nudges = [], aboveDock = false }: Props)
     };
   }, []);
 
-  // Mood with a fixed gaze (focus, thinking, sad): point the pupils right away
+  // some moods look in a set direction
   useEffect(() => {
     const g = FACES[mood].gaze;
     if (!g) return;
@@ -241,7 +232,7 @@ export default function Ace({ greeting, nudges = [], aboveDock = false }: Props)
                   className="ace-white"
                   style={{ fill: realFace.red ? "#ffdcdc" : "#fbf7f2", opacity: mood === "happy" ? 0 : 1 }}
                 />
-                {/* happy: the eyes become smiling arcs (^ ^) */}
+                {/* happy eyes are smile arcs */}
                 <path
                   d={`M${e.cx - 19},${e.cy + 10} Q${e.cx},${e.cy - 16} ${e.cx + 19},${e.cy + 10}`}
                   fill="none"
@@ -262,14 +253,14 @@ export default function Ace({ greeting, nudges = [], aboveDock = false }: Props)
                     <circle cx={-4.5} cy={-5.5} r={3.2} fill="#fff" />
                   </g>
                 </g>
-                {/* upper lid: slides down, tilts for angry / sad */}
+                {/* upper lid */}
                 <g className="ace-move" style={{ transform: `rotate(${tilt}deg)`, transformOrigin: `${e.cx}px ${e.cy}px` } as CSSProperties}>
                   <g className="ace-move" style={{ transform: `translateY(${lidY}px)` }}>
                     <path d={`M${L},${-2 * RY - 30} L${R},${-2 * RY - 30} L${R},-6 Q${e.cx},10 ${L},-6 Z`} fill="url(#ace-skin)" />
                     <path d={`M${L + 14},-3 Q${e.cx},10 ${R - 14},-3`} fill="none" stroke="#3a2418" strokeOpacity={0.5} strokeWidth={2.4} strokeLinecap="round" />
                   </g>
                 </g>
-                {/* lower lid: rises with an arched top for smiling eyes */}
+                {/* lower lid */}
                 <g className="ace-move" style={{ transform: `translateY(${lowY}px)` }}>
                   <path d={`M${L},0 Q${e.cx},-16 ${R},0 L${R},${2 * RY + 30} L${L},${2 * RY + 30} Z`} fill="url(#ace-skin)" />
                 </g>

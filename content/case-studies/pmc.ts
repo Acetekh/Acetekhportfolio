@@ -1,6 +1,5 @@
 import type { CaseStudy } from "./types";
 
-// Ported 1:1 from legacy/case_study_pmc.html
 const pmc: CaseStudy = {
   slug: "pmc",
   legacyFile: "case_study_pmc.html",

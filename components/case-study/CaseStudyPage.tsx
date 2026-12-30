@@ -22,7 +22,7 @@ const mainOffset: Record<CaseStudyLook["mainOffset"], string> = {
 
 const MAIN = "w-full max-w-7xl mx-auto px-4 py-12 grow space-y-16";
 
-/** URL-independent frame shared by every case study (legacy <body> + nav + footer) */
+// the same for every case study, so it can be shared across links
 export function CaseStudyShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col justify-between relative overflow-x-hidden pb-32">
@@ -33,12 +33,10 @@ export function CaseStudyShell({ children }: { children: ReactNode }) {
   );
 }
 
-/** Placeholder while the slug-specific content streams in after a client navigation */
 export function CaseStudyFallback() {
   return <main className={`${MAIN} mt-10`} aria-busy="true" />;
 }
 
-/** One case study: hero, metadata, mockup, optional design tokens, three beats, optional quote, next project */
 export default function CaseStudyContent({ study }: { study: CaseStudy }) {
   const { look } = study;
   return (

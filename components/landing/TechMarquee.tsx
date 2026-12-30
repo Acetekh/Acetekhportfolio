@@ -24,7 +24,7 @@ function BadgeSet({ hidden = false }: { hidden?: boolean }) {
   );
 }
 
-/** Infinite right-scrolling badge strip (two identical sets, translated -50% → 0). */
+// two copies of the list so the loop is seamless
 export default function TechMarquee() {
   return (
     <>

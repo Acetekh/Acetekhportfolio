@@ -1,9 +1,5 @@
-/**
- * 3D toy pile for the FAQ, ported from the "Acetekh FAQ playground" prototype.
- * Changes from the prototype: no glow (the floor light pool and the coloured rim lights are gone),
- * screens are plain unlit textures, objects are linked to the site's 7 questions, and keycaps use the real stack.
- * Loaded on demand (three.js is heavy), see FaqPile.tsx.
- */
+// The 3D toy pile in the FAQ. Each toy belongs to one question.
+// three.js is heavy, so FaqPile.tsx only imports this when the section gets close.
 import * as T from "three";
 import * as C from "cannon-es";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
@@ -38,12 +34,11 @@ const SKILLS = [
   "Postgres",
 ];
 
-/* Which question (index in faq-data) each object answers.
-   -1: always in the pile from the start. -2: fixed stands. */
+// Index into faq-data for each toy. -1 means it starts in the pile, -2 is a stand.
 const Q = { work: 0, time: 1, needs: 2, design: 3, team: 4, price: 5, available: 6 } as const;
 const LAST_DROP = 6;
 
-/** Let the browser breathe between heavy setup steps so scrolling never stalls */
+// Yield between setup steps so scrolling doesn't stall
 const breathe = () =>
   new Promise<void>((r) =>
     "requestIdleCallback" in window ? requestIdleCallback(() => r(), { timeout: 120 }) : setTimeout(r, 16),
@@ -76,11 +71,9 @@ type Item = {
 type Opts = {
   small: boolean;
   calm: boolean;
-  /** Spoken lines per question, in question order */
   lines: string[];
-  /** What the monitor types when nothing is open */
+  // typed on the monitor when no question is open
   idle: string;
-  /** Tapping an object linked to a question */
   onSelect: (i: number) => void;
 };
 
@@ -113,7 +106,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
   key.shadow.bias = -0.0012;
   key.shadow.normalBias = 0.06;
   Object.assign(key.shadow.camera, { left: -8, right: 8, top: 10, bottom: -8, near: 1, far: 34 });
-  // Neutral fill from the right in place of the prototype's coloured rim lights
+  // soft fill from the right
   const fill = new T.DirectionalLight("#ffffff", 0.8);
   fill.position.set(7, 6, 4);
   S.add(key, fill);
@@ -123,7 +116,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
   (W.solver as C.GSSolver).iterations = 14;
   W.defaultContactMaterial.friction = 0.45;
   W.defaultContactMaterial.restitution = 0.28;
-  // The monitor slides along the invisible walls with no friction, otherwise it can get pinned up in the air
+  // no friction against the walls, otherwise the monitor can get stuck in the air
   const wallMat = new C.Material("wall");
   const monMat = new C.Material("monitor");
   W.addContactMaterial(new C.ContactMaterial(monMat, wallMat, { friction: 0, restitution: 0.1 }));
@@ -150,7 +143,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
     return t;
   };
 
-  /* materials and shape helpers */
+  // materials and shapes
   const clay = (c: string, o: T.MeshPhysicalMaterialParameters = {}) =>
     new T.MeshPhysicalMaterial({ color: c, roughness: 0.48, clearcoat: 0.45, clearcoatRoughness: 0.35, ...o });
   const glass = (c: string) =>
@@ -214,7 +207,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
   const tube = (pts: V[], r: number, n = 80) => new T.TubeGeometry(new T.CatmullRomCurve3(pts.map((p) => new T.Vector3(...p))), n, r, 16);
 
   const items: Item[] = [];
-  /* shapes: [hx,hy,hz, x,y,z] box, or [r, x,y,z] sphere */
+  // box: [hx, hy, hz, x, y, z], sphere: [r, x, y, z]
   function item(
     tag: number,
     parts: T.Object3D[],
@@ -253,7 +246,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
     return it;
   }
 
-  /* monitor */
+  // monitor
   const scr = document.createElement("canvas");
   scr.width = 640;
   scr.height = 480;
@@ -273,7 +266,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
   const q = sp.attributes.position;
   for (let i = 0; i < q.count; i++) q.setZ(i, 0.14 * (1 - (q.getX(i) / 1.31) ** 2 * 0.5 - (q.getY(i) / 0.98) ** 2 * 0.5));
   sp.computeVertexNormals();
-  // Unlit screen: shows the text as is, no emissive glow
+  // unlit so the screen text isn't affected by lights
   const screenMat = new T.MeshBasicMaterial({ map: sTex, toneMapped: false });
   const mon = item(
     -1,
@@ -300,7 +293,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
 
   await breathe();
 
-  /* chunky stands that lift the monitor and the question mark above the pile */
+  // stands for the monitor and the question mark
   const knob = (x: number) => mesh(new T.SphereGeometry(0.14, 20, 16), M.yellow, x, 0, 1.02);
   item(
     -2,
@@ -315,7 +308,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
     body: { type: C.Body.KINEMATIC, allowSleep: false },
   });
 
-  /* question mark: "what do you need from me" */
+  // question mark
   const qp: V[] = [];
   for (let i = 0; i <= 14; i++) {
     const a = Math.PI * 0.98 - (i / 14) * Math.PI * 1.38;
@@ -339,7 +332,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
     { rot: [0, -0.22, -0.06], body: { fixedRotation: true } },
   );
 
-  /* loose balls: "how much do you charge" (they land like coins) */
+  // balls (pricing)
   (
     [
       [0.42, glass("#ffb300"), -3.3, 0.9],
@@ -348,11 +341,11 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
       [0.38, glass("#ff2f6b"), 1.9, 1.7],
     ] as [number, T.Material, number, number][]
   ).forEach(([r, m, x, z]) =>
-    // Extra damping so the balls stop rolling instead of drifting around forever
+    // stop them rolling forever
     item(Q.price, [mesh(new T.SphereGeometry(r, 36, 28), m)], [[r, 0, 0, 0]], 0.5, [x, 2, z], { body: { angularDamping: 0.7, linearDamping: 0.2 } }),
   );
 
-  /* keycaps with the real stack: "can you join an existing team or codebase" */
+  // keycaps (joining a team)
   const kc = [
     [P.yellow, P.ink],
     [P.cream, P.ink],
@@ -394,7 +387,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
 
   await breathe();
 
-  /* alarm clock showing the visitor's real time: "how long does a project take" */
+  // clock with the visitor's local time (timelines)
   const hh = mesh(cap(0.075, 0.42), M.pink);
   const mm = mesh(cap(0.06, 0.68), M.ink);
   const hp = new T.Group();
@@ -437,7 +430,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
 
   await breathe();
 
-  /* phone with a curly cord: "are you open to new work" */
+  // phone with a curly cord (availability)
   const coil: V[] = [];
   for (let i = 0; i <= 190; i++) {
     const t = i / 190;
@@ -484,7 +477,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
 
   await breathe();
 
-  /* mobile: "how do we work together" (web and mobile, start to finish) */
+  // mobile (how we work)
   const ui = cv(300, 600, (g) => {
     const r = (x: number, y: number, w: number, h: number, k: number, c: string) => {
       g.fillStyle = c;
@@ -528,7 +521,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
     { rot: [-0.15, -0.25, -0.18] },
   );
 
-  /* pencil and glass cursor: "can you do both the design and the code" */
+  // pencil and cursor (design and code)
   item(
     Q.design,
     [
@@ -558,7 +551,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
 
   await breathe();
 
-  /* cable: a little physics rope from the monitor, ending in a plug */
+  // monitor cable, a short rope with a plug
   const N = 22;
   const nodes: C.Body[] = [];
   const SP = 0.36;
@@ -589,7 +582,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
     roped = cable.visible = plug.visible = true;
   }
 
-  /* screen typing */
+  // typing on the screen
   let msg = "";
   let shown = 0;
   let tAcc = 0;
@@ -623,9 +616,8 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
     return true;
   }
 
-  /* sizing: always ~9 world units wide, floor pinned near the bottom */
-  // World units the camera looks right of centre, which shifts the pile left under the headline.
-  // As far as it goes without clipping the toys against the wall at the left edge.
+  // sizing: about 9 units wide with the floor near the bottom.
+  // SHIFT_X moves the pile left under the headline, as far as it can go before the toys clip.
   const SHIFT_X = small ? 0.45 : 0.7;
   let topY = 14;
   let needsRender = true;
@@ -640,7 +632,6 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
     const H = 2 * t * D;
     const cy = H / 2 - 1.15;
     topY = H;
-    // Looking slightly right of centre moves the pile left, so it lines up under the headline
     cam.position.set(SHIFT_X, cy + D * 0.15, D);
     cam.lookAt(SHIFT_X, cy, 0);
     needsRender = true;
@@ -673,8 +664,8 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
     feat = [];
   }
   const dropped = new Set<number>();
-  /* Drops wait in a queue until the stands and monitor have landed (in physics time, so it also holds
-     while the pile is off screen), then come in one by one. Landing on falling stands flings things. */
+  // Drops wait until the stands and monitor have landed, then come in one at a time.
+  // Anything that lands on a stand that's still falling gets flung.
   const waiting: number[] = [];
   let gap = 0;
   const drop = (i: number) => {
@@ -696,7 +687,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
   };
   const land = (i: number) => {
     poke();
-    // Keycaps start at different heights already; everything else stacks a little so it doesn't collide on spawn
+    // stagger spawn heights so things don't collide on spawn
     items.filter((k) => k.tag === i).forEach((k, n) => spawn(k, k.cap ? 0 : n));
     if (i === LAST_DROP) {
       if (calm) rope();
@@ -705,7 +696,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
     }
   };
 
-  /* opening a question: its object leaps forward, spins, then falls back */
+  // opening a question makes its toy jump forward and spin
   const fq = new T.Quaternion();
   const tq = new T.Quaternion();
   function feature(i: number) {
@@ -730,7 +721,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
     if (i === Q.work) mon.wv += 1.6;
   }
 
-  /* drag, throw, tap */
+  // drag, throw and tap
   const ray = new T.Raycaster();
   const pt = new T.Vector2();
   const pl = new T.Plane();
@@ -809,7 +800,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
 
   function step(dt: number) {
     release(dt);
-    /* nudge anything that blocks the monitor's screen off to the side */
+    // push anything covering the screen out of the way
     if (clearT > 0) {
       clearT -= dt;
       const m = mon.b.position;
@@ -835,14 +826,13 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
       b.quaternion.set(fq.x, fq.y, fq.z, fq.w);
     }
     feat = feat.filter((f) => f.t < 2.1);
-    /* safety net: if the monitor ever stalls up high, put it back over its stand and let it fall */
+    // if the monitor stalls up high, drop it back onto its stand
     if (mon.live && held?.k !== mon && mon.b.position.y > 6 && Math.abs(mon.b.velocity.y) < 0.5) {
       mon.b.position.x = mon.home[0];
       mon.b.position.z = mon.home[2];
       mon.b.velocity.set(0, -4, 0);
       mon.b.wakeUp();
     }
-    /* the monitor always finds its way back onto its stand */
     if (mon.live && held?.k !== mon) {
       const b = mon.b;
       const h = mon.home;
@@ -857,7 +847,7 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
         if (off > 0.5) b.velocity.y = (4.6 - b.position.y) * 5;
       }
     }
-    /* stands fall on a fixed track so they always land in the same spot */
+    // stands fall straight down so they always land in the same place
     for (const k of items)
       if (k.tag === -2 && k.live) {
         const b = k.b;
@@ -903,18 +893,18 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
     hp.rotation.z = (-((d.getHours() % 12) + m / 60) / 12) * Math.PI * 2;
   }
 
-  // Compile every shader now, off the main thread where supported, so the first frame doesn't freeze the page
+  // compile shaders up front so the first frame doesn't freeze
   const hidden = [...items.map((k) => k.g), cable, plug];
   hidden.forEach((o) => (o.visible = true));
   try {
     await R.compileAsync(S, cam);
   } catch {
-    /* older browsers: shaders compile on first render instead */
+    // older browsers compile on first render
   }
   hidden.forEach((o) => (o.visible = false));
   await breathe();
 
-  // Only render while the canvas is on screen
+  // only render while on screen
   let prev = 0;
   let seen = false;
   let raf = 0;
@@ -933,16 +923,15 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
       R.render(S, cam);
       settleCheck(dt);
     } else if (screenChanged || needsRender) {
-      // Settled pile: only redraw when the cursor blinks (about twice a second), not 60 times
+      // when settled, only redraw for the cursor blink
       sync();
       R.render(S, cam);
     }
     needsRender = false;
   }
-  /* Physics engines rarely reach perfect rest (balls roll, the cable twitches). Once everything has been
-     nearly still for a second, put it all to sleep. Any drop, tap or open question wakes it again. */
+  // Physics never fully stops on its own, so once things have been nearly still
+  // for a second we put everything to sleep. Any drop, tap or question wakes it.
   let stillFor = 0;
-  /** Seconds since the last drop, tap or opened question */
   let sinceEvent = 0;
   const poke = () => (sinceEvent = 0);
   function settleCheck(dt: number) {
@@ -954,16 +943,16 @@ export async function makePile(canvas: HTMLCanvasElement, { small, calm, lines, 
       !waiting.length &&
       items.every((k) => !k.live || k.tag === -2 || (k.b.velocity.length() < 0.25 && k.b.angularVelocity.length() < 0.5)) &&
       (!roped || nodes.every((n) => n.velocity.length() < 0.4));
-    // Never freeze within 2.5s of an event: things like the cable start still and only then topple over
+    // wait 2.5s after an event, the cable can sit still for a moment before it tips over
     stillFor = slow && sinceEvent > 2.5 ? stillFor + dt : 0;
-    // Also freeze 4s after the last event even if something is wedged and still twitching
+    // and sleep after 4s anyway in case something is wedged and twitching
     const quiet = !held && !feat.length && clearT <= 0 && !waiting.length && sinceEvent > 4;
     if (stillFor < 1 && !quiet) return;
     stillFor = 0;
     items.forEach((k) => k.live && k.tag !== -2 && k.b.sleep());
     if (roped) nodes.forEach((n) => n.sleep());
   }
-  /** Anything still moving? When not, physics and rendering pause until something changes. */
+  // physics and rendering pause when this is false
   function busy() {
     if (held || feat.length || clearT > 0 || shown < msg.length || waiting.length) return true;
     for (const k of items) {
