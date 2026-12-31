@@ -131,14 +131,6 @@ const authentication: CaseStudy = {
     text: "\"Execution was fast, communication was clear, and the visual detail on the frontend was top-tier.\"",
     author: "Client Name",
     role: "Role @ Company"
-  },
-  next: {
-    href: "/coming-soon",
-    title: "PMC",
-    image: {
-      src: "/image/pmc.png",
-      alt: "PlugOnJerseys preview"
-    }
   }
 };
 

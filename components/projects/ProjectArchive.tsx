@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
+import ParticleCanvas from "./ParticleCanvas";
 import TiltCard from "./TiltCard";
 import { projectFilters, projects, type Project, type ProjectFilter } from "@/content/projects";
 
@@ -144,15 +145,16 @@ export default function ProjectArchive() {
 
   return (
     <>
-      <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-20">
-        <div>
+      <div className="relative flex flex-col md:flex-row items-center justify-between gap-6 py-12 mb-12">
+        <ParticleCanvas />
+        <div className="relative">
           <span className="text-xs uppercase font-mono tracking-widest text-neutral-400">Archive</span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mt-1">
             All <span className="text-neutral-500">Projects</span>
           </h1>
         </div>
 
-        <div className="flex items-center gap-1 sm:gap-2 p-1.5 bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-full">
+        <div className="relative flex items-center gap-1 sm:gap-2 p-1.5 bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-full">
           {projectFilters.map((f) => (
             <button
               key={f.value}

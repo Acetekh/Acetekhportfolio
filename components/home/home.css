@@ -623,3 +623,371 @@
     opacity: 1;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-pill {
+    animation: none;
+  }
+}
+
+/* Client stories */
+.client-stage {
+  --S: 88px;
+  --gap: 16px;
+  --W: min(860px, calc(100% - 2 * (var(--S) + var(--gap))));
+  position: relative;
+  height: 460px;
+}
+.client-card {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #fff;
+  transition:
+    left 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+    width 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+    height 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.client-card[data-pos="0"] {
+  left: calc(50% - var(--W) / 2);
+  width: var(--W);
+  height: 100%;
+  z-index: 2;
+}
+.client-card[data-pos="-1"] {
+  left: calc(50% - var(--W) / 2 - var(--gap) - var(--S));
+  width: var(--S);
+  height: 72%;
+  z-index: 1;
+}
+.client-card[data-pos="1"] {
+  left: calc(50% + var(--W) / 2 + var(--gap));
+  width: var(--S);
+  height: 72%;
+  z-index: 1;
+}
+/* fixed width so the text doesn't reflow while the card resizes */
+.client-text {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--W) * 0.52);
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  color: #17171c;
+  transition: opacity 0.3s ease 0.3s;
+}
+.client-card:not([data-pos="0"]) .client-text {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+.client-image {
+  position: absolute;
+  inset: 14px 14px 14px 52%;
+  overflow: hidden;
+  border-radius: 18px;
+  transition: inset 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.client-card:not([data-pos="0"]) .client-image {
+  inset: 6px;
+  border-radius: 22px;
+}
+.client-chip {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1f1f3;
+  color: #17171c;
+}
+
+/* below lg there isn't room for the strips, so show one stacked card */
+@media (max-width: 1023px) {
+  .client-stage {
+    height: auto;
+  }
+  .client-card[data-pos="0"] {
+    position: relative;
+    top: auto;
+    left: auto;
+    translate: none;
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .client-card:not([data-pos="0"]) {
+    display: none;
+  }
+  .client-text {
+    position: relative;
+    width: auto;
+    padding: 24px;
+    gap: 20px;
+  }
+  .client-image {
+    position: relative;
+    inset: auto;
+    height: 240px;
+    margin: 12px 12px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-card,
+  .client-text,
+  .client-image {
+    transition: none;
+  }
+}
+
+/* latest works: pinned while you scroll, folders tilt in and out */
+.show-track {
+  position: relative;
+  height: calc(var(--count) * 100svh);
+}
+.show-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 360px;
+  gap: 40px;
+  align-items: center;
+  overflow: visible clip;
+}
+.show-ruler {
+  position: relative;
+  z-index: 2;
+  height: 56vh;
+}
+/* folders slide under this as they leave, so they pass behind the ruler */
+.show-ruler::before {
+  content: "";
+  position: absolute;
+  top: -50vh;
+  bottom: -50vh;
+  left: -100vw;
+  right: -60px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to right, var(--color-ink) calc(100% - 90px), transparent);
+}
+.show-tick {
+  position: absolute;
+  left: 0;
+  top: calc(var(--t) * 100%);
+  height: 1px;
+  width: calc(14px + var(--n, 0) * 34px);
+  background: rgb(255 255 255 / calc(0.3 + var(--n, 0) * 0.5));
+}
+.show-tick.major {
+  width: calc(30px + var(--n, 0) * 34px);
+}
+.show-head {
+  position: absolute;
+  left: 0;
+  top: calc(var(--at, 0) * 100%);
+  width: 72px;
+  height: 2px;
+  margin-top: -0.5px;
+  background: var(--color-brand-tint);
+}
+.show-name {
+  position: absolute;
+  left: 44px;
+  top: calc(var(--t) * 100%);
+  translate: calc(var(--n, 0) * 36px) -50%;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #8a8a8f;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.show-name:hover {
+  color: #fff;
+}
+.show-name.is-on {
+  color: var(--color-brand-tint);
+}
+.show-stage {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+.show-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100%, 540px);
+  transform: translate(-50%, -50%) translate(calc(var(--a, 0) * -72%), calc(var(--d, 0) * 100%))
+    rotate(calc(var(--d, 0) * 24deg)) scale(calc(1 - var(--a, 0) * 0.42));
+  will-change: transform;
+}
+.show-infos {
+  position: relative;
+  height: 280px;
+}
+.show-info {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+/* phones and tablets: ticks run along the top, folder in the middle, details below */
+@media (max-width: 1023px) {
+  .show-pin {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    gap: 28px;
+    padding: 96px 0 120px;
+  }
+  .show-ruler {
+    height: 36px;
+  }
+  .show-tick {
+    top: auto;
+    bottom: 0;
+    left: calc(var(--t) * 100%);
+    width: 1px;
+    height: calc(8px + var(--n, 0) * 16px);
+  }
+  .show-tick.major {
+    width: 1px;
+    height: calc(14px + var(--n, 0) * 16px);
+  }
+  .show-head {
+    top: auto;
+    bottom: 0;
+    left: calc(var(--at, 0) * 100%);
+    width: 2px;
+    height: 34px;
+    margin: 0 0 0 -0.5px;
+  }
+  .show-stage {
+    height: min(76vw, 380px);
+  }
+  .show-name,
+  .show-ruler::before {
+    display: none;
+  }
+  .show-card {
+    width: min(88%, 460px);
+    transform: translate(-50%, -50%) translateX(calc(var(--d, 0) * 112%)) rotate(calc(var(--d, 0) * 8deg))
+      scale(calc(1 - var(--a, 0) * 0.2));
+  }
+  .show-infos {
+    height: 120px;
+  }
+  .show-info {
+    justify-content: flex-start;
+  }
+}
+
+/* folder */
+.folder {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  container-type: inline-size;
+}
+.folder-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.folder-back path {
+  fill: color-mix(in srgb, var(--tint) 85%, #000);
+}
+.folder-shot {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 15%;
+  height: 62%;
+  overflow: hidden;
+  border-radius: 3.5cqw;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+}
+.folder-front {
+  position: absolute;
+  inset: 0;
+  clip-path: url(#folder-front);
+  color: #fff;
+}
+.folder-frost {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 30%;
+}
+.folder-frost::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--tint) 45%, transparent),
+    color-mix(in srgb, var(--tint) 55%, #000 35%)
+  );
+}
+.folder-edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.folder-edge path {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.35);
+  stroke-width: 1;
+}
+.folder-type {
+  position: absolute;
+  top: 47%;
+  right: 6%;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 2.8cqw;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.folder-logo {
+  position: absolute;
+  left: 6%;
+  bottom: 7%;
+  width: 19cqw;
+  height: 19cqw;
+  display: grid;
+  place-items: center;
+  border-radius: 5cqw;
+  font-size: 7.5cqw;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: rgb(255 255 255 / 0.14);
+  border: 1px solid rgb(255 255 255 / 0.3);
+}
+/* real logos are used as a mask so they always come out white on the glass */
+.folder-logo-mark {
+  width: 58%;
+  height: 58%;
+  background: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}

@@ -4,7 +4,7 @@ const awh: CaseStudy = {
   slug: "awh",
   legacyFile: "case_study_awh.html",
   seo: {
-    title: "AWH — Luxury Timepieces & WhatsApp Concierge",
+    title: "AWH | Luxury Timepieces & WhatsApp Concierge",
     description: "Portfolio of Philip Clement, showcasing frontend development projects, UI/UX design case studies, and web applications."
   },
   look: {
@@ -122,24 +122,7 @@ const awh: CaseStudy = {
         }
       ]
     }
-  ],
-  quote: {
-    meta: [
-      "Feedback",
-      "Verified Project"
-    ],
-    text: "I wanted a simple and effective solution for managing my watch collection. The platform exceeded my expectations with its intuitive interface and robust features.",
-    author: "AWH Founder",
-    role: "Private Collector"
-  },
-  next: {
-    href: "/coming-soon",
-    title: "PMC",
-    image: {
-      src: "/image/pmc.png",
-      alt: "PlugOnJerseys preview"
-    }
-  }
+  ]
 };
 
 export default awh;

@@ -1,15 +1,14 @@
 import type { NextConfig } from "next";
-import { caseStudySlugs } from "./content/case-studies";
 
 // old site URLs, so links people already shared still work
 const caseStudyRedirects: Record<string, string> = {
-  case_study_ace: "ace",
+  // case_study_ace: "ace",
   case_study_aruna: "aruna",
-  case_study_authentication: "authentication",
+  // case_study_authentication: "authentication",
   case_study_awh: "awh",
   case_study_crestone: "crestone",
-  case_study_designflow: "designflow",
-  case_study_fams: "fams",
+  // case_study_designflow: "designflow",
+  // case_study_fams: "fams",
   case_study_fashion: "fashion",
   case_study_icecream: "icecream",
   // case_study_nkiruuiux: "nkiru-uiux",
@@ -20,8 +19,8 @@ const caseStudyRedirects: Record<string, string> = {
   case_study_sleek: "sleek",
   case_study_social: "social",
   case_study_ujobme: "ujobme",
-  flutter_casestudy_guideapp: "guideapp",
-  ux_caseStudy_crestone: "crestone-ux",
+  // flutter_casestudy_guideapp: "guideapp",
+  // ux_caseStudy_crestone: "crestone-ux",
   julia: "julia",
 };
 
@@ -55,17 +54,6 @@ const nextConfig: NextConfig = {
         pathname: "/dvcuxyh99/**",
       },
     ],
-  },
-
-  // Case study pages stream, so a missing one would still answer 200.
-  // Anything that isn't a real slug goes to a path with no route, which is a proper 404.
-  async rewrites() {
-    const known = caseStudySlugs.join("|");
-    return {
-      beforeFiles: [{ source: `/projects/:slug((?!(?:${known})$)[^/]+)`, destination: "/no-such-page" }],
-      afterFiles: [],
-      fallback: [],
-    };
   },
 
   async redirects() {

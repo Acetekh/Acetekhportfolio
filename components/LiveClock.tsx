@@ -6,7 +6,7 @@ function formatTime(d: Date) {
   return d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
 }
 
-/** Visitor's local time, ticking. Renders "--:--" on the server to avoid a hydration mismatch. */
+// shows --:-- on the server so it doesn't mismatch when it hydrates
 export default function LiveClock({ className }: { className?: string }) {
   const [time, setTime] = useState<string | null>(null);
 

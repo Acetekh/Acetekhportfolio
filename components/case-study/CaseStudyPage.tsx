@@ -13,6 +13,7 @@ import {
   Tokens,
 } from "@/components/case-study/sections";
 import type { CaseStudy, CaseStudyLook } from "@/content/case-studies/types";
+import { nextCaseStudy } from "@/content/case-studies";
 
 const mainOffset: Record<CaseStudyLook["mainOffset"], string> = {
   none: "",
@@ -49,7 +50,7 @@ export default function CaseStudyContent({ study }: { study: CaseStudy }) {
         {study.tokens && <Tokens tokens={study.tokens} />}
         <Beats beats={study.beats} look={look} />
         {study.quote && <QuoteBlock quote={study.quote} />}
-        <NextProject next={study.next} />
+        <NextProject next={nextCaseStudy(study.slug)} />
       </main>
     </LightboxProvider>
   );

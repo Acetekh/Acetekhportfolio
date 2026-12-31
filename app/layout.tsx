@@ -15,7 +15,7 @@ const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
 });
 
-const title = "ACETEKH — Frontend Developer & UI/UX Designer Portfolio";
+const title = "ACETEKH | Product Engineer";
 const description =
   "Portfolio of Philip Clement, showcasing frontend development projects, UI/UX design case studies, and web applications.";
 
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
 };
 
-// "cover" lets the page (and the bottom blur) reach the very bottom of the phone screen
+// lets the page and the bottom blur reach the bottom of the phone screen
 export const viewport: Viewport = {
   viewportFit: "cover",
 };

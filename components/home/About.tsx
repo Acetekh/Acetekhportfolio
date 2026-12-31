@@ -1,5 +1,5 @@
 import type { ComponentType, CSSProperties } from "react";
-import Reveal from "@/components/Reveal";
+import HireActions from "./HireActions";
 import {
   DatabaseDesignIcon,
   FrontendDevIcon,
@@ -31,19 +31,6 @@ const rightPills: Pill[] = [
 
 // below lg the same pills sit in a row under the heading
 const allPills = [...leftPills, ...rightPills];
-
-const focusCards = [
-  {
-    Art: UiUxDesignIcon,
-    title: "UI/UX & Interface Design",
-    text: "Figma wireframes, interactive prototypes, and design systems built with clear structure and typography.",
-  },
-  {
-    Art: FrontendDevIcon,
-    title: "Frontend & Mobile Build",
-    text: "Semantic web components, Tailwind CSS styling, and mobile apps built with React Native.",
-  },
-];
 
 function FloatingPill({ pill }: { pill: Pill }) {
   return (
@@ -102,19 +89,7 @@ export default function About() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        {focusCards.map((c, i) => (
-          <Reveal
-            key={c.title}
-            delay={i * 90}
-            className="p-8 bg-[#0f0f11] border border-white/10 hover:border-neutral-500 rounded-2xl transition-all duration-300 text-left"
-          >
-            <c.Art size={44} className="mb-5" />
-            <h3 className="text-white font-bold text-xl mb-2">{c.title}</h3>
-            <p className="text-neutral-400 text-sm leading-relaxed">{c.text}</p>
-          </Reveal>
-        ))}
-      </div>
+      <HireActions />
     </section>
   );
 }

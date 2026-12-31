@@ -5,13 +5,13 @@ import { useEffect, useRef, useState } from "react";
 const stats = [
   { target: 15, suffix: "+", label: "Projects Built" },
   { target: 2, suffix: "+", label: "Years Experience" },
-  { target: 100, suffix: "%", label: "Client Satisfaction" },
+  { target: 4, suffix: "", label: "Live Sites" },
 ];
 
 const SPEED = 95;
 const STEP_MS = 25;
 
-/** Quick stats row; counts up once when it scrolls into view. */
+// counts up once when it scrolls into view
 export default function StatsCounters() {
   const ref = useRef<HTMLDivElement>(null);
   const [values, setValues] = useState(() => stats.map(() => 0));

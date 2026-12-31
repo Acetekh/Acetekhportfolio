@@ -1,42 +1,48 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 import Brackets from "@/components/Brackets";
-import Reveal from "@/components/Reveal";
+import { media } from "@/lib/media";
+import WorkShowcase from "./WorkShowcase";
 
 const projects = [
   {
     title: "SocialLite",
-    category: "Frontend / Social Media Platform",
+    type: "Social media agency",
+    initials: "SL",
+    logo: "/logos/sociallite.svg",
     image: "/image/sociallite.png",
-    href: "https://social-lite-tau.vercel.app/",
-    description:
-      "SocialLite is a social media platform that allows users to connect, share content, and engage with a community. It features a user friendly interface, real time updates, and various tools for content creation and interaction.",
+    caseStudy: "/projects/social",
+    live: "https://social-lite-tau.vercel.app/",
+    color: "#3b7bf0",
   },
   {
     title: "Plugonjerseys",
-    category: "Frontend / E-Commerce",
+    type: "E-commerce store",
+    initials: "PJ",
+    logo: "https://res.cloudinary.com/dvcuxyh99/image/upload/e_trim/e_make_transparent:20/f_png,w_300/acetekh/plugonjerseys-logo",
     image: "/image/plugonjerseys.png",
-    href: "https://www.plugonjerseys.com",
-    description:
-      "Plugonjerseys is an e-commerce platform that specializes in selling high quality sports jerseys. It offers a seamless shopping experience, secure payment option through whatsapp, and a wide range of products for sports enthusiasts.",
+    caseStudy: "/projects/plug",
+    live: "https://www.plugonjerseys.com",
+    color: "#d6303a",
   },
   {
     title: "Remote",
-    category: "Frontend / Remote Work Platform",
+    type: "Remote work platform",
+    initials: "R",
+    logo: "/logos/remote.svg",
     image: "/image/remote.png",
-    href: "https://remote-olive.vercel.app/",
-    description:
-      "Remote work platform for seamless collaboration, connections, and communication. connect remote professionals, manage projects, and foster a productive virtual work environment.",
+    caseStudy: "/projects/remote",
+    live: "https://remote-olive.vercel.app/",
+    color: "#2db985",
   },
-];
+].map((p) => ({ ...p, frost: media(p.image, { width: 400, blur: 1200 }) }));
 
 export default function FeaturedProjects() {
   return (
     <>
       <span id="featured-work"> </span>
-      <section className="w-full max-w-6xl mx-auto px-4 py-16 sm:py-24" id="projects">
-        <div className="text-center mb-16">
+      <section className="w-full max-w-6xl mx-auto px-4 pt-16 sm:pt-24" id="projects">
+        <div className="text-center">
           <span className="block leading-6 text-xs uppercase font-mono tracking-widest text-neutral-400">
             Latest Works
           </span>
@@ -45,56 +51,9 @@ export default function FeaturedProjects() {
           </h2>
         </div>
 
-        <div className="space-y-24">
-          {projects.map((p, i) => {
-            // odd rows swap sides
-            const flipped = i % 2 === 1;
-            return (
-              <Reveal
-                key={p.title}
-                delay={i * 90}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
-              >
-                <div className={`lg:col-span-7 relative group ${flipped ? "order-1 lg:order-2" : ""}`}>
-                  <div className="relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl transition-transform duration-500 group-hover:-translate-y-1">
-                    <Image
-                      src={p.image}
-                      alt="Project Mockup"
-                      fill
-                      sizes="(min-width: 1152px) 640px, (min-width: 1024px) 58vw, 100vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                    />
-                  </div>
-                </div>
+        <WorkShowcase projects={projects} />
 
-                <div className={`lg:col-span-5 ${flipped ? "pr-0 lg:pr-4 order-2 lg:order-1" : "pl-0 lg:pl-4"}`}>
-                  <span className="block leading-6 text-xs font-mono font-semibold tracking-wider text-brand-tint/70">
-                    {p.category}
-                  </span>
-                  <h3 className="mt-4 text-2xl sm:text-4xl/10 font-bold tracking-tight text-white leading-tight">
-                    {p.title}
-                  </h3>
-                  <p className="mt-4 text-neutral-400 text-sm leading-relaxed sm:text-base/6">{p.description}</p>
-                  <div className="mt-4 pt-2">
-                    <a
-                      href={p.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Open ${p.title} live site`}
-                      data-hint-label="Live Link"
-                      data-hint="Opens the live site"
-                      className="w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-brand-tint/70 text-white hover:text-brand-tint/70 flex items-center justify-center transition-all duration-300 hover:scale-105"
-                    >
-                      <Icon icon="lucide:arrow-up-right" className="text-xl" />
-                    </a>
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-
-        <div className="mt-16 sm:mt-20 flex justify-center">
+        <div className="pb-16 sm:pb-24 flex justify-center">
           <Link
             href="/projects"
             data-hint-label="Projects"

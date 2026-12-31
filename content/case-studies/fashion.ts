@@ -254,15 +254,7 @@ const fashion: CaseStudy = {
         }
       ]
     }
-  ],
-  next: {
-    href: "/projects/ujobme",
-    title: "UJobMe Career Portal",
-    image: {
-      src: "/image/ujobme.png",
-      alt: "UJobMe Portal preview"
-    }
-  }
+  ]
 };
 
 export default fashion;

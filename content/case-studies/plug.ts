@@ -129,16 +129,8 @@ const plug: CaseStudy = {
       "Verified Project"
     ],
     text: "I contacted AceTekh with a clear vision for my sports apparel brand, and he delivered beyond my expectations. The attention to detail and the seamless integration of features made all the difference.",
-    author: "PlugOnJerseys Owner",
-    role: "Client Review"
-  },
-  next: {
-    href: "/coming-soon",
-    title: "Crestone Living",
-    image: {
-      src: "/image/crestone.png",
-      alt: "PlugOnJerseys preview"
-    }
+    author: "Mr Austin",
+    role: "Owner, Plugonjerseys"
   }
 };
 

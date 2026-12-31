@@ -1,7 +1,7 @@
 export const site = {
   name: "ACETEKH",
   owner: "Philip Clement",
-  role: "Frontend & Design Engineer",
+  role: "Product Engineer",
   url: "https://acetekhportfolio.vercel.app",
   city: "Lagos",
   email: "philipclementt@outlook.com",

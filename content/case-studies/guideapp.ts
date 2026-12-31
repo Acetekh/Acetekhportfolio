@@ -131,14 +131,6 @@ const guideapp: CaseStudy = {
     text: "\"Execution was fast, communication was clear, and the visual detail on the frontend was top-tier.\"",
     author: "Client Name",
     role: "Role @ Company"
-  },
-  next: {
-    href: "/coming-soon",
-    title: "Authenticated Watch Hub",
-    image: {
-      src: "/image/awh.png",
-      alt: "PlugOnJerseys preview"
-    }
   }
 };
 

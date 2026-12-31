@@ -4,7 +4,7 @@ const pmc: CaseStudy = {
   slug: "pmc",
   legacyFile: "case_study_pmc.html",
   seo: {
-    title: "PMC — Medical Center Appointment System",
+    title: "PMC | Medical Center Appointment System",
     description: "Portfolio of Philip Clement, showcasing frontend development projects, UI/UX design case studies, and web applications."
   },
   look: {
@@ -131,14 +131,6 @@ const pmc: CaseStudy = {
     text: "\"Project was really demanding but well managed clear enough and the team was able to deliver a good product within the time frame.\"",
     author: "Team Review",
     role: "Aptech Group Evaluation"
-  },
-  next: {
-    href: "/coming-soon",
-    title: "Ujobme",
-    image: {
-      src: "/image/ujobme.png",
-      alt: "Ujobme preview"
-    }
   }
 };
 

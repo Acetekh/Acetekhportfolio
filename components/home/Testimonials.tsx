@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Icon } from "@iconify/react";
 import { rowOne, rowTwo, type Testimonial } from "./testimonials-data";
+import ClientStories from "./ClientStories";
+import type { ClientStory } from "./client-stories";
 
 function VerifiedBadge() {
   return (
@@ -54,7 +56,7 @@ function Card({ t, onOpen }: { t: Testimonial; onOpen: (t: Testimonial) => void 
   );
 }
 
-export default function Testimonials() {
+export default function Testimonials({ stories }: { stories: ClientStory[] }) {
   // keep the review while the modal fades out
   const [active, setActive] = useState<Testimonial["modal"] | null>(null);
   const [open, setOpen] = useState(false);
@@ -82,12 +84,17 @@ export default function Testimonials() {
         <div className="text-center max-w-3xl mx-auto mb-16 px-6">
           <span className="text-xs uppercase font-mono tracking-widest text-neutral-400">Testimonials</span>
           <h2 className="text-4xl leading-tight sm:text-5xl/none font-bold tracking-tight text-white mt-2">
-            Don&apos;t just take my <span className="text-neutral-500">words for it</span>
+            What clients <span className="text-neutral-500">say</span>
           </h2>
-          <p className="text-neutral-400 text-sm mt-3">
-            Words from people who&apos;ve worked with me and experienced my process and results firsthand.
-          </p>
         </div>
+
+        <div className="max-w-6xl mx-auto px-6">
+          <ClientStories stories={stories} />
+        </div>
+
+        <h3 className="text-center text-xl sm:text-2xl font-bold tracking-tight text-white mt-24 mb-10 px-6">
+          People I&apos;ve <span className="text-neutral-500">worked with</span>
+        </h3>
 
         <div className="marquee-container relative w-full overflow-hidden flex flex-col gap-6">
           <div className="pointer-events-none absolute inset-y-0 left-0 w-24 sm:w-48 bg-linear-to-r from-black via-black/70 to-transparent z-20" />

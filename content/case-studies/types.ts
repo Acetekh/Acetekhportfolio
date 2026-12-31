@@ -113,5 +113,6 @@ export type CaseStudy = {
   tokens?: DesignTokens;
   beats: Beat[];
   quote?: Quote;
-  next: { href: string; title: string; image: ImageRef };
 };
+
+export type NextProjectLink = { href: string; title: string; image: ImageRef };

@@ -10,6 +10,7 @@ import type {
   Beat,
   BeatBlock,
   CaseStudy,
+  NextProjectLink,
   CaseStudyLook,
   DesignTokens,
   EyebrowTone,
@@ -454,7 +455,7 @@ export function QuoteBlock({ quote }: { quote: Quote }) {
 
 // Next project
 
-export function NextProject({ next }: { next: CaseStudy["next"] }) {
+export function NextProject({ next }: { next: NextProjectLink }) {
   return (
     <section className="w-full max-w-5xl mx-auto px-4 py-8">
       <Link

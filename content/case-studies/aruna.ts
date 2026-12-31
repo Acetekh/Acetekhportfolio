@@ -122,24 +122,7 @@ const aruna: CaseStudy = {
         }
       ]
     }
-  ],
-  quote: {
-    meta: [
-      "Feedback",
-      "Verified Project"
-    ],
-    text: "\"Execution was fast, communication was clear, and the visual detail on the frontend was top tier.\"",
-    author: "Client Name",
-    role: "Role @ Company"
-  },
-  next: {
-    href: "/coming-soon",
-    title: "PlugOnJerseys",
-    image: {
-      src: "/image/plugonjerseys.png",
-      alt: "PlugOnJerseys preview"
-    }
-  }
+  ]
 };
 
 export default aruna;

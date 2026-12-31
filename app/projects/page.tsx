@@ -7,7 +7,7 @@ import SiteNav from "@/components/site-nav/SiteNav";
 import "@/components/projects/projects.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "All Projects" },
+  title: "Projects",
 };
 
 export default function ProjectsPage() {

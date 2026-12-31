@@ -130,20 +130,12 @@ const remote: CaseStudy = {
   ],
   quote: {
     meta: [
-      "Design Philosophy",
+      "Design Note",
       "Self Directed Project"
     ],
     text: "\"When designing SaaS platforms that handle essential talent operations, clarity is trust. If pricing is hidden or the vetting process is vague, users leave. High visual hierarchy directly dictates customer conviction.\"",
     author: "Philip Clement",
     role: "Lead Design Engineer"
-  },
-  next: {
-    href: "/coming-soon",
-    title: "Sustainable Living Guide App",
-    image: {
-      src: "/image/guideapp.png",
-      alt: "Sustainable Living Guide App preview"
-    }
   }
 };
 

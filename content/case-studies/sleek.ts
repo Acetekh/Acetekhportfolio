@@ -209,15 +209,7 @@ const sleek: CaseStudy = {
         }
       ]
     }
-  ],
-  next: {
-    href: "/coming-soon",
-    title: "Authenticated Watch Hub",
-    image: {
-      src: "/image/authentication.png",
-      alt: "PlugOnJerseys preview"
-    }
-  }
+  ]
 };
 
 export default sleek;

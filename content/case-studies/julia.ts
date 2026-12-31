@@ -34,7 +34,7 @@ const julia: CaseStudy = {
     },
     {
       label: "Duration",
-      value: "24 Hours (Wednesday – Thursday)"
+      value: "24 Hours (Wednesday to Thursday)"
     },
     {
       label: "Year",
@@ -133,17 +133,9 @@ const julia: CaseStudy = {
       "Feedback",
       "Verified Project"
     ],
-    text: "I needed a clean executive portfolio ready before my Friday for an interview and Ace delivered a flawless job by Thursday night. By Saturday, I got the job and i am thankfull. The speed and quality was on point.",
+    text: "I needed a clean executive portfolio ready before my Friday interview, and Ace delivered a flawless job by Thursday night. By Saturday I got the job, and I'm thankful. The speed and quality were on point.",
     author: "Julia Ibenacho",
     role: "Content Strategist & Project Manager"
-  },
-  next: {
-    href: "/coming-soon",
-    title: "Sustainable Living Guide App",
-    image: {
-      src: "/image/guideapp.png",
-      alt: "Sustainable Living Guide App preview"
-    }
   }
 };
 

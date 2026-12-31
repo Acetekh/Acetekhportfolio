@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "ACETEKH Portfolio" },
+  title: { absolute: "ACETEKH | Product Engineer" },
 };
 
 export default function LandingPage() {

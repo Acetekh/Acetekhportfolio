@@ -5,10 +5,15 @@ export const CLOUD_FOLDER = "acetekh";
 
 const BASE = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/`;
 
-type Opts = { width?: number; quality?: number | "auto" };
+type Opts = { width?: number; quality?: number | "auto"; blur?: number };
 
-function transforms({ width, quality = "auto" }: Opts) {
-  return ["f_auto", `q_${quality}`, ...(width ? ["c_limit", `w_${width}`] : [])].join(",");
+function transforms({ width, quality = "auto", blur }: Opts) {
+  return [
+    "f_auto",
+    `q_${quality}`,
+    ...(width ? ["c_limit", `w_${width}`] : []),
+    ...(blur ? [`e_blur:${blur}`] : []),
+  ].join(",");
 }
 
 export function media(src: string, opts: Opts = {}): string {

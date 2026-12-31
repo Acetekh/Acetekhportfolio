@@ -227,15 +227,7 @@ const icecream: CaseStudy = {
         }
       ]
     }
-  ],
-  next: {
-    href: "/coming-soon",
-    title: "AWear Mobile",
-    image: {
-      src: "/image/chatp.png",
-      alt: "AWear Mobile preview"
-    }
-  }
+  ]
 };
 
 export default icecream;

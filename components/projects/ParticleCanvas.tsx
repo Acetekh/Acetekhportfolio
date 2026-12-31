@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 type Particle = { x: number; y: number; dx: number; dy: number; size: number };
 
-// Hero particles. Only animates while the hero is on screen.
+// particles behind the projects header, only animate while it is on screen
 export default function ParticleCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 

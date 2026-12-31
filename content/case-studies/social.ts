@@ -130,20 +130,12 @@ const social: CaseStudy = {
   ],
   quote: {
     meta: [
-      "Design Philosophy",
+      "Design Note",
       "Self Directed Project"
     ],
     text: "\"Modern brands don't buy services; they buy momentum. An agency platform must feel as dynamic and culturally current as the content it promises to create.\"",
     author: "Philip Clement",
     role: "Lead Design Engineer"
-  },
-  next: {
-    href: "/coming-soon",
-    title: "Sustainable Living Guide App",
-    image: {
-      src: "/image/guideapp.png",
-      alt: "Sustainable Living Guide App preview"
-    }
   }
 };
 

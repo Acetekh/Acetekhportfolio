@@ -93,15 +93,15 @@ const ujobme: CaseStudy = {
           sub: [
             {
               lead: "H1 Hero Title:",
-              text: "Inter Bold / 32px – 48px"
+              text: "Inter Bold / 32px-48px"
             },
             {
               lead: "Section Headings:",
-              text: "Inter Bold / 20px – 28px"
+              text: "Inter Bold / 20px-28px"
             },
             {
               lead: "Body Copy:",
-              text: "Inter Regular / 14px – 16px (1.6 Line Height)"
+              text: "Inter Regular / 14px-16px (1.6 Line Height)"
             },
             {
               lead: "Tags & Badges:",
@@ -226,15 +226,7 @@ const ujobme: CaseStudy = {
         }
       ]
     }
-  ],
-  next: {
-    href: "/coming-soon",
-    title: "Crestone Living",
-    image: {
-      src: "/image/crestone.png",
-      alt: "Crestone Living preview"
-    }
-  }
+  ]
 };
 
 export default ujobme;

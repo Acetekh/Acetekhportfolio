@@ -8,13 +8,14 @@ import About from "@/components/home/About";
 import Services from "@/components/home/Services";
 import Stack from "@/components/home/Stack";
 import Testimonials from "@/components/home/Testimonials";
+import { clientStories } from "@/components/home/client-stories";
 import Faq from "@/components/home/Faq";
 import Contact from "@/components/home/Contact";
 import Dock from "@/components/home/Dock";
 import "@/components/home/home.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "ACETEKH Home" },
+  title: { absolute: "ACETEKH | Product Engineer" },
   alternates: { canonical: "/home" },
 };
 
@@ -23,7 +24,7 @@ const nudges = [{ at: 16000, text: "Want to work together? Tap Say hi on the doc
 
 export default function HomePage() {
   return (
-    // overflow-x-clip (not hidden) so the sticky FAQ column keeps working
+    // clip instead of hidden so the sticky FAQ column still works
     <div className="min-h-screen flex flex-col justify-between relative overflow-x-clip pb-28">
       <SiteNav homeHref="/" />
 
@@ -33,7 +34,7 @@ export default function HomePage() {
         <About />
         <Services />
         <Stack />
-        <Testimonials />
+        <Testimonials stories={clientStories} />
         <Faq />
       </main>
 

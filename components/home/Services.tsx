@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 
-const card = "group relative rounded-3xl overflow-hidden flex flex-col justify-end";
-const art =
-  "object-contain transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-2 motion-safe:group-hover:-rotate-2";
+const card = "relative rounded-3xl overflow-hidden flex flex-col justify-end";
+const art = "object-contain";
 const dark = "text-[#17171c]";
 
 export default function Services() {

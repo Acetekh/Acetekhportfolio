@@ -60,7 +60,6 @@ export default function Dock() {
   const [lens, setLens] = useState<{ over: number } | null>(null);
 
   const measureRef = useRef<HTMLDivElement>(null);
-  const tiltRef = useRef<HTMLDivElement>(null);
   const dropRef = useRef<HTMLDivElement>(null);
   const trailRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
@@ -151,18 +150,6 @@ export default function Dock() {
       trail.animate(
         frames.map((f) => ({ ...f, width: `${parseFloat(String(f.width)) * 0.62}px`, left: `${parseFloat(String(f.left)) + parseFloat(String(f.width)) * 0.19}px` })),
         { ...timing, delay: 30 },
-      );
-      // tilt the bar toward where it lands
-      const dir = cb > layout(to).total / 2 ? 1 : -1;
-      tiltRef.current?.animate(
-        [
-          { transform: "rotate(0deg)" },
-          { transform: `rotate(${dir * 3.2}deg)`, offset: 0.25 },
-          { transform: `rotate(${dir * -1.6}deg)`, offset: 0.5 },
-          { transform: `rotate(${dir * 0.7}deg)`, offset: 0.72 },
-          { transform: "rotate(0deg)" },
-        ],
-        { duration: 620, delay: 600, easing: "ease-out" },
       );
     },
     // layout depends on sizes and measured widths
@@ -372,7 +359,7 @@ export default function Dock() {
         <span data-m>Say hi</span>
       </div>
 
-      <div ref={tiltRef} className="dock-tilt">
+      <div className="dock-tilt">
         {/* white capsules, joined by the goo filter */}
         <div className="dock-goo" aria-hidden>
           <div className="dock-blob" style={capsule(0, S.h)} />

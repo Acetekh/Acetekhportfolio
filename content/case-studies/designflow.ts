@@ -131,14 +131,6 @@ const designflow: CaseStudy = {
     text: "I wanted a sophisticated digital platform that positions Crestone Living as a premier authority in luxury interior design and project management and Ace merged both of them seamlessly.",
     author: "Crestone Living",
     role: "Client Review"
-  },
-  next: {
-    href: "/coming-soon",
-    title: "Sustainable Living Guide App",
-    image: {
-      src: "/image/guideapp.png",
-      alt: "Sustainable Living Guide App preview"
-    }
   }
 };
 
