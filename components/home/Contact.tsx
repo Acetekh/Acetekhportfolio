@@ -1,6 +1,7 @@
+import Image from "next/image";
 import { Icon } from "@iconify/react";
 import { site } from "@/lib/site";
-import ContactForm from "./ContactForm";
+import ContactChat from "./ContactChat";
 
 const actionCard =
   "group flex items-center justify-between p-4 bg-[#121216]/90 hover:bg-[#121216] border border-white/10 hover:border-neutral-500 rounded-2xl backdrop-blur-md transition-all duration-300 shadow-xl";
@@ -8,19 +9,14 @@ const actionCard =
 export default function Contact() {
   return (
     <section id="contact" className="py-28 relative overflow-x-hidden z-10 border-t border-white/5 bg-[#0b0b0e]">
-      <div className="absolute inset-0 w-full h-full z-0 opacity-25 pointer-events-none">
-        <div className="absolute inset-0 w-full h-full bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center grayscale contrast-125 brightness-50" />
-        <div className="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 z-0 flex flex-col items-center">
-          <div className="bg-black/90 border border-brand-tint/50 px-3 py-1 rounded-sm text-[11px] font-mono text-brand-tint mb-1">
-            Lagos, Nigeria
-          </div>
-          <div className="w-4 h-4 bg-brand-tint rounded-full flex items-center justify-center shadow-[0_0_25px_#e75681]">
-            <div className="w-1.5 h-1.5 bg-black rounded-full" />
-          </div>
-        </div>
-      </div>
-
-      <div className="absolute inset-0 bg-linear-to-t from-[#0b0b0e] via-transparent to-[#0b0b0e] pointer-events-none z-0" />
+      <Image
+        src="/image/contactbg.jpeg"
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover object-center z-0 pointer-events-none"
+      />
+      <div className="absolute inset-0 z-0 pointer-events-none bg-linear-to-b from-[#0b0b0e] via-black/60 to-[#0b0b0e]" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -79,9 +75,22 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="bg-[#121216]/95 backdrop-blur-xl border border-white/10 p-8 sm:p-10 rounded-3xl relative shadow-2xl">
-              <ContactForm />
+          <div className="lg:col-span-7 flex lg:justify-end">
+            <div className="w-full max-w-md bg-[#121216]/85 backdrop-blur-xl border border-white/10 p-5 sm:p-6 rounded-[28px] shadow-2xl flex flex-col gap-5">
+              <div className="flex items-center gap-3">
+                <span className="relative grid place-items-center w-10 h-10 rounded-full bg-white">
+                  <Image src={site.logo} alt="" width={22} height={21} />
+                  <span className="absolute right-0 bottom-0 w-2.5 h-2.5 rounded-full bg-green-500 ring-2 ring-[#121216]" />
+                </span>
+                <span className="flex flex-col leading-tight">
+                  <span className="text-sm font-semibold text-white">Acetekh</span>
+                  <span className="text-xs text-neutral-400">online</span>
+                </span>
+              </div>
+              <p className="w-fit max-w-[85%] bg-brand text-white text-[15px] leading-snug px-4 py-2.5 rounded-[18px] rounded-bl-md">
+                Hey 👋 got a project in mind? Let&rsquo;s talk
+              </p>
+              <ContactChat />
             </div>
           </div>
         </div>

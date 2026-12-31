@@ -1,147 +1,90 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
+import Brackets from "@/components/Brackets";
+import Folder, { FolderDefs } from "@/components/Folder";
+import { glideTo } from "@/lib/glide";
+import { media } from "@/lib/media";
 import ParticleCanvas from "./ParticleCanvas";
-import TiltCard from "./TiltCard";
-import { projectFilters, projects, type Project, type ProjectFilter } from "@/content/projects";
+import { projectFilters, projects, type ProjectFilter } from "@/content/projects";
 
 type Filter = "all" | ProjectFilter;
 
-const FADE_MS = 400;
+const PAGE = 8;
+const FADE_MS = 250;
 
-const liveLinkClass =
-  "w-12 h-12 rounded-full bg-neutral-900 border border-white/10 hover:border-brand-tint/70 text-white hover:text-brand-tint/70 flex items-center justify-center transition-all duration-300 hover:scale-105";
-
-function ProjectRow({
-  project,
-  index,
-  displayed,
-  hidden,
-  mirror,
-}: {
-  project: Project;
-  index: number;
-  displayed: boolean;
-  hidden: boolean;
-  mirror: boolean;
-}) {
-  const external = project.liveUrl.startsWith("http");
-  const arrow = <Icon icon="lucide:arrow-up-right" className="text-xl" />;
-
-  return (
-    <div
-      className={`project-item grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${hidden ? "item-hidden" : ""}`}
-      style={displayed ? undefined : { display: "none" }}
-      data-category={project.filter}
-    >
-      <div className={`lg:col-span-7 relative group [perspective:900px] ${mirror ? "order-1 lg:order-2" : ""}`}>
-        <Link href={project.href} className="block" title={project.linkTitle}>
-          <TiltCard className="relative w-full h-[340px] sm:h-[420px] bg-neutral-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-            <Image
-              src={project.image}
-              alt={project.alt}
-              fill
-              sizes="(min-width: 1280px) 720px, (min-width: 1024px) 58vw, 100vw"
-              {...(index === 0 ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
-              className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-            />
-            <div className="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-              <span className="w-14 h-14 rounded-full bg-white/10 backdrop-blur-lg border border-white/20 flex items-center justify-center shadow-xl scale-90 group-hover:scale-100 transition-transform duration-300">
-                <Icon icon="lucide:plus" className="text-2xl text-white" />
-              </span>
-            </div>
-          </TiltCard>
-        </Link>
-      </div>
-      <div className={`lg:col-span-5 space-y-4 lg:px-4 ${mirror ? "order-2 lg:order-1" : ""}`}>
-        <span
-          className={`block leading-6 text-xs font-mono font-semibold tracking-wider ${
-            project.labelTone === 80 ? "text-brand-tint/80" : "text-brand-tint/70"
-          }`}
-        >
-          {project.label}
-        </span>
-        <h3 className="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight sm:leading-10">{project.title}</h3>
-        <div className="pt-2">
-          {external ? (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.title} live site`}
-              data-hint-label="Live Link"
-              data-hint="Opens the live site"
-              className={liveLinkClass}
-            >
-              {arrow}
-            </a>
-          ) : (
-            <Link
-              href={project.liveUrl}
-              aria-label={`${project.title}: coming soon`}
-              data-hint-label="Live Link"
-              data-hint="Opens the live site"
-              className={liveLinkClass}
-            >
-              {arrow}
-            </Link>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
+// "Frontend / Portfolio" shows as Portfolio
+const typeOf = (label: string) => label.split(" / ").pop()!;
+const frosts = projects.map((p) => media(p.image, { width: 400, blur: 1200 }));
 
 export default function ProjectArchive() {
   const [filter, setFilter] = useState<Filter>("all");
-  const [displayed, setDisplayed] = useState<boolean[]>(() => projects.map(() => true));
-  const [hidden, setHiddenState] = useState<boolean[]>(() => projects.map(() => false));
-  const hiddenRef = useRef(hidden);
-  const pending = useRef<{ rafs: number[]; timeouts: ReturnType<typeof setTimeout>[] }>({ rafs: [], timeouts: [] });
+  const [count, setCount] = useState(PAGE);
+  // cards from here on are new, so they stagger in
+  const [from, setFrom] = useState(0);
+  const [fading, setFading] = useState(false);
+  const [lit, setLit] = useState<number[]>([]);
+  const [hot, setHot] = useState<number | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const glide = useRef(0);
+  const fadeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const list = projects.map((p, i) => ({ p, i })).filter(({ p }) => filter === "all" || p.filter === filter);
+  const shown = list.slice(0, count);
+  const shownKey = shown.map((s) => s.i).join();
+
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(glide.current);
+      if (fadeTimer.current) clearTimeout(fadeTimer.current);
+    },
+    [],
+  );
+
+  // light up the names of the folders near the middle of the screen
   useEffect(() => {
-    const p = pending.current;
-    return () => {
-      p.rafs.forEach(cancelAnimationFrame);
-      p.timeouts.forEach(clearTimeout);
+    const cards = [...(gridRef.current?.querySelectorAll<HTMLElement>("[data-i]") ?? [])];
+    const inView = new Set<number>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          const i = Number((e.target as HTMLElement).dataset.i);
+          if (e.isIntersecting) inView.add(i);
+          else inView.delete(i);
+        });
+        setLit([...inView]);
+      },
+      { rootMargin: "-35% 0px -35% 0px" },
+    );
+    cards.forEach((c) => io.observe(c));
+    return () => io.disconnect();
+  }, [shownKey]);
+
+  function applyFilter(next: Filter) {
+    if (next === filter) return;
+    const swap = () => {
+      setFilter(next);
+      setCount(PAGE);
+      setFrom(0);
+      setFading(false);
     };
-  }, []);
-
-  function setHidden(next: boolean[]) {
-    hiddenRef.current = next;
-    setHiddenState(next);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return swap();
+    setFading(true);
+    if (fadeTimer.current) clearTimeout(fadeTimer.current);
+    fadeTimer.current = setTimeout(swap, FADE_MS);
   }
 
-  function applyFilter(category: Filter) {
-    setFilter(category);
-    const shows = projects.map((p) => category === "all" || p.filter === category);
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDisplayed(shows);
-      setHidden(shows.map((s) => !s));
-      return;
-    }
-
-    // fade out first, then show the new cards and wait two frames so the fade in actually runs
-    setDisplayed((prev) => prev.map((d, i) => shows[i] || d));
-    setHidden(hiddenRef.current.map((h, i) => (shows[i] ? h : true)));
-
-    const p = pending.current;
-    p.rafs.push(
-      requestAnimationFrame(() => {
-        p.rafs.push(requestAnimationFrame(() => setHidden(hiddenRef.current.map((h, i) => (shows[i] ? false : h)))));
-      }),
-    );
-    p.timeouts.push(
-      setTimeout(() => setDisplayed((prev) => prev.map((d, i) => (hiddenRef.current[i] ? false : d))), FADE_MS),
-    );
+  function viewMore() {
+    setFrom(count);
+    setCount(count + PAGE);
   }
 
-  // alternate sides based on the visible cards
-  let visibleIndex = 0;
+  function jumpTo(i: number) {
+    const card = gridRef.current?.querySelector<HTMLElement>(`[data-i="${i}"]`);
+    if (card) glideTo(card.getBoundingClientRect().top + window.scrollY - 140, glide);
+  }
 
   return (
     <>
@@ -173,25 +116,114 @@ export default function ProjectArchive() {
         </div>
       </div>
 
-      <div
-        className="flex flex-col gap-24"
-        data-hint-label="ACE Assistant"
-        data-hint="Filter by frontend, UI/UX or mobile"
-      >
-        {projects.map((project, i) => {
-          const visible = filter === "all" || project.filter === filter;
-          const mirror = visible && visibleIndex++ % 2 === 1;
-          return (
-            <ProjectRow
-              key={`${project.title}-${i}`}
-              project={project}
-              index={i}
-              displayed={displayed[i]}
-              hidden={hidden[i]}
-              mirror={mirror}
-            />
-          );
-        })}
+      <FolderDefs />
+
+      <div className="arch">
+        <nav aria-label="Projects on this page" className={`arch-ruler ${fading ? "is-fading" : ""}`}>
+          <ol>
+            {shown.map(({ p, i }, k) => (
+              <li key={`${filter}-${p.title}`}>
+                <button
+                  type="button"
+                  onClick={() => jumpTo(i)}
+                  onMouseEnter={() => setHot(i)}
+                  onMouseLeave={() => setHot(null)}
+                  className={`arch-name${lit.includes(i) ? " is-on" : ""}${hot === i ? " is-hot" : ""}`}
+                  data-hint-label="Jump"
+                  data-hint={`Scroll to ${p.title}`}
+                >
+                  <span className="arch-tick" aria-hidden />
+                  <span className="arch-name-text">{p.title}</span>
+                </button>
+                {k < shown.length - 1 && (
+                  <span className="arch-minor" aria-hidden>
+                    <i />
+                    <i />
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <div>
+          <div
+            ref={gridRef}
+            className={`arch-grid ${fading ? "is-fading" : ""}`}
+            data-hint-label="ACE Assistant"
+            data-hint="Filter by frontend, UI/UX or mobile"
+          >
+            {shown.map(({ p, i }, k) => {
+              const external = p.liveUrl.startsWith("http");
+              const live = {
+                "aria-label": external ? `Open ${p.title} live site` : `${p.title}: coming soon`,
+                "data-hint-label": "Live Link",
+                "data-hint": "Opens the live site",
+                className: "arch-live",
+              };
+              const arrow = <Icon icon="lucide:arrow-up-right" />;
+              return (
+                <div
+                  key={`${filter}-${p.title}`}
+                  data-i={i}
+                  className={`arch-card${hot === i ? " is-hot" : ""}`}
+                  style={{ "--i": Math.max(0, k - from) } as CSSProperties}
+                  onMouseEnter={() => setHot(i)}
+                  onMouseLeave={() => setHot(null)}
+                >
+                  <Folder
+                    title={p.title}
+                    type={typeOf(p.label)}
+                    initials={p.initials}
+                    logo={p.logo}
+                    image={p.image}
+                    frost={frosts[i]}
+                    color={p.color}
+                    href={p.href}
+                    sizes="(min-width: 1280px) 520px, (min-width: 1024px) 40vw, 50vw"
+                    eager={k < 2}
+                  />
+                  <div className="arch-meta">
+                    <div className="min-w-0">
+                      <h2 className="arch-title">{p.title}</h2>
+                      <span className="arch-type">{typeOf(p.label)}</span>
+                    </div>
+                    {external ? (
+                      <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" {...live}>
+                        {arrow}
+                      </a>
+                    ) : (
+                      <Link href={p.liveUrl} {...live}>
+                        {arrow}
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {count < list.length && (
+            <div className="flex justify-center mt-20">
+              <button
+                type="button"
+                onClick={viewMore}
+                data-hint-label="Projects"
+                data-hint="Show the next few"
+                className="relative group inline-flex items-center justify-center px-8 py-4 bg-white/3 hover:bg-white/8 backdrop-blur-md border border-white/10 transition-all duration-300 cursor-pointer"
+              >
+                <Brackets size="w-3 h-3" color="border-white" offset />
+                <span className="text-xs sm:text-sm font-mono tracking-[0.2em] uppercase text-white font-medium flex items-center gap-3">
+                  View more
+                  <Icon
+                    icon="lucide:arrow-down"
+                    className="text-base transition-transform duration-300 group-hover:translate-y-0.5 text-brand-tint"
+                  />
+                </span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </>
   );

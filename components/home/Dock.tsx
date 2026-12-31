@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Icon, loadIcons } from "@iconify/react";
 import { site } from "@/lib/site";
+import "./dock.css";
 
 // ink is the icon and label colour on top of the tab colour
 const tabs = [
@@ -47,13 +49,16 @@ function useSmall() {
 
 // Bottom dock. Switching tabs sends the colour across as a drop that bounces into the
 // new tab. Press and slide over the tabs to drag a lens, let go to pick one.
-export default function Dock() {
+// on another page, pass its tab id and the other tabs link back to /home.
+export default function Dock({ page }: { page?: string }) {
   const small = useSmall();
   const S = small ? SIZES.small : SIZES.large;
+  const router = useRouter();
+  const here = page ? Math.max(0, tabs.findIndex((t) => t.id === page)) : 0;
 
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(here);
   // trails active until the drop lands
-  const [lit, setLit] = useState(0);
+  const [lit, setLit] = useState(here);
   const litTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [labelW, setLabelW] = useState<number[]>(() => tabs.map(() => 44));
   const [sayW, setSayW] = useState(84);
@@ -63,7 +68,7 @@ export default function Dock() {
   const dropRef = useRef<HTMLDivElement>(null);
   const trailRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
-  const activeRef = useRef(0);
+  const activeRef = useRef(here);
   const lockUntil = useRef(0);
   const press = useRef<{ x: number; timer: ReturnType<typeof setTimeout> | null; sliding: boolean } | null>(null);
   const suppressClick = useRef(false);
@@ -159,6 +164,7 @@ export default function Dock() {
 
   // scroll spy
   useEffect(() => {
+    if (page) return;
     let raf = 0;
     const check = () => {
       raf = 0;
@@ -180,10 +186,15 @@ export default function Dock() {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [bounceTo]);
+  }, [bounceTo, page]);
 
   // Slow eased scroll to a section. Stops as soon as the user scrolls.
   const glideTo = (id: string) => {
+    if (page) {
+      if (id === page) window.scrollTo({ top: 0, behavior: reduced() ? "instant" : "smooth" });
+      else router.push(`/home#${id}`);
+      return;
+    }
     const el = document.getElementById(id);
     if (!el) return;
     cancelAnimationFrame(glide.current);
@@ -428,7 +439,7 @@ export default function Dock() {
         </div>
 
         <a
-          href="#contact"
+          href={page ? "/home#contact" : "#contact"}
           onClick={(e) => {
             e.preventDefault();
             glideTo("contact");

@@ -116,6 +116,9 @@ export default function Testimonials({ stories }: { stories: ClientStory[] }) {
             </div>
           </div>
         </div>
+
+        {/* the faq below rises into this section here */}
+        <div className="notch faq-notch" aria-hidden />
       </section>
 
       {/* outside the section so its z-index doesn't trap the modal */}

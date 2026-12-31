@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
+import Folder, { FolderDefs } from "@/components/Folder";
+import { glideTo as glideToY } from "@/lib/glide";
 
 export type ShowcaseProject = {
   title: string;
@@ -20,43 +21,10 @@ export type ShowcaseProject = {
 // small ticks between two project names on the ruler
 const STEPS = 8;
 
-// both folder shapes are drawn on a 400 by 300 box, the folder keeps that ratio so they never stretch
-const backPath =
-  "M0,30 Q0,8 22,8 H128 C146,8 150,30 170,30 H378 Q400,30 400,52 V278 Q400,300 378,300 H22 Q0,300 0,278 Z";
-const frontPath =
-  "M0,172 Q0,150 22,150 H140 C160,150 164,126 186,126 H378 Q400,126 400,148 V278 Q400,300 378,300 H22 Q0,300 0,278 Z";
-
-// same slow eased scroll as the dock, stops as soon as the user scrolls
+// glide so the list lands on project i
 function glideToStep(track: HTMLElement, i: number, last: number, frame: { current: number }) {
-  cancelAnimationFrame(frame.current);
-  const html = document.documentElement;
   const run = track.offsetHeight - window.innerHeight;
-  const start = window.scrollY;
-  const end = track.getBoundingClientRect().top + start + (run * i) / last;
-  const done = () => {
-    cancelAnimationFrame(frame.current);
-    html.style.scrollBehavior = "";
-    window.removeEventListener("wheel", done);
-    window.removeEventListener("touchstart", done);
-  };
-  html.style.scrollBehavior = "auto";
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    window.scrollTo(0, end);
-    done();
-    return;
-  }
-  const dur = Math.min(1800, Math.max(900, 900 + Math.abs(end - start) * 0.15));
-  window.addEventListener("wheel", done, { passive: true });
-  window.addEventListener("touchstart", done, { passive: true });
-  const t0 = performance.now();
-  const step = () => {
-    const p = Math.min(1, (performance.now() - t0) / dur);
-    const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-    window.scrollTo(0, start + (end - start) * e);
-    if (p < 1) frame.current = requestAnimationFrame(step);
-    else done();
-  };
-  frame.current = requestAnimationFrame(step);
+  glideToY(track.getBoundingClientRect().top + window.scrollY + (run * i) / last, frame);
 }
 
 export default function WorkShowcase({ projects }: { projects: ShowcaseProject[] }) {
@@ -127,11 +95,7 @@ export default function WorkShowcase({ projects }: { projects: ShowcaseProject[]
 
   return (
     <div ref={trackRef} className="show-track" style={{ "--count": projects.length } as CSSProperties}>
-      <svg width="0" height="0" className="absolute" aria-hidden>
-        <clipPath id="folder-front" clipPathUnits="objectBoundingBox">
-          <path d={frontPath} transform="scale(0.0025 0.003333)" />
-        </clipPath>
-      </svg>
+      <FolderDefs />
 
       <div className="show-pin">
         <div className="show-ruler">
@@ -162,41 +126,7 @@ export default function WorkShowcase({ projects }: { projects: ShowcaseProject[]
         <div className="show-stage">
           {projects.map((p) => (
             <div key={p.title} className="show-card">
-              <article className="folder" style={{ "--tint": p.color } as CSSProperties}>
-                <svg viewBox="0 0 400 300" className="folder-back" aria-hidden>
-                  <path d={backPath} />
-                </svg>
-                <div className="folder-shot">
-                  <Image
-                    src={p.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 480px, 90vw"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <div className="folder-front">
-                  <div className="folder-frost" style={{ backgroundImage: `url(${p.frost})` }} />
-                  <span className="folder-type">{p.type}</span>
-                  <span className="folder-logo" aria-hidden>
-                    {p.logo ? (
-                      <span className="folder-logo-mark" style={{ maskImage: `url(${p.logo})` }} />
-                    ) : (
-                      p.initials
-                    )}
-                  </span>
-                </div>
-                <svg viewBox="0 0 400 300" preserveAspectRatio="none" className="folder-edge" aria-hidden>
-                  <path d={frontPath} vectorEffect="non-scaling-stroke" />
-                </svg>
-                <Link
-                  href={p.caseStudy}
-                  aria-label={`Read the ${p.title} case study`}
-                  data-hint-label="Case Study"
-                  data-hint={`See how ${p.title} was built`}
-                  className="absolute inset-0 z-10"
-                />
-              </article>
+              <Folder {...p} href={p.caseStudy} sizes="(min-width: 1024px) 480px, 90vw" />
             </div>
           ))}
         </div>

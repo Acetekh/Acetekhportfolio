@@ -83,19 +83,20 @@ export default function ClientStories({ stories }: { stories: ClientStory[] }) {
             </article>
           );
         })}
-      </div>
 
-      <div className="flex justify-center gap-2 mt-8">
-        {stories.map((s, i) => (
-          <button
-            key={s.slug}
-            type="button"
-            onClick={() => go(i)}
-            aria-label={`Show ${s.name}'s story`}
-            aria-current={i === active}
-            className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${i === active ? "w-8 bg-white" : "w-2 bg-white/30 hover:bg-white/60"}`}
-          />
-        ))}
+        {/* the notch cut into the bottom of the card, the dots live in it */}
+        <div className="notch client-notch">
+          {stories.map((s, i) => (
+            <button
+              key={s.slug}
+              type="button"
+              onClick={() => go(i)}
+              aria-label={`Show ${s.name}'s story`}
+              aria-current={i === active}
+              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${i === active ? "w-7 bg-white" : "w-2 bg-white/30 hover:bg-white/60"}`}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );

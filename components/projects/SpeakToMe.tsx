@@ -23,7 +23,7 @@ export default function SpeakToMe() {
 
   return (
     <div
-      className={`fixed bottom-[calc(150px+env(safe-area-inset-bottom))] sm:bottom-[calc(116px+env(safe-area-inset-bottom))] right-4 sm:right-6 z-50 transition-[opacity,translate] duration-300 ${
+      className={`fixed bottom-[calc(190px+env(safe-area-inset-bottom))] sm:bottom-[calc(156px+env(safe-area-inset-bottom))] right-4 sm:right-6 z-50 transition-[opacity,translate] duration-300 ${
         away ? "opacity-0 translate-y-6 pointer-events-none" : ""
       }`}
     >
