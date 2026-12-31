@@ -203,6 +203,9 @@ export default function ProjectArchive() {
             })}
           </div>
 
+          {/* Ace offers to talk once they reach here */}
+          <div data-ace-ask aria-hidden />
+
           {count < list.length && (
             <div className="flex justify-center mt-20">
               <button

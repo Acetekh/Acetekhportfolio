@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import SiteNav from "@/components/site-nav/SiteNav";
 import Footer from "@/components/Footer";
+import Ace from "@/components/ace/Ace";
+import Dock from "@/components/home/Dock";
 import { LightboxProvider } from "@/components/case-study/Lightbox";
 import {
   BackLink,
@@ -30,6 +32,13 @@ export function CaseStudyShell({ children }: { children: ReactNode }) {
       <SiteNav />
       {children}
       <Footer />
+      <Ace
+        aboveDock
+        contact
+        greeting="Want the short version? Tap any image to zoom in."
+        ask="Liked this one? Tap me and let's talk."
+      />
+      <Dock page="projects" pageHref="/projects" />
     </div>
   );
 }

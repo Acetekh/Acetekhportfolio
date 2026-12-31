@@ -134,12 +134,19 @@ let prev=0,seen=true,raf=0;
 function tick(t){if(!seen)return;raf=requestAnimationFrame(tick);const dt=Math.min((t-prev)/1000||.016,.04);prev=t;if(!calm)time.value+=dt;L.forEach((l,i)=>{if(l.g.visible)pose(l,i,dt||.016)});R.render(S,cam)}
 const io=new IntersectionObserver(([e])=>{const w=seen;seen=e.isIntersecting;if(seen&&!w)raf=requestAnimationFrame(tick)});io.observe(canvas);raf=requestAnimationFrame(tick);
 
-// the wool h is the slowest, so it gets a worker of its own
-const wk=new Worker(new URL("./sculptor.worker.js",import.meta.url)),wk2=new Worker(new URL("./sculptor.worker.js",import.meta.url));
-const built=({data:d})=>{const l=L[word.indexOf(d.id)],g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(d.pos,3));g.setAttribute('normal',new T.BufferAttribute(d.N,3));g.setAttribute('ao',new T.BufferAttribute(d.ao,1));g.setIndex(new T.BufferAttribute(d.ix,1));dress(d.id,l.g,l.u,g);size();l.born=time.value;l.g.visible=true;onReady?.()};
-for(const w of[wk,wk2]){w.onerror=e=>console.error('sculptor',e.message);w.onmessage=built}
-word.forEach(id=>(id==='h'?wk2:wk).postMessage({id,cell:({c:.033,E:.032,k:.06,h:.03}[id]||.038)*(small?1.35:1)}));
-return{dispose(){cancelAnimationFrame(raf);seen=false;io.disconnect();ro.disconnect();wk.terminate();wk2.terminate();
+// letters are built on a few workers at once, the slow ones cut into slices, and still drop in left to right
+const cells={c:.033,E:.032,k:.06,h:.03},slices={h:3,c:2,E:2},order=['A','h','E','c','e','k','T'];
+const jobs=order.flatMap(id=>[...Array(slices[id]||1)].map((_,part)=>({id,part,parts:slices[id]||1,cell:(cells[id]||.038)*(small?1.35:1)})));
+const pool=[...Array(Math.min(4,Math.max(2,(navigator.hardwareConcurrency||4)-1)))].map(()=>new Worker(new URL("./sculptor.worker.js",import.meta.url)));
+const got={},meshes=[];let shown=0,revealT=0;
+const join=ps=>{let v=0,t=0;for(const p of ps){v+=p.pos.length;t+=p.ix.length}const pos=new Float32Array(v),N=new Float32Array(v),ao=new Float32Array(v/3),ix=new Uint32Array(t);let o=0,q=0;
+  for(const p of ps){pos.set(p.pos,o);N.set(p.N,o);ao.set(p.ao,o/3);for(let i=0;i<p.ix.length;i++)ix[q+i]=p.ix[i]+o/3;o+=p.pos.length;q+=p.ix.length}return{pos,N,ao,ix}};
+const reveal=()=>{revealT=0;const i=shown;if(i>=word.length||!meshes[i])return;const d=meshes[i],l=L[i],g=new T.BufferGeometry();
+  g.setAttribute('position',new T.BufferAttribute(d.pos,3));g.setAttribute('normal',new T.BufferAttribute(d.N,3));g.setAttribute('ao',new T.BufferAttribute(d.ao,1));g.setIndex(new T.BufferAttribute(d.ix,1));
+  dress(l.id,l.g,l.u,g);size();l.born=time.value;l.g.visible=true;shown++;onReady?.();if(meshes[shown])revealT=setTimeout(reveal,110)};
+const built=w=>({data:d})=>{const ps=(got[d.id]??=[]);ps[d.part]=d;if(ps.filter(Boolean).length===d.parts){meshes[word.indexOf(d.id)]=d.parts>1?join(ps):d;if(!revealT)reveal()}const j=jobs.shift();if(j)w.postMessage(j)};
+for(const w of pool){w.onerror=e=>console.error('sculptor',e.message);w.onmessage=built(w);const j=jobs.shift();if(j)w.postMessage(j)}
+return{dispose(){cancelAnimationFrame(raf);seen=false;io.disconnect();ro.disconnect();clearTimeout(revealT);pool.forEach(w=>w.terminate());
   canvas.removeEventListener('pointermove',onMove);canvas.removeEventListener('pointerleave',onLeave);canvas.removeEventListener('click',onClick);
   S.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});S.environment?.dispose();R.dispose()}};
 }

@@ -32,15 +32,17 @@ const F={
   k:(k,x,y,z)=>hypot(k[0],z)-.33,
   h:(k,x,y,z)=>{const r=hypot(k[0],z);if(r>.8)return(r-.62)*.85;return smin(rope(S.h[0],x,y,z,.4,2.5),rope(S.h[1],x,y,z,1.6,2.5),.05)}};
 const col={A:.12,k:.14,h:.12};
-self.onmessage=({data:{id,cell}})=>{
+self.onmessage=({data:{id,cell,part=0,parts=1}})=>{
   const st=S[id],f=F[id],K=id==='T'?(x,y)=>[min(box(x,y,0,3.48,1.72,.52,.16),box(x,y,0,1.9,.54,1.9,.16)),0,1]:(x,y)=>skel(st,x,y,col[id]);
-  const lo=[-2.15,-.35,-.95],n=[4.3,4.75,1.9].map(v=>Math.ceil(v/cell)+1),[nx,ny,nz]=n,G=new Float32Array(nx*ny*nz);
-  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=lo[0]+i*cell,y=lo[1]+j*cell,k=K(x,y);for(let q=0;q<nz;q++)G[(q*ny+j)*nx+i]=k[0]>1.1?1:f(k,x,y,lo[2]+q*cell)}
+  const lo=[-2.15,-.35,-.95],n=[4.3,4.75,1.9].map(v=>Math.ceil(v/cell)+1),[,ny,nz]=n;
+  // a letter can be cut into slices along x and built on several workers, slices share one column so the seam closes
+  const i0=part?floor(n[0]*part/parts)-1:0,i1=part<parts-1?floor(n[0]*(part+1)/parts)+1:n[0],nx=i1-i0,G=new Float32Array(nx*ny*nz);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=lo[0]+(i0+i)*cell,y=lo[1]+j*cell,k=K(x,y);for(let q=0;q<nz;q++)G[(q*ny+j)*nx+i]=k[0]>1.1?1:f(k,x,y,lo[2]+q*cell)}
   // surface nets
   const id3=new Int32Array(nx*ny*nz).fill(-1),P=[],I=[],off=[0,1,nx,nx+1,nx*ny,nx*ny+1,nx*ny+nx,nx*ny+nx+1];
   for(let q=0;q<nz-1;q++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const b=(q*ny+j)*nx+i;let m=0;for(let c=0;c<8;c++)if(G[b+off[c]]<0)m|=1<<c;if(m===0||m===255)continue;let X=0,Y=0,Z=0,c=0;
     for(let a=0;a<8;a++)for(const s of[1,2,4]){if(a&s)continue;const e=a|s,A=G[b+off[a]],B=G[b+off[e]];if((A<0)===(B<0))continue;const t=A/(A-B);X+=(a&1)+(s===1?t:0);Y+=(a>>1&1)+(s===2?t:0);Z+=(a>>2&1)+(s===4?t:0);c++}
-    id3[b]=P.length/3;P.push(lo[0]+(i+X/c)*cell,lo[1]+(j+Y/c)*cell,lo[2]+(q+Z/c)*cell)}
+    id3[b]=P.length/3;P.push(lo[0]+(i0+i+X/c)*cell,lo[1]+(j+Y/c)*cell,lo[2]+(q+Z/c)*cell)}
   const quad=(a,b,c,d,fl)=>{if(a<0||b<0||c<0||d<0)return;fl?I.push(a,c,b,a,d,c):I.push(a,b,c,a,c,d)};
   for(let q=1;q<nz-1;q++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const b=(q*ny+j)*nx+i,s=G[b]<0,X=1,Y=nx,Z=nx*ny;
     if(s!==G[b+X]<0)quad(id3[b-Y-Z],id3[b-Z],id3[b],id3[b-Y],!s);
@@ -49,4 +51,4 @@ self.onmessage=({data:{id,cell}})=>{
   const pos=new Float32Array(P),N=new Float32Array(P.length),ao=new Float32Array(P.length/3),fe=(x,y,z)=>f(K(x,y),x,y,z),e=cell*(id==='c'?.7:.45);
   for(let v=0;v<P.length;v+=3){let x=pos[v],y=pos[v+1],z=pos[v+2],a,b,c,l;for(let it=0;it<2;it++){a=fe(x+e,y,z)-fe(x-e,y,z);b=fe(x,y+e,z)-fe(x,y-e,z);c=fe(x,y,z+e)-fe(x,y,z-e);l=hypot(a,b,c)||1;if(it===0&&id!=='c'){const d=cl(fe(x,y,z)/(l/(2*e)),-cell*.5,cell*.5);x-=a/l*d;y-=b/l*d;z-=c/l*d}}
     pos[v]=x;pos[v+1]=y;pos[v+2]=z;a/=l;b/=l;c/=l;N[v]=a;N[v+1]=b;N[v+2]=c;let o=0,w=1;for(const h of[.07,.16,.32,.55]){o+=w*max(0,h-fe(x+a*h,y+b*h,z+c*h))/h;w*=.8}ao[v/3]=cl(1-o*.5,0,1)}
-  const ix=new Uint32Array(I);postMessage({id,pos,N,ao,ix},[pos.buffer,N.buffer,ao.buffer,ix.buffer])}
+  const ix=new Uint32Array(I);postMessage({id,part,parts,pos,N,ao,ix},[pos.buffer,N.buffer,ao.buffer,ix.buffer])}

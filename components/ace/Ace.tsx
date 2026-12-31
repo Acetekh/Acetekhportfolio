@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { useStepAside } from "@/lib/use-step-aside";
 import Image from "next/image";
+import { Icon } from "@iconify/react";
+import { site, socials } from "@/lib/site";
 import { onAce, type AceMood } from "./ace-bus";
 
 type Nudge = { at: number; text: string };
@@ -12,7 +14,17 @@ type Props = {
   nudges?: Nudge[];
   // sit above the dock on phones
   aboveDock?: boolean;
+  // tapping him opens email and whatsapp
+  contact?: boolean;
+  // said once when an element marked data-ace-ask comes into view
+  ask?: string;
 };
+
+// once they've opened the contact card the dot stays gone
+const TALKED = "ace-talked";
+const noop = () => () => {};
+
+const whatsapp = socials.find((s) => s.label === "WhatsApp")!.href;
 
 // eye positions in the 400x400 image
 const EYES = [
@@ -40,7 +52,11 @@ const SLEEP_AFTER = 30000;
 
 // Ace, the mascot. The eyes are drawn in SVG over the render so he can blink and react.
 // Give any element a data-hint and he'll say it on hover. Use aceSay() to make him react.
-export default function Ace({ greeting, nudges = [], aboveDock = false }: Props) {
+export default function Ace({ greeting, nudges = [], aboveDock = false, contact = false, ask }: Props) {
+  const [talk, setTalk] = useState(false);
+  const [tapped, setTapped] = useState(false);
+  const fresh = useSyncExternalStore(noop, () => !localStorage.getItem(TALKED), () => false);
+  const dot = contact && fresh && !tapped;
   const [mood, setMood] = useState<AceMood>("idle");
   const [bubble, setBubble] = useState<{ text: string; mood: AceMood } | null>(null);
   const [blink, setBlink] = useState(false);
@@ -192,20 +208,85 @@ export default function Ace({ greeting, nudges = [], aboveDock = false }: Props)
     pupils.current.forEach((p) => p && (p.style.transform = t));
   }, [mood]);
 
+  // close the contact card on a tap outside, on Esc, or when he steps aside
+  useEffect(() => {
+    if (!talk) return;
+    const onDown = (e: PointerEvent) => !rootRef.current?.contains(e.target as Node) && setTalk(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setTalk(false);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [talk]);
+  const open = talk && !away;
+  const awayRef = useRef(away);
+  useEffect(() => {
+    awayRef.current = away;
+  }, [away]);
+
+  // offer to talk when they reach the end of what they came to see
+  useEffect(() => {
+    const spot = ask && document.querySelector("[data-ace-ask]");
+    if (!spot) return;
+    const io = new IntersectionObserver(([e]) => {
+      // wait until he's on screen, he hides over the footer
+      if (!e.isIntersecting || awayRef.current) return;
+      io.disconnect();
+      if (moodRef.current === "idle" || moodRef.current === "sleep" || moodRef.current === "curious") {
+        if (resetTimer.current) clearTimeout(resetTimer.current);
+        setMood("happy");
+        setBubble({ text: ask, mood: "curious" });
+        resetTimer.current = setTimeout(() => {
+          setMood("idle");
+          setBubble(null);
+        }, 6000);
+      }
+    });
+    io.observe(spot);
+    return () => io.disconnect();
+  }, [ask]);
+
   const tone = bubble ? (TONES[bubble.mood] ?? "") : "";
 
   return (
     <div ref={rootRef} className={`ace ${aboveDock ? "ace--dock" : ""} ${away ? "is-away" : ""}`}>
-      <div role="status" aria-live="polite" className={`ace-bubble ${tone} ${bubble ? "is-on" : ""}`}>
-        {bubble?.text}
+      {contact && (
+        <div id="ace-talk" className={`ace-talk ${open ? "is-on" : ""}`} inert={!open}>
+          <span>Want to talk?</span>
+          <div className="flex gap-2 mt-2">
+            <a href={`mailto:${site.email}`} className="ace-talk-link">
+              <Icon icon="lucide:mail" />
+              Email
+            </a>
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="ace-talk-link">
+              <Icon icon="lucide:message-circle" />
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      )}
+
+      <div role="status" aria-live="polite" className={`ace-bubble ${tone} ${bubble && !open ? "is-on" : ""}`}>
+        {open ? "" : bubble?.text}
       </div>
 
       <button
         type="button"
-        aria-label="Ace, the site helper. Tap to hide what he says."
-        onClick={() => setBubble(null)}
+        aria-label={contact ? "Ace. Tap to get in touch." : "Ace, the site helper. Tap to hide what he says."}
+        {...(contact ? { "aria-expanded": open, "aria-controls": "ace-talk" } : {})}
+        onClick={() => {
+          setBubble(null);
+          if (!contact) return;
+          setTalk((t) => !t);
+          setTapped(true);
+          localStorage.setItem(TALKED, "1");
+        }}
+        data-hint={contact ? "Tap me to get in touch" : undefined}
         className="ace-head"
       >
+        {dot && <span className="ace-dot" aria-hidden />}
         <Image src="/image/ace-hint.webp" alt="" width={400} height={400} sizes="80px" className="w-full h-full select-none" draggable={false} />
         <svg viewBox="0 0 400 400" className={`absolute inset-0 w-full h-full ${blink ? "is-blink" : ""}`} aria-hidden>
           <defs>

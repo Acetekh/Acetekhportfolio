@@ -81,32 +81,32 @@ body {
 .bottom-blur > div:nth-child(6) {
   inset: var(--ramp) 0 0 0;
   height: auto;
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 .bottom-blur > div:nth-child(1) {
-  backdrop-filter: blur(1px);
   -webkit-backdrop-filter: blur(1px);
+  backdrop-filter: blur(1px);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 40%, transparent 60%);
 }
 .bottom-blur > div:nth-child(2) {
-  backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
   mask-image: linear-gradient(to bottom, transparent 20%, #000 40%, #000 60%, transparent 80%);
 }
 .bottom-blur > div:nth-child(3) {
-  backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   mask-image: linear-gradient(to bottom, transparent 40%, #000 60%, #000 80%, transparent 100%);
 }
 .bottom-blur > div:nth-child(4) {
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   mask-image: linear-gradient(to bottom, transparent 60%, #000 80%);
 }
 .bottom-blur > div:nth-child(5) {
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   mask-image: linear-gradient(to bottom, transparent 80%, #000 100%);
 }
 
@@ -160,6 +160,29 @@ body {
   transition: transform 0.3s cubic-bezier(0.34, 1.5, 0.64, 1);
   -webkit-tap-highlight-color: transparent;
 }
+/* tells people Ace can be tapped, blinks until he is */
+.ace-dot {
+  position: absolute;
+  top: 8%;
+  right: 10%;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px rgb(255 255 255 / 0.7);
+  animation: ace-dot 3s ease-in-out infinite;
+}
+@keyframes ace-dot {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ace-dot {
+    animation: none;
+  }
+}
 .ace-head:hover {
   transform: translateY(-2px) rotate(-3deg);
 }
@@ -198,6 +221,53 @@ body {
     margin-bottom: 38px;
   }
 }
+/* contact card, opens when Ace is tapped on pages that pass contact */
+.ace-talk {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  margin-bottom: 4px;
+  padding: 12px;
+  border-radius: 18px 18px 4px 18px;
+  background: #ffffff;
+  color: #17171c;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.22);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(8px) scale(0.92);
+  transform-origin: right bottom;
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+.ace-talk:not(.is-on) {
+  pointer-events: none;
+}
+.ace-talk.is-on {
+  opacity: 1;
+  transform: none;
+}
+.ace-talk-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #f0f0f3;
+  font-size: 12.5px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.ace-talk-link:hover {
+  background: var(--color-brand);
+  color: #fff;
+}
+
 .ace-bubble:empty {
   display: none;
 }

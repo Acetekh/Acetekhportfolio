@@ -24,6 +24,7 @@ const jitter = (ms: number) => Math.round(Math.random() * ms);
 export default function ContactChat() {
   const dialog = useRef<HTMLDialogElement>(null);
   const list = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
   const run = useRef(0);
   const answers = useRef({ name: "", services: [] as string[], details: "", email: "" });
@@ -195,6 +196,21 @@ export default function ContactChat() {
     });
   }
 
+  // the header and composer float over the messages, so the list needs their heights as padding
+  useEffect(() => {
+    const el = panel.current;
+    const head = el?.querySelector<HTMLElement>(".chat-head");
+    const foot = el?.querySelector<HTMLElement>(".chat-foot");
+    if (!el || !head || !foot) return;
+    const ro = new ResizeObserver(() => {
+      el.style.setProperty("--head", `${head.offsetHeight}px`);
+      el.style.setProperty("--foot", `${foot.offsetHeight}px`);
+    });
+    ro.observe(head);
+    ro.observe(foot);
+    return () => ro.disconnect();
+  }, []);
+
   // keep the newest message in view
   useEffect(() => {
     list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" });
@@ -227,7 +243,7 @@ export default function ContactChat() {
         }}
         onClick={(e) => e.target === e.currentTarget && close()}
       >
-        <div className="chat-panel">
+        <div ref={panel} className="chat-panel">
           <header className="chat-head">
             <span className="chat-avatar">
               <Image src={site.logo} alt="" width={22} height={21} />

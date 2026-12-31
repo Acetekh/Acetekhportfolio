@@ -3,7 +3,6 @@ import Ace from "@/components/ace/Ace";
 import Footer from "@/components/Footer";
 import Dock from "@/components/home/Dock";
 import ProjectArchive from "@/components/projects/ProjectArchive";
-import SpeakToMe from "@/components/projects/SpeakToMe";
 import SiteNav from "@/components/site-nav/SiteNav";
 import "@/components/projects/projects.css";
 
@@ -22,12 +21,12 @@ export default function ProjectsPage() {
 
       <Footer />
 
-      <SpeakToMe />
-
       <Ace
         aboveDock
+        contact
         greeting="This is everything I've built. Use the filters to narrow it down."
         nudges={[{ at: 12000, text: "Tap a card for the full story, or the arrow for the live site." }]}
+        ask="Seen something you like? Tap me and let's talk."
       />
       <Dock page="projects" />
     </div>

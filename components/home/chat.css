@@ -67,13 +67,27 @@ html:has(.chat[open]) {
   transform: none;
 }
 
+.chat-panel {
+  position: relative;
+}
+/* frosted header and composer, the messages scroll underneath */
+.chat-head,
+.chat-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  background: rgb(255 255 255 / 0.72);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+}
 .chat-head {
+  top: 0;
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 16px 16px 14px 18px;
   padding-top: max(16px, env(safe-area-inset-top));
-  background: #fff;
   border-bottom: 1px solid rgb(0 0 0 / 0.07);
 }
 .chat-avatar {
@@ -120,7 +134,7 @@ html:has(.chat[open]) {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 18px 14px;
+  padding: calc(var(--head, 72px) + 18px) 14px calc(var(--foot, 72px) + 18px);
   overflow-y: auto;
   overscroll-behavior: contain;
   background: #fff;
@@ -219,7 +233,7 @@ html:has(.chat[open]) {
   gap: 10px;
   padding: 12px 12px 14px;
   padding-bottom: max(14px, env(safe-area-inset-bottom));
-  background: #fff;
+  bottom: 0;
   border-top: 1px solid rgb(0 0 0 / 0.07);
 }
 .chat-bar {

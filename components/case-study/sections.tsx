@@ -457,7 +457,7 @@ export function QuoteBlock({ quote }: { quote: Quote }) {
 
 export function NextProject({ next }: { next: NextProjectLink }) {
   return (
-    <section className="w-full max-w-5xl mx-auto px-4 py-8">
+    <section data-ace-ask className="w-full max-w-5xl mx-auto px-4 py-8">
       <Link
         href={next.href}
         className="group relative block w-full overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-800 p-8 sm:p-12 transition-all duration-300 hover:border-neutral-700"

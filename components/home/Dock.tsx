@@ -50,7 +50,8 @@ function useSmall() {
 // Bottom dock. Switching tabs sends the colour across as a drop that bounces into the
 // new tab. Press and slide over the tabs to drag a lens, let go to pick one.
 // on another page, pass its tab id and the other tabs link back to /home.
-export default function Dock({ page }: { page?: string }) {
+// pageHref is for pages under that tab, like a case study under Works.
+export default function Dock({ page, pageHref }: { page?: string; pageHref?: string }) {
   const small = useSmall();
   const S = small ? SIZES.small : SIZES.large;
   const router = useRouter();
@@ -191,8 +192,8 @@ export default function Dock({ page }: { page?: string }) {
   // Slow eased scroll to a section. Stops as soon as the user scrolls.
   const glideTo = (id: string) => {
     if (page) {
-      if (id === page) window.scrollTo({ top: 0, behavior: reduced() ? "instant" : "smooth" });
-      else router.push(`/home#${id}`);
+      if (id === page && !pageHref) window.scrollTo({ top: 0, behavior: reduced() ? "instant" : "smooth" });
+      else router.push(id === page ? pageHref! : `/home#${id}`);
       return;
     }
     const el = document.getElementById(id);
