@@ -81,6 +81,14 @@ export default function ProjectArchive() {
     setCount(count + PAGE);
   }
 
+  // back to the first few, and up to the top of the grid so they aren't left at the bottom
+  function viewLess() {
+    setFrom(0);
+    setCount(PAGE);
+    const grid = gridRef.current;
+    if (grid) glideTo(grid.getBoundingClientRect().top + window.scrollY - 140, glide);
+  }
+
   function jumpTo(i: number) {
     const card = gridRef.current?.querySelector<HTMLElement>(`[data-i="${i}"]`);
     if (card) glideTo(card.getBoundingClientRect().top + window.scrollY - 140, glide);
@@ -206,21 +214,23 @@ export default function ProjectArchive() {
           {/* Ace offers to talk once they reach here */}
           <div data-ace-ask aria-hidden />
 
-          {count < list.length && (
+          {list.length > PAGE && (
             <div className="flex justify-center mt-20">
               <button
                 type="button"
-                onClick={viewMore}
+                onClick={count < list.length ? viewMore : viewLess}
                 data-hint-label="Projects"
-                data-hint="Show the next few"
+                data-hint={count < list.length ? "Show the next few" : "Back to the first few"}
                 className="relative group inline-flex items-center justify-center px-8 py-4 bg-white/3 hover:bg-white/8 backdrop-blur-md border border-white/10 transition-all duration-300 cursor-pointer"
               >
                 <Brackets size="w-3 h-3" color="border-white" offset />
                 <span className="text-xs sm:text-sm font-mono tracking-[0.2em] uppercase text-white font-medium flex items-center gap-3">
-                  View more
+                  {count < list.length ? "View more" : "View less"}
                   <Icon
-                    icon="lucide:arrow-down"
-                    className="text-base transition-transform duration-300 group-hover:translate-y-0.5 text-brand-tint"
+                    icon={count < list.length ? "lucide:arrow-down" : "lucide:arrow-up"}
+                    className={`text-base transition-transform duration-300 text-brand-tint ${
+                      count < list.length ? "group-hover:translate-y-0.5" : "group-hover:-translate-y-0.5"
+                    }`}
                   />
                 </span>
               </button>

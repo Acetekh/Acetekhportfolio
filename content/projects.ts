@@ -120,6 +120,7 @@ export const projects: Project[] = [
     liveUrl: "https://acetekh.github.io/Living/",
     color: "#7e8c6b",
     initials: "CL",
+    logo: "/logos/crestone.png",
   },
   {
     title: "Sustainable Living Guide app",
@@ -131,6 +132,7 @@ export const projects: Project[] = [
     liveUrl: "/coming-soon",
     color: "#3f8e43",
     initials: "SG",
+    logo: "/logos/guide.svg",
   },
   {
     title: "Authenticated Watch Hub",
@@ -154,6 +156,7 @@ export const projects: Project[] = [
     liveUrl: "/coming-soon",
     color: "#eb9820",
     initials: "UJ",
+    logo: "/logos/ujobme.svg",
   },
   {
     title: "Sleek",
@@ -165,6 +168,7 @@ export const projects: Project[] = [
     liveUrl: "/coming-soon",
     color: "#5a5560",
     initials: "S",
+    logo: "/logos/sleek.png",
   },
   {
     title: "Fashion Retail UI",
@@ -176,6 +180,7 @@ export const projects: Project[] = [
     liveUrl: "/coming-soon",
     color: "#8c4a32",
     initials: "FR",
+    logo: "/logos/fashion.svg",
   },
   {
     title: "Ice cream Shop",
@@ -187,6 +192,7 @@ export const projects: Project[] = [
     liveUrl: "/coming-soon",
     color: "#c93d64",
     initials: "IC",
+    logo: "/logos/icey.svg",
   },
   {
     title: "ChatP UI",
@@ -198,6 +204,7 @@ export const projects: Project[] = [
     liveUrl: "/coming-soon",
     color: "#289198",
     initials: "CP",
+    logo: "/logos/chatp.svg",
   },
   {
     title: "PMC",
@@ -209,6 +216,7 @@ export const projects: Project[] = [
     liveUrl: "https://acetekh.github.io/pmc/",
     color: "#4b698d",
     initials: "PMC",
+    logo: "/logos/pmc.png",
   },
   {
     title: "Authentication Login UI",
@@ -220,5 +228,6 @@ export const projects: Project[] = [
     liveUrl: "/coming-soon",
     color: "#0749a6",
     initials: "AU",
+    logo: "/logos/auth.svg",
   },
 ];
