@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className="projects-page bg-neutral-950 text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden pb-32">
+    <div className="projects-page bg-neutral-950 text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden">
       <SiteNav />
 
       <main className="w-full max-w-7xl mx-auto px-4 py-12 flex-grow mt-10">

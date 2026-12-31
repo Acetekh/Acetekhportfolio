@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useStepAside } from "@/lib/use-step-aside";
 import { Icon } from "@iconify/react";
 import { site, socials } from "@/lib/site";
 
@@ -8,6 +9,7 @@ const whatsapp = socials.find((s) => s.label === "WhatsApp")!.href;
 
 export default function SpeakToMe() {
   const [open, setOpen] = useState(false);
+  const away = useStepAside();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -20,7 +22,11 @@ export default function SpeakToMe() {
   }, [open]);
 
   return (
-    <div className="fixed bottom-[calc(150px+env(safe-area-inset-bottom))] sm:bottom-[calc(116px+env(safe-area-inset-bottom))] right-4 sm:right-6 z-50">
+    <div
+      className={`fixed bottom-[calc(150px+env(safe-area-inset-bottom))] sm:bottom-[calc(116px+env(safe-area-inset-bottom))] right-4 sm:right-6 z-50 transition-[opacity,translate] duration-300 ${
+        away ? "opacity-0 translate-y-6 pointer-events-none" : ""
+      }`}
+    >
       <div
         ref={ref}
         onClick={(e) => {

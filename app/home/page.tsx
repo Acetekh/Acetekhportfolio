@@ -25,7 +25,7 @@ const nudges = [{ at: 16000, text: "Want to work together? Tap Say hi on the doc
 export default function HomePage() {
   return (
     // clip instead of hidden so the sticky FAQ column still works
-    <div className="min-h-screen flex flex-col justify-between relative overflow-x-clip pb-28">
+    <div className="min-h-screen flex flex-col justify-between relative overflow-x-clip">
       <SiteNav homeHref="/" />
 
       <main className="w-full max-w-7xl mx-auto px-4 py-8 grow">

@@ -42,7 +42,7 @@ export default function HeroLetters() {
         ref={canvasRef}
         role="img"
         aria-label="AceTekh in 3D: bubble A, cloud c, balloon e, gold T, puffer e, fur k and twisted wool h"
-        data-hint="Tap each letter, they all do something different"
+        data-hint="Each letter has a surprise. Go on, tap one."
         className="absolute inset-0 w-full h-full block touch-pan-y"
       />
     </>

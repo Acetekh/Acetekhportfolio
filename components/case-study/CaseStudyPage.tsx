@@ -26,7 +26,7 @@ const MAIN = "w-full max-w-7xl mx-auto px-4 py-12 grow space-y-16";
 // the same for every case study, so it can be shared across links
 export function CaseStudyShell({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen flex flex-col justify-between relative overflow-x-hidden pb-32">
+    <div className="min-h-screen flex flex-col justify-between relative overflow-x-hidden">
       <SiteNav />
       {children}
       <Footer />

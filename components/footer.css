@@ -1,0 +1,304 @@
+/* keyboard footer, the keys light up when it scrolls into view */
+.kf {
+  --core: #fffaf3;
+  --cream: #fff1dc;
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+  color: var(--cream);
+  /* starts on the contact colour so the two sections run into each other */
+  background: linear-gradient(#0b0b0e, var(--color-ink) 45%);
+  padding: clamp(48px, 7vw, 96px) 0 0;
+}
+.kf-in {
+  position: relative;
+}
+.kf-in::before {
+  content: "";
+  position: absolute;
+  inset: 4% -4% -16%;
+  background: radial-gradient(50% 50%, #fff4e626, #fff4e60c 55%, #fff4e600);
+  opacity: 0;
+  transition: opacity 1.6s 0.2s;
+  pointer-events: none;
+}
+.kf.on .kf-in::before {
+  opacity: 1;
+}
+.kf-case {
+  position: relative;
+  container-type: inline-size;
+  /* sits on the bottom of the page, so only the top corners are round */
+  border-radius: clamp(14px, 2vw, 26px) clamp(14px, 2vw, 26px) 0 0;
+  padding: clamp(7px, 1.15vw, 16px) clamp(7px, 1.15vw, 16px) 0;
+  background: linear-gradient(#211c21, #121013 12%, #0c0a0d 88%, #070607);
+  box-shadow:
+    inset 0 1px 0 #ffffff1c,
+    inset 0 -2px 3px #000,
+    0 30px 60px #000;
+}
+.kf-plate {
+  --u: calc(100cqw / 15);
+  position: relative;
+  isolation: isolate;
+  border-radius: clamp(6px, 0.8vw, 12px);
+  background: #060506;
+  box-shadow:
+    inset 0 3px 8px #000,
+    0 0 0 1px #000;
+  padding: calc(var(--u) * 0.05);
+}
+.kf-row {
+  display: flex;
+}
+/* the media row on top is shorter, like on a real keyboard */
+.kf-fn .kf-k {
+  height: calc(var(--u) * 0.66);
+}
+.kf-fn .kf-t {
+  bottom: calc(var(--u) * 0.13);
+}
+[data-icon] .kf-t svg {
+  width: max(12px, calc(var(--u) * 0.24));
+  height: max(12px, calc(var(--u) * 0.24));
+}
+
+.kf-k {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  flex: var(--w) 1 0;
+  min-width: 0;
+  height: var(--u);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  --top: #1d191e;
+  --top2: #141115;
+  --wall: #2a252b;
+  --lo: #0d0b0e;
+  --ink: #5d5559;
+}
+.kf-k[data-name],
+.kf-k[data-space] {
+  --top: #5c0f20;
+  --top2: #470a18;
+  --wall: #6a1427;
+  --lo: #26050d;
+  --ink: #a5777f;
+}
+.kf-k[data-mod] {
+  --top: #141115;
+  --top2: #0e0c0f;
+  --wall: #201c21;
+  --lo: #080708;
+}
+
+/* light under the key */
+.kf-k::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * 0.045);
+  z-index: -1;
+  border-radius: calc(var(--u) * 0.12);
+  background: var(--core);
+  box-shadow:
+    0 0 calc(var(--u) * 0.05) calc(var(--u) * 0.005) #fffaf3cc,
+    0 0 calc(var(--u) * 0.14) calc(var(--u) * 0.02) #f3ece480,
+    0 0 calc(var(--u) * 0.4) #f3ece433;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.kf-k.lit::before {
+  opacity: 0.62;
+}
+.kf-k.hot::before,
+.kf-k.lit.dn::before {
+  opacity: 1;
+  transition-duration: 0.06s;
+}
+
+/* the cap: four walls and a dished top */
+.kf-c {
+  position: absolute;
+  inset: calc(var(--u) * 0.04);
+  border-radius: calc(var(--u) * 0.11);
+  overflow: hidden;
+  background: linear-gradient(var(--wall), var(--wall) 12%, var(--lo) 78%, var(--lo));
+  transition: transform 0.28s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.kf-c::before,
+.kf-c::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: calc(var(--u) * 0.15);
+  background: linear-gradient(color-mix(in srgb, var(--wall) 88%, #fff 4%), var(--lo));
+  clip-path: polygon(0 0, 100% calc(var(--u) * 0.08), 100% calc(100% - var(--u) * 0.2), 0 100%);
+}
+.kf-c::after {
+  left: auto;
+  right: 0;
+  clip-path: polygon(100% 0, 0 calc(var(--u) * 0.08), 0 calc(100% - var(--u) * 0.2), 100% 100%);
+  filter: brightness(0.72);
+}
+
+/* backlight catching the walls */
+.kf-s {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: linear-gradient(#fff4e600 40%, #fff4e64d);
+  box-shadow:
+    inset 0 0 calc(var(--u) * 0.12) #fff4e666,
+    inset 0 calc(var(--u) * -0.02) calc(var(--u) * 0.08) #fff4e699;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.lit .kf-s {
+  opacity: 0.5;
+}
+.lit[data-name] .kf-s,
+.lit[data-space] .kf-s {
+  opacity: 0.3;
+}
+.hot .kf-s,
+.lit.dn .kf-s {
+  opacity: 1;
+  transition-duration: 0.06s;
+}
+
+.kf-t {
+  position: absolute;
+  z-index: 2;
+  inset: calc(var(--u) * 0.06) calc(var(--u) * 0.105) calc(var(--u) * 0.17);
+  border-radius: calc(var(--u) * 0.1);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: radial-gradient(120% 90% at 50% 0, var(--top2), var(--top) 95%);
+  box-shadow:
+    inset 0 calc(var(--u) * -0.012) 0 #ffffff1a,
+    inset 0 calc(var(--u) * 0.012) calc(var(--u) * 0.02) #0006,
+    0 calc(var(--u) * 0.02) calc(var(--u) * 0.05) #0009;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: calc(var(--u) * 0.142);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  transition:
+    color 0.5s,
+    text-shadow 0.5s;
+}
+[data-sym] .kf-t {
+  font-size: calc(var(--u) * 0.27);
+  font-weight: 500;
+}
+[data-mod] .kf-t {
+  font-size: calc(var(--u) * 0.135);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+[data-name] .kf-t {
+  font-size: calc(var(--u) * 0.46);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+[data-space] .kf-t {
+  font-size: calc(var(--u) * 0.2);
+  font-weight: 700;
+  grid-auto-flow: column;
+  justify-content: center;
+  gap: 0.6em;
+}
+[data-space] svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+.lit .kf-t {
+  color: var(--cream);
+  text-shadow: 0 0 calc(var(--u) * 0.12) #fff4e666;
+}
+.lit[data-name] .kf-t {
+  text-shadow: 0 0 calc(var(--u) * 0.16) #fff4e680;
+}
+.lit[data-mod] .kf-t {
+  color: #cfb9b0;
+}
+
+@media (hover: hover) {
+  .kf-k:hover .kf-c {
+    transform: translateY(calc(var(--u) * 0.012)) scale(0.99);
+  }
+  .kf-k:hover .kf-t {
+    color: #fff;
+  }
+}
+.kf-k.dn .kf-c {
+  transform: translateY(calc(var(--u) * 0.035)) scale(0.955);
+  transition: transform 0.06s;
+}
+.kf-k:focus-visible .kf-c {
+  outline: 3px solid var(--cream);
+  outline-offset: -3px;
+}
+
+/* phones get a smaller board */
+.kf-small {
+  --u: calc(100cqw / 9);
+  display: none;
+}
+.kf-small .kf-t {
+  font-size: calc(var(--u) * 0.205);
+  inset: calc(var(--u) * 0.06) calc(var(--u) * 0.1) calc(var(--u) * 0.17);
+}
+.kf-small [data-name] .kf-t {
+  font-size: calc(var(--u) * 0.48);
+}
+.kf-small [data-space] .kf-t {
+  font-size: calc(var(--u) * 0.32);
+}
+.kf-small [data-sym] .kf-t {
+  font-size: calc(var(--u) * 0.3);
+}
+
+/* the strip under the keys, the dock floats in the middle of it */
+.kf-txt {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 104px;
+  padding: 0 clamp(12px, 2vw, 28px);
+  color: #8f888c;
+  font-size: 13px;
+}
+/* the dock is too wide to sit between them here, so the text goes on top */
+@media (max-width: 1023px) {
+  .kf-txt {
+    align-items: flex-start;
+    align-content: flex-start;
+    min-height: 0;
+    padding-top: 16px;
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 760px) {
+  .kf-full {
+    display: none;
+  }
+  .kf-small {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kf *,
+  .kf *::before {
+    transition: none !important;
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useStepAside } from "@/lib/use-step-aside";
 import Image from "next/image";
 import { onAce, type AceMood } from "./ace-bus";
 
@@ -43,6 +44,8 @@ export default function Ace({ greeting, nudges = [], aboveDock = false }: Props)
   const [mood, setMood] = useState<AceMood>("idle");
   const [bubble, setBubble] = useState<{ text: string; mood: AceMood } | null>(null);
   const [blink, setBlink] = useState(false);
+  // he steps out while the footer is on screen
+  const away = useStepAside();
   const rootRef = useRef<HTMLDivElement>(null);
   const pupils = useRef<(SVGGElement | null)[]>([]);
   const moodRef = useRef<AceMood>("idle");
@@ -192,7 +195,7 @@ export default function Ace({ greeting, nudges = [], aboveDock = false }: Props)
   const tone = bubble ? (TONES[bubble.mood] ?? "") : "";
 
   return (
-    <div ref={rootRef} className={`ace ${aboveDock ? "ace--dock" : ""}`}>
+    <div ref={rootRef} className={`ace ${aboveDock ? "ace--dock" : ""} ${away ? "is-away" : ""}`}>
       <div role="status" aria-live="polite" className={`ace-bubble ${tone} ${bubble ? "is-on" : ""}`}>
         {bubble?.text}
       </div>

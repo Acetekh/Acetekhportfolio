@@ -120,6 +120,16 @@ body {
   align-items: flex-end;
   gap: 6px;
   pointer-events: none;
+  transition:
+    opacity 0.35s ease,
+    translate 0.35s ease;
+}
+.ace.is-away {
+  opacity: 0;
+  translate: 0 24px;
+}
+.ace.is-away * {
+  pointer-events: none !important;
 }
 /* sit above the dock on phones */
 .ace--dock {
