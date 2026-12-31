@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 import Brackets from "@/components/Brackets";
@@ -14,6 +14,8 @@ type Filter = "all" | ProjectFilter;
 
 const PAGE = 8;
 const FADE_MS = 250;
+// how long the extra cards take to fade away on view less
+const LEAVE_MS = 450;
 
 // "Frontend / Portfolio" shows as Portfolio
 const typeOf = (label: string) => label.split(" / ").pop()!;
@@ -21,6 +23,10 @@ const frosts = projects.map((p) => media(p.image, { width: 400, blur: 1200 }));
 
 export default function ProjectArchive() {
   const [filter, setFilter] = useState<Filter>("all");
+  // the highlight moves straight away, the grid swaps after its fade
+  const [picked, setPicked] = useState<Filter>("all");
+  const [pill, setPill] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  const barRef = useRef<HTMLDivElement>(null);
   const [count, setCount] = useState(PAGE);
   // cards from here on are new, so they stagger in
   const [from, setFrom] = useState(0);
@@ -30,6 +36,9 @@ export default function ProjectArchive() {
   const gridRef = useRef<HTMLDivElement>(null);
   const glide = useRef(0);
   const fadeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // grid height before view more or less, so it can grow or shrink to the new one
+  const prevH = useRef<number | null>(null);
+  const [leaving, setLeaving] = useState(false);
 
   const list = projects.map((p, i) => ({ p, i })).filter(({ p }) => filter === "all" || p.filter === filter);
   const shown = list.slice(0, count);
@@ -62,8 +71,23 @@ export default function ProjectArchive() {
     return () => io.disconnect();
   }, [shownKey]);
 
+  // where the gooey highlight sits, measured from the picked button
+  useLayoutEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+    const place = () => {
+      const b = bar.querySelector<HTMLElement>(`[data-filter="${picked}"]`);
+      if (b) setPill({ x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight });
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(bar);
+    return () => ro.disconnect();
+  }, [picked]);
+
   function applyFilter(next: Filter) {
-    if (next === filter) return;
+    if (next === picked) return;
+    setPicked(next);
     const swap = () => {
       setFilter(next);
       setCount(PAGE);
@@ -76,17 +100,43 @@ export default function ProjectArchive() {
     fadeTimer.current = setTimeout(swap, FADE_MS);
   }
 
+  // the grid eases to its new height instead of jumping
+  useLayoutEffect(() => {
+    const el = gridRef.current;
+    const start = prevH.current;
+    prevH.current = null;
+    if (!el || start === null || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const end = el.offsetHeight;
+    if (start === end) return;
+    el.style.overflow = "clip";
+    const a = el.animate([{ height: `${start}px` }, { height: `${end}px` }], {
+      duration: 650,
+      easing: "cubic-bezier(0.2, 0.9, 0.3, 1)",
+    });
+    a.onfinish = a.oncancel = () => (el.style.overflow = "");
+  }, [count]);
+
   function viewMore() {
+    prevH.current = gridRef.current?.offsetHeight ?? null;
     setFrom(count);
     setCount(count + PAGE);
   }
 
   // back to the first few, and up to the top of the grid so they aren't left at the bottom
+  // the extra cards fade away while the page glides up, then the grid closes
   function viewLess() {
-    setFrom(0);
-    setCount(PAGE);
     const grid = gridRef.current;
     if (grid) glideTo(grid.getBoundingClientRect().top + window.scrollY - 140, glide);
+    const close = () => {
+      prevH.current = gridRef.current?.offsetHeight ?? null;
+      setLeaving(false);
+      setFrom(0);
+      setCount(PAGE);
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return close();
+    setLeaving(true);
+    if (fadeTimer.current) clearTimeout(fadeTimer.current);
+    fadeTimer.current = setTimeout(close, LEAVE_MS);
   }
 
   function jumpTo(i: number) {
@@ -105,17 +155,29 @@ export default function ProjectArchive() {
           </h1>
         </div>
 
-        <div className="relative flex items-center gap-1 sm:gap-2 p-1.5 bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-full">
+        <div
+          ref={barRef}
+          className="relative flex items-center gap-1 sm:gap-2 p-1.5 bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-full"
+        >
+          {/* gooey highlight: a blob and a slower drop that stretch into each other when it moves */}
+          {pill && (
+            <div className="filt-goo" aria-hidden>
+              {["", " is-trail"].map((c) => (
+                <span key={c} className={`filt-blob${c}`} style={{ left: pill.x, top: pill.y, width: pill.w, height: pill.h }} />
+              ))}
+            </div>
+          )}
           {projectFilters.map((f) => (
             <button
               key={f.value}
               type="button"
+              data-filter={f.value}
               onClick={() => applyFilter(f.value)}
-              aria-pressed={filter === f.value}
+              aria-pressed={picked === f.value}
               data-hint-label="Filter"
               data-hint={`View only ${f.label} projects`}
-              className={`px-4 py-2 text-xs font-mono uppercase tracking-wider rounded-full transition-all duration-300 cursor-pointer ${
-                filter === f.value ? "bg-white/10 text-white font-medium" : "text-neutral-400 hover:text-white"
+              className={`relative px-4 py-2 text-xs font-mono uppercase tracking-wider rounded-full transition-all duration-300 cursor-pointer ${
+                picked === f.value ? `${pill ? "" : "bg-white/10 "}text-white font-medium` : "text-neutral-400 hover:text-white"
               }`}
             >
               {f.label}
@@ -125,6 +187,12 @@ export default function ProjectArchive() {
       </div>
 
       <FolderDefs />
+      <svg width="0" height="0" className="absolute" aria-hidden>
+        <filter id="filt-goo" x="-10%" y="-60%" width="120%" height="220%" colorInterpolationFilters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b" />
+          <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" />
+        </filter>
+      </svg>
 
       <div className="arch">
         <nav aria-label="Projects on this page" className={`arch-ruler ${fading ? "is-fading" : ""}`}>
@@ -174,8 +242,8 @@ export default function ProjectArchive() {
                 <div
                   key={`${filter}-${p.title}`}
                   data-i={i}
-                  className={`arch-card${hot === i ? " is-hot" : ""}`}
-                  style={{ "--i": Math.max(0, k - from) } as CSSProperties}
+                  className={`arch-card${hot === i ? " is-hot" : ""}${from > 0 && k >= PAGE ? " is-dropping" : ""}${leaving && k >= PAGE ? " is-leaving" : ""}`}
+                  style={{ "--i": Math.max(0, k - from), "--o": Math.max(0, shown.length - 1 - k) } as CSSProperties}
                   onMouseEnter={() => setHot(i)}
                   onMouseLeave={() => setHot(null)}
                 >
@@ -219,17 +287,21 @@ export default function ProjectArchive() {
               <button
                 type="button"
                 onClick={count < list.length ? viewMore : viewLess}
+                disabled={leaving}
                 data-hint-label="Projects"
                 data-hint={count < list.length ? "Show the next few" : "Back to the first few"}
                 className="relative group inline-flex items-center justify-center px-8 py-4 bg-white/3 hover:bg-white/8 backdrop-blur-md border border-white/10 transition-all duration-300 cursor-pointer"
               >
                 <Brackets size="w-3 h-3" color="border-white" offset />
                 <span className="text-xs sm:text-sm font-mono tracking-[0.2em] uppercase text-white font-medium flex items-center gap-3">
-                  {count < list.length ? "View more" : "View less"}
+                  <span key={count < list.length ? "more" : "less"} className="arch-more-label">
+                    {count < list.length ? "View more" : "View less"}
+                  </span>
+                  {/* one arrow that turns over, so the button morphs instead of swapping */}
                   <Icon
-                    icon={count < list.length ? "lucide:arrow-down" : "lucide:arrow-up"}
-                    className={`text-base transition-transform duration-300 text-brand-tint ${
-                      count < list.length ? "group-hover:translate-y-0.5" : "group-hover:-translate-y-0.5"
+                    icon="lucide:arrow-down"
+                    className={`text-base transition-[rotate,translate] duration-500 ease-[cubic-bezier(0.34,1.4,0.64,1)] text-brand-tint ${
+                      count < list.length ? "group-hover:translate-y-0.5" : "rotate-180 group-hover:-translate-y-0.5"
                     }`}
                   />
                 </span>
