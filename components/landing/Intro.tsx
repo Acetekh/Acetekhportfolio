@@ -151,7 +151,7 @@ export default function Intro({ children }: { children: ReactNode }) {
                 <b>Acetekh</b>
                 <span>@acetekh</span>
               </div>
-              <Icon icon="simple-icons:x" className="ml-auto" />
+              <Icon icon="simple-icons:github" className="ml-auto" />
             </Box>
             <Box at={[-17, 9]} phone={[-34, 9]} tilt={[0, 16, 5]} delay={0.8} className="is-pill">
               <Pill icon="logos:react" label="React" />
