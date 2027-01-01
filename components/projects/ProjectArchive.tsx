@@ -13,7 +13,7 @@ import { projectFilters, projects, type ProjectFilter } from "@/content/projects
 
 type Filter = "all" | ProjectFilter;
 
-const PAGE = 8;
+const PAGE = 6;
 const FADE_MS = 250;
 // how long the extra cards take to fade away on view less
 const LEAVE_MS = 450;

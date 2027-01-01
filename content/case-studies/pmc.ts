@@ -35,6 +35,10 @@ const pmc: StoryStudy = {
       { icon: "simple-icons:reactrouter", name: "React Router" },
       { icon: "simple-icons:tailwindcss", name: "Tailwind CSS" }
     ],
+    result: {
+      title: "Finished and presented within the month.",
+      text: "Three students built a booking site that works from start to finish."
+    },
     sections: [
       {
         kind: "brief",

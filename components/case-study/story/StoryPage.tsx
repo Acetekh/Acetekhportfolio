@@ -8,7 +8,7 @@ import Reveal from "@/components/Reveal";
 import { bracketButton, bracketButtonInk, bracketLabel, bracketLabelInk } from "@/components/bracket-button";
 import { LightboxTrigger } from "@/components/case-study/Lightbox";
 import { NextProject } from "@/components/case-study/sections";
-import type { NextProjectLink, ProjectFont, Quote, Story, StorySection } from "@/content/case-studies/types";
+import type { NextProjectLink, ProjectFont, Quote, Story, StoryNote, StorySection } from "@/content/case-studies/types";
 import { Laptop, Phone, PhoneShot } from "./devices";
 import { inkOn } from "./ink";
 import ScrollScreens from "./ScrollScreens";
@@ -50,6 +50,7 @@ export default function StoryPage({ story, quote, next }: { story: Story; quote?
     >
       <Hero story={story} />
       <Facts story={story} />
+      {story.result && <Result result={story.result} />}
       {story.sections.map((s, i) => {
         const shared = { no: `${String(i + 1).padStart(2, "0")}/${total}`, story };
         switch (s.kind) {
@@ -196,6 +197,20 @@ function Facts({ story }: { story: Story }) {
           ))}
         </ul>
       </div>
+    </section>
+  );
+}
+
+function Result({ result }: { result: StoryNote }) {
+  return (
+    <section className="st-wrap st-result">
+      <Reveal className="st-head">
+        <p className="st-no">The result</p>
+        <div>
+          <h2>{result.title}</h2>
+          <p>{result.text}</p>
+        </div>
+      </Reveal>
     </section>
   );
 }

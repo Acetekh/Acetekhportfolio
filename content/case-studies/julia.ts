@@ -37,6 +37,10 @@ const julia: StoryStudy = {
       { icon: "simple-icons:tailwindcss", name: "Tailwind CSS" },
       { icon: "simple-icons:javascript", name: "JavaScript" }
     ],
+    result: {
+      title: "She got the job.",
+      text: "The site went live on Thursday night, the interview was on Friday and by Saturday she was hired."
+    },
     sections: [
       {
         kind: "brief",

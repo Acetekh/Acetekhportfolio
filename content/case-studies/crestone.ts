@@ -33,6 +33,10 @@ const crestone: StoryStudy = {
       { icon: "simple-icons:css", name: "CSS" },
       { icon: "simple-icons:javascript", name: "JavaScript" }
     ],
+    result: {
+      title: "One site for both sides of the business.",
+      text: "The interiors and the project management sit together, which is what the client asked for."
+    },
     sections: [
       {
         kind: "brief",

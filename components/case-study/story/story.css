@@ -272,6 +272,15 @@
   color: var(--soft);
 }
 
+/* result */
+.st-result {
+  padding-top: 64px;
+}
+.st-result .st-head {
+  padding-top: 32px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
 /* brief */
 .st-brief {
   margin-top: 44px;
@@ -897,6 +906,12 @@
   .st-head {
     grid-template-columns: 1fr 3fr;
     gap: 24px;
+  }
+  .st-result {
+    padding-top: 88px;
+  }
+  .st-result .st-head {
+    padding-top: 48px;
   }
   .st-head .st-no {
     padding-top: 0.7em;

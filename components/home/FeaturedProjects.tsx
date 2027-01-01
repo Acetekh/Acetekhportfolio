@@ -7,16 +7,6 @@ import WorkShowcase from "./WorkShowcase";
 
 const projects = [
   {
-    title: "SocialLite",
-    type: "Social media agency",
-    initials: "SL",
-    logo: "/logos/sociallite.svg",
-    image: "/image/sociallite.png",
-    caseStudy: "/projects/social",
-    live: "https://social-lite-tau.vercel.app/",
-    color: "#3b7bf0",
-  },
-  {
     title: "Plugonjerseys",
     type: "E-commerce store",
     initials: "PJ",
@@ -27,14 +17,24 @@ const projects = [
     color: "#d6303a",
   },
   {
-    title: "Remote",
-    type: "Remote work platform",
-    initials: "R",
-    logo: "/logos/remote.svg",
-    image: "/image/remote.png",
-    caseStudy: "/projects/remote",
-    live: "https://remote-olive.vercel.app/",
-    color: "#2db985",
+    title: "Crestone Living",
+    type: "Interior design studio",
+    initials: "CL",
+    logo: "/logos/crestone.png",
+    image: "/image/living.png",
+    caseStudy: "/projects/crestone",
+    live: "https://acetekh.github.io/Living/",
+    color: "#7e8c6b",
+  },
+  {
+    title: "Authenticated Watch Hub",
+    type: "Luxury watch shop",
+    initials: "AW",
+    logo: "https://res.cloudinary.com/dvcuxyh99/image/upload/acetekh/logos/awh.svg",
+    image: "/image/awh.png",
+    caseStudy: "/projects/awh",
+    live: "https://acetekh.github.io/authentic_watch_hub/",
+    color: "#c18a63",
   },
 ].map((p) => ({ ...p, frost: media(p.image, { width: 400, blur: 1200 }) }));
 

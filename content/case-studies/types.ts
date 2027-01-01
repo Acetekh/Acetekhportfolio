@@ -170,6 +170,8 @@ export type Story = {
   floats?: SizedImage[];
   facts: { label: string; value: string }[];
   tools: { icon: string; name: string }[];
+  // what came out of it, leave out when there is nothing true to say
+  result?: StoryNote;
   sections: StorySection[];
 };
 

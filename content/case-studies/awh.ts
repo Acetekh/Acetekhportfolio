@@ -38,6 +38,10 @@ const awh: StoryStudy = {
       { icon: "simple-icons:javascript", name: "JavaScript" },
       { icon: "simple-icons:whatsapp", name: "WhatsApp" }
     ],
+    result: {
+      title: "The chat starts with the watch already picked.",
+      text: "Ordering from the new arrivals opens WhatsApp with the model and price typed in."
+    },
     sections: [
       {
         kind: "brief",

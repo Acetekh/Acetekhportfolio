@@ -46,6 +46,10 @@ const plug: StoryStudy = {
       { icon: "simple-icons:javascript", name: "JavaScript" },
       { icon: "simple-icons:whatsapp", name: "WhatsApp" }
     ],
+    result: {
+      title: "Orders reach the owner ready to answer.",
+      text: "The jerseys, sizes and total come in one WhatsApp message. The shop took a week to build."
+    },
     sections: [
       {
         kind: "brief",
