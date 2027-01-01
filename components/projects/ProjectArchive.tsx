@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Icon } from "@iconify/react";
 import Brackets from "@/components/Brackets";
 import { bracketButton, bracketLabel } from "@/components/bracket-button";
-import Folder, { FolderDefs } from "@/components/Folder";
+import Folder from "@/components/Folder";
 import { glideTo } from "@/lib/glide";
 import { media } from "@/lib/media";
 import ParticleCanvas from "./ParticleCanvas";
@@ -187,7 +187,6 @@ export default function ProjectArchive() {
         </div>
       </div>
 
-      <FolderDefs />
       <svg width="0" height="0" className="absolute" aria-hidden>
         <filter id="filt-goo" x="-10%" y="-60%" width="120%" height="220%" colorInterpolationFilters="sRGB">
           <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b" />

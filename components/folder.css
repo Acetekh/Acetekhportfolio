@@ -26,7 +26,7 @@
 .folder-front {
   position: absolute;
   inset: 0;
-  clip-path: url(#folder-front);
+  mask-size: 100% 100%;
   color: #fff;
 }
 .folder-frost {

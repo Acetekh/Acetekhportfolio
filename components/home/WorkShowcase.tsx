@@ -5,7 +5,7 @@ import { bracketButton, bracketLabel } from "@/components/bracket-button";
 import { useEffect, useRef, type CSSProperties } from "react";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
-import Folder, { FolderDefs } from "@/components/Folder";
+import Folder from "@/components/Folder";
 import { glideTo as glideToY } from "@/lib/glide";
 
 export type ShowcaseProject = {
@@ -97,8 +97,6 @@ export default function WorkShowcase({ projects }: { projects: ShowcaseProject[]
 
   return (
     <div ref={trackRef} className="show-track" style={{ "--count": projects.length } as CSSProperties}>
-      <FolderDefs />
-
       <div className="show-pin">
         <div className="show-ruler">
           {ticks.map((k) => (
@@ -156,13 +154,9 @@ export default function WorkShowcase({ projects }: { projects: ShowcaseProject[]
                   aria-label={`Open ${p.title} live site`}
                   data-hint-label="Live Link"
                   data-hint="Opens the live site"
-                  className={`${bracketButton} w-12 h-12`}
+                  className="w-12 h-12 rounded-full border border-white/20 text-white flex items-center justify-center hover:border-brand-tint/70 hover:text-brand-tint/70 transition-colors duration-300"
                 >
-                  <Brackets />
-                  <Icon
-                    icon="lucide:arrow-up-right"
-                    className="text-base text-brand-tint transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
+                  <Icon icon="lucide:arrow-up-right" className="text-xl" />
                 </a>
               </div>
             </div>

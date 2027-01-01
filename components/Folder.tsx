@@ -18,16 +18,10 @@ function brightness(hex: string) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-// the front flap clip, render once per page
-export function FolderDefs() {
-  return (
-    <svg width="0" height="0" className="absolute" aria-hidden>
-      <clipPath id="folder-front" clipPathUnits="objectBoundingBox">
-        <path d={frontPath} transform="scale(0.0025 0.003333)" />
-      </clipPath>
-    </svg>
-  );
-}
+// cuts the front flap to shape. it lives in the style because safari loses a shared svg clip when pages swap
+const flapMask = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="none"><path d="${frontPath}"/></svg>`,
+)}")`;
 
 export type FolderProps = {
   title: string;
@@ -62,7 +56,7 @@ export default function Folder({ title, type, initials, logo, image, frost, colo
           className="object-cover object-top"
         />
       </div>
-      <div className="folder-front">
+      <div className="folder-front" style={{ maskImage: flapMask }}>
         <div className="folder-frost" style={{ backgroundImage: `url(${frost})` }} />
         <span className="folder-type">{type}</span>
         <span className="folder-logo" aria-hidden>
