@@ -279,7 +279,10 @@ export default function ContactChat() {
               <i />
             </span>
             <span className="flex flex-col leading-tight">
-              <span className="text-[15px] font-semibold text-[#121216]">Acetekh</span>
+              <span className="flex items-center gap-1 text-[15px] font-semibold text-[#121216]">
+                Acetekh
+                <Icon icon="ic:round-verified" className="text-[#1d9bf0]" aria-hidden />
+              </span>
               <span className={`text-xs ${typing ? "text-brand" : "text-neutral-500"}`}>
                 {typing ? "typing..." : "online"}
               </span>

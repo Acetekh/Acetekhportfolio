@@ -2,6 +2,7 @@
 
 import { Icon } from "@iconify/react";
 import Brackets from "@/components/Brackets";
+import { bracketButton, bracketLabel } from "@/components/bracket-button";
 
 // not connected to anything yet
 export default function NotifyForm() {
@@ -23,10 +24,10 @@ export default function NotifyForm() {
 
       <button
         type="submit"
-        className="w-full relative group inline-flex items-center justify-center px-6 py-4 bg-white/[0.03] hover:bg-white/[0.08] backdrop-blur-md border border-white/10 transition-all duration-300 cursor-pointer"
+        className={`${bracketButton} w-full px-6 py-4 cursor-pointer`}
       >
         <Brackets />
-        <span className="text-xs font-mono tracking-[0.15em] uppercase text-white font-semibold flex items-center gap-2">
+        <span className={bracketLabel}>
           Request Launch Alert
           <Icon
             icon="lucide:arrow-right"

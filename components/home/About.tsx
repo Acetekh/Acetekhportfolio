@@ -1,5 +1,5 @@
 import type { ComponentType, CSSProperties } from "react";
-import HireActions from "./HireActions";
+import AboutCard from "./AboutCard";
 import {
   DatabaseDesignIcon,
   FrontendDevIcon,
@@ -47,49 +47,32 @@ function FloatingPill({ pill }: { pill: Pill }) {
 export default function About() {
   return (
     <section id="about" className="py-24 max-w-7xl mx-auto px-6 relative z-10">
-      <div className="text-center mb-12">
-        <span className="text-xs uppercase font-mono tracking-widest text-neutral-400">About Me</span>
-        <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mt-2">
-          Crafting Digital <span className="text-neutral-500">Experiences</span>
-        </h2>
+      <div className="flex lg:hidden flex-wrap justify-center gap-2 mb-8">
+        {allPills.map((c) => (
+          <span
+            key={c.label}
+            className="inline-flex items-center gap-1.5 bg-neutral-900/90 border border-white/10 rounded-full pl-1.5 pr-3 py-1.5"
+          >
+            <c.Art size={20} className="shrink-0" />
+            <span className="text-white text-xs font-medium">{c.label}</span>
+          </span>
+        ))}
       </div>
 
-      <div className="relative max-w-4xl mx-auto text-center mb-14">
-        <div className="hidden lg:flex flex-col justify-between absolute inset-y-2 -left-36 xl:-left-40 w-36 xl:w-44 pointer-events-none z-20">
+      <div className="relative max-w-[530px] mx-auto">
+        <div className="hidden lg:flex flex-col justify-between absolute inset-y-14 -left-36 xl:-left-40 w-36 xl:w-44 pointer-events-none z-20">
           {leftPills.map((p) => (
             <FloatingPill key={p.label} pill={p} />
           ))}
         </div>
-        <div className="hidden lg:flex flex-col justify-between absolute inset-y-2 -right-36 xl:-right-40 w-36 xl:w-44 pointer-events-none z-20">
+        <div className="hidden lg:flex flex-col justify-between absolute inset-y-14 -right-36 xl:-right-40 w-36 xl:w-44 pointer-events-none z-20">
           {rightPills.map((p) => (
             <FloatingPill key={p.label} pill={p} />
           ))}
         </div>
 
-        <div className="flex lg:hidden flex-wrap justify-center gap-2 mt-6 mb-2">
-          {allPills.map((c) => (
-            <span
-              key={c.label}
-              className="inline-flex items-center gap-1.5 bg-neutral-900/90 border border-white/10 rounded-full pl-1.5 pr-3 py-1.5"
-            >
-              <c.Art size={20} className="shrink-0" />
-              <span className="text-white text-xs font-medium">{c.label}</span>
-            </span>
-          ))}
-        </div>
-
-        <p className="mt-6 text-neutral-400 text-base leading-relaxed sm:text-lg/7 max-w-3xl mx-auto pt-2">
-          I&apos;m a <strong className="text-white font-medium">Frontend Developer &amp; UI/UX Designer</strong> who
-          cares about how things look, feel, and function on screen. I build fast, responsive websites and mobile apps
-          using modern web tools and React Native.
-        </p>
-        <p className="mt-6 text-neutral-400 text-sm leading-relaxed sm:text-base/6 max-w-2xl mx-auto">
-          From drafting wireframes in Figma to writing crisp frontend code and structuring databases, I bring projects
-          from initial idea to production without cutting corners.
-        </p>
+        <AboutCard />
       </div>
-
-      <HireActions />
     </section>
   );
 }

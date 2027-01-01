@@ -52,19 +52,14 @@ export default function StatsCounters() {
   }, []);
 
   return (
-    <div
-      ref={ref}
-      className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-16 max-w-3xl w-full pt-10 border-t border-white/10 wrap-break-word"
-    >
+    <div ref={ref} className="grid grid-cols-3 border-y border-white/15 py-4">
       {stats.map((s, i) => (
-        <div key={s.label} className="flex flex-col items-center">
-          <span className="text-3xl sm:text-5xl font-black font-mono tracking-tight text-white flex items-center">
-            <span>{values[i]}</span>
-            <span>{s.suffix}</span>
+        <div key={s.label} className="flex flex-col items-center text-center">
+          <span className="text-2xl sm:text-3xl font-semibold tracking-tight text-white tabular-nums">
+            {values[i]}
+            {s.suffix}
           </span>
-          <span className="text-[10px] sm:text-xs text-neutral-400 font-medium uppercase tracking-wider mt-2">
-            {s.label}
-          </span>
+          <span className="text-[11px] sm:text-xs text-neutral-300 mt-0.5">{s.label}</span>
         </div>
       ))}
     </div>

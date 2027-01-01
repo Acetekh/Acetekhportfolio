@@ -78,12 +78,6 @@ body {
   inset: 0 0 auto 0;
   height: var(--ramp);
 }
-.bottom-blur > div:nth-child(6) {
-  inset: var(--ramp) 0 0 0;
-  height: auto;
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-}
 .bottom-blur > div:nth-child(1) {
   -webkit-backdrop-filter: blur(1px);
   backdrop-filter: blur(1px);
@@ -107,7 +101,9 @@ body {
 .bottom-blur > div:nth-child(5) {
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
-  mask-image: linear-gradient(to bottom, transparent 80%, #000 100%);
+  /* one layer from the ramp to past the screen edge, phones skip layers that sit fully off screen */
+  height: 100%;
+  mask-image: linear-gradient(to bottom, transparent calc(var(--ramp) * 0.8), #000 var(--ramp));
 }
 
 /* Ace */

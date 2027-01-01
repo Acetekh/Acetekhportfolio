@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Icon } from "@iconify/react";
 import Brackets from "@/components/Brackets";
+import { bracketButton, bracketLabel } from "@/components/bracket-button";
 
 const REDIRECT_SECONDS = 5;
 const HOME = "/home";
@@ -82,14 +83,14 @@ export default function SuccessCard() {
 
       <Link
         href={HOME}
-        className="w-full relative group inline-flex items-center justify-center px-6 py-4 bg-white/[0.03] hover:bg-white/[0.08] backdrop-blur-md border border-white/10 transition-all duration-300"
+        className={`${bracketButton} w-full px-6 py-4`}
       >
-        <Brackets size="w-2 h-2" color="border-white" hover={false} />
+        <Brackets />
         <Icon
           icon="lucide:arrow-left"
           className="text-brand-tint mr-2 text-base group-hover:-translate-x-1 transition-transform duration-300"
         />
-        <span className="text-white text-xs sm:text-sm font-mono font-semibold tracking-wider uppercase">Return Home</span>
+        <span className={bracketLabel}>Return Home</span>
       </Link>
     </div>
   );

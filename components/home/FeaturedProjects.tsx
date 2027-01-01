@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 import Brackets from "@/components/Brackets";
+import { bracketButton, bracketLabel } from "@/components/bracket-button";
 import { media } from "@/lib/media";
 import WorkShowcase from "./WorkShowcase";
 
@@ -58,10 +59,10 @@ export default function FeaturedProjects() {
             href="/projects"
             data-hint-label="Projects"
             data-hint="See everything, sorted by type"
-            className="relative group inline-flex items-center justify-center px-8 py-4 bg-white/3 hover:bg-white/8 backdrop-blur-md border border-white/10 transition-all duration-300"
+            className={`${bracketButton} px-8 py-4`}
           >
-            <Brackets size="w-3 h-3" color="border-white" offset />
-            <span className="text-xs sm:text-sm font-mono tracking-[0.2em] uppercase text-white font-medium flex items-center gap-3">
+            <Brackets />
+            <span className={bracketLabel}>
               View All Projects
               <Icon
                 icon="lucide:arrow-up-right"

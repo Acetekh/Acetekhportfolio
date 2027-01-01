@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 import Brackets from "@/components/Brackets";
+import { bracketButton, bracketLabel } from "@/components/bracket-button";
 import Folder, { FolderDefs } from "@/components/Folder";
 import { glideTo } from "@/lib/glide";
 import { media } from "@/lib/media";
@@ -290,10 +291,10 @@ export default function ProjectArchive() {
                 disabled={leaving}
                 data-hint-label="Projects"
                 data-hint={count < list.length ? "Show the next few" : "Back to the first few"}
-                className="relative group inline-flex items-center justify-center px-8 py-4 bg-white/3 hover:bg-white/8 backdrop-blur-md border border-white/10 transition-all duration-300 cursor-pointer"
+                className={`${bracketButton} px-8 py-4 cursor-pointer`}
               >
-                <Brackets size="w-3 h-3" color="border-white" offset />
-                <span className="text-xs sm:text-sm font-mono tracking-[0.2em] uppercase text-white font-medium flex items-center gap-3">
+                <Brackets />
+                <span className={bracketLabel}>
                   <span key={count < list.length ? "more" : "less"} className="arch-more-label">
                     {count < list.length ? "View more" : "View less"}
                   </span>

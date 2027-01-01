@@ -83,7 +83,10 @@ export default function Contact() {
                   <span className="absolute right-0 bottom-0 w-2.5 h-2.5 rounded-full bg-green-500 ring-2 ring-[#121216]" />
                 </span>
                 <span className="flex flex-col leading-tight">
-                  <span className="text-sm font-semibold text-white">Acetekh</span>
+                  <span className="flex items-center gap-1 text-sm font-semibold text-white">
+                    Acetekh
+                    <Icon icon="ic:round-verified" className="text-[#1d9bf0]" aria-hidden />
+                  </span>
                   <span className="text-xs text-neutral-400">online</span>
                 </span>
               </div>

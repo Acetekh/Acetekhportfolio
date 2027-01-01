@@ -1,5 +1,7 @@
 "use client";
 
+import Brackets from "@/components/Brackets";
+import { bracketButton, bracketLabel } from "@/components/bracket-button";
 import { useEffect, useRef, type CSSProperties } from "react";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
@@ -142,9 +144,10 @@ export default function WorkShowcase({ projects }: { projects: ShowcaseProject[]
                   href={p.caseStudy}
                   data-hint-label="Case Study"
                   data-hint={`See how ${p.title} was built`}
-                  className="inline-flex items-center px-6 py-3 rounded-full bg-white text-neutral-950 text-sm font-semibold"
+                  className={`${bracketButton} h-12 px-6`}
                 >
-                  View case study
+                  <Brackets />
+                  <span className={bracketLabel}>View case study</span>
                 </Link>
                 <a
                   href={p.live}
@@ -153,9 +156,13 @@ export default function WorkShowcase({ projects }: { projects: ShowcaseProject[]
                   aria-label={`Open ${p.title} live site`}
                   data-hint-label="Live Link"
                   data-hint="Opens the live site"
-                  className="w-12 h-12 rounded-full border border-white/25 text-white flex items-center justify-center hover:border-brand-tint/70 hover:text-brand-tint/70 transition-colors duration-300"
+                  className={`${bracketButton} w-12 h-12`}
                 >
-                  <Icon icon="lucide:arrow-up-right" className="text-xl" />
+                  <Brackets />
+                  <Icon
+                    icon="lucide:arrow-up-right"
+                    className="text-base text-brand-tint transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
                 </a>
               </div>
             </div>
