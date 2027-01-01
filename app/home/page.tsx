@@ -15,7 +15,7 @@ import Dock from "@/components/home/Dock";
 import "@/components/home/home.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "ACETEKH | Product Engineer" },
+  title: { absolute: "ACETEKH | Frontend Developer & UI/UX Designer" },
   alternates: { canonical: "/home" },
 };
 

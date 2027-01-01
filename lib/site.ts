@@ -1,12 +1,13 @@
 export const site = {
   name: "ACETEKH",
   owner: "Philip Clement",
-  role: "Product Engineer",
+  role: "Frontend & Mobile Developer | UI/UX Designer",
   url: "https://acetekhportfolio.vercel.app",
   city: "Lagos",
   email: "philipclementt@outlook.com",
   phone: "+2349167270900",
   cv: "/Philip Clement CV.pdf",
+  cvWhite: "/Philip Clement CV White.pdf",
   logo: "/image/acetekh-logo.png",
   web3formsKey: "5fc5b21a-4dbb-4ac7-a6a5-454cf41478a7",
 } as const;

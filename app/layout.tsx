@@ -15,7 +15,7 @@ const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
 });
 
-const title = "ACETEKH | Product Engineer";
+const title = "ACETEKH | Frontend Developer & UI/UX Designer";
 const description =
   "Portfolio of Philip Clement, showcasing frontend development projects, UI/UX design case studies, and web applications.";
 
