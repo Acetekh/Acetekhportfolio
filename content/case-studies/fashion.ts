@@ -1,6 +1,6 @@
-import type { CaseStudy } from "./types";
+import type { StoryStudy } from "./types";
 
-const fashion: CaseStudy = {
+const fashion: StoryStudy = {
   slug: "fashion",
   legacyFile: "case_study_fashion.html",
   seo: {
@@ -9,252 +9,144 @@ const fashion: CaseStudy = {
     ogTitle: "AWear Mobile Onboarding & Splash Screen Case Study | ACETEKH",
     ogImage: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy5_v4kkgy.png"
   },
-  look: {
-    mainOffset: "lg",
-    heroSpacing: "6",
-    metaCard: "flat",
-    mockupPad: "4",
-    beatsSpacing: "compact",
-    beatLabel: "neutral",
-    lightboxClose: "neutral"
-  },
-  backLabel: "Back to project",
-  hero: {
-    eyebrow: {
-      text: "Mobile UI/UX & Onboarding Flow",
-      tone: "neutral"
+  story: {
+    panel: "#455a64",
+    dark: "#13100f",
+    ownBar: true,
+    name: "AWear",
+    line: "The first five screens of a fashion app, from the splash to the moment you start shopping.",
+    art: {
+      phones: [
+        {
+          src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337408/awearcasestudy1_b5l4ji.png",
+          alt: "AWear splash screen"
+        },
+        {
+          src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337408/awearcasestudy3_t8ujkb.png",
+          alt: "Discover trending styles screen"
+        }
+      ]
     },
-    title: "AWear Everyday Elegance Mobile Onboarding",
-    intro: "Designing a high-converting mobile splash screen and progressive onboarding carousel for a luxury streetwear & apparel platform."
-  },
-  meta: [
-    {
-      label: "App Concept",
-      value: "AWear Mobile"
-    },
-    {
-      label: "Role",
-      value: "UI/UX Designer"
-    },
-    {
-      label: "Platform",
-      value: "iOS & Android"
-    },
-    {
-      label: "Year",
-      value: "2026"
-    }
-  ],
-  mockup: {
-    kind: "gallery",
-    columns: 5,
-    images: [
+    facts: [
+      { label: "Project", value: "Personal concept" },
+      { label: "My role", value: "UI/UX Designer" },
+      { label: "Platform", value: "iOS and Android" },
+      { label: "Year", value: "2026" }
+    ],
+    tools: [
+      { icon: "simple-icons:figma", name: "Figma" }
+    ],
+    sections: [
       {
-        src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791335797/splashscreen_kincgm.png",
-        alt: "Splash Screen",
-        width: 390,
-        height: 844
+        kind: "brief",
+        label: "The brief",
+        heading: "Make people want the clothes before you show them a menu.",
+        cards: [
+          {
+            title: "Problem",
+            text: "Many shopping apps open on a busy grid. You see a hundred products before you know if the style is for you."
+          },
+          {
+            title: "Goal",
+            text: "Set the mood in a few seconds and explain the app without making anyone read much."
+          },
+          {
+            title: "Solution",
+            text: "Full screen photos, one short message on each screen and a way to skip."
+          }
+        ]
       },
       {
-        src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791335790/style_nm6vny.png",
-        alt: "Level Up Your Style",
-        width: 390,
-        height: 844
+        kind: "flow",
+        label: "The flow",
+        heading: "Five screens, one idea on each.",
+        screens: [
+          {
+            image: {
+              src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337408/awearcasestudy1_b5l4ji.png",
+              alt: "Splash screen with the AWear name"
+            },
+            title: "Splash",
+            text: "The name on a glass label and nothing else."
+          },
+          {
+            image: {
+              src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337409/awearcasestudy2_irv4zp.png",
+              alt: "Level up your style screen"
+            },
+            title: "Level up",
+            text: "What the app is about."
+          },
+          {
+            image: {
+              src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337408/awearcasestudy3_t8ujkb.png",
+              alt: "Discover trending styles screen"
+            },
+            title: "Discover",
+            text: "What's new this season."
+          },
+          {
+            image: {
+              src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy4_toyqbj.png",
+              alt: "Timeless looks and edge screen"
+            },
+            title: "Timeless",
+            text: "Pieces that last longer than a trend."
+          },
+          {
+            image: {
+              src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy5_v4kkgy.png",
+              alt: "Build your wishlist screen"
+            },
+            title: "Wishlist",
+            text: "Something to do once you're in."
+          }
+        ]
       },
       {
-        src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337408/awearcasestudy3_t8ujkb.png",
-        alt: "Discover Trending Styles",
-        width: 390,
-        height: 844
+        kind: "closeup",
+        label: "The components",
+        heading: "The same glass card holds every message.",
+        text: "The photo changes and the card stays still, so your eyes always know where to read.",
+        phone: {
+          src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337409/awearcasestudy2_irv4zp.png",
+          alt: "Level up your style screen"
+        },
+        pop: { src: "/image/cs-awear-sheet.png", alt: "", width: 390, height: 235 },
+        popCard: "low",
+        cards: [
+          { src: "/image/cs-awear-badge.png", alt: "AWear name on a glass label", width: 210, height: 140 },
+          {
+            src: "/image/cs-awear-steps.png",
+            alt: "Four step dots and the next button",
+            width: 310,
+            height: 60
+          }
+        ],
+        notes: [
+          {
+            title: "Glass label",
+            text: "The blur lets the coat show through, so the logo feels part of the photo."
+          },
+          { title: "Progress", text: "Four dots joined by a line show how much is left." },
+          { title: "Skip", text: "Always in the top corner for people who just want to shop." },
+          { title: "One button", text: "The round arrow sits on the right, close to your thumb." }
+        ]
       },
       {
-        src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791335777/looks_j6maa1.png",
-        alt: "Timeless Looks and Edge",
-        width: 390,
-        height: 844
-      },
-      {
-        src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy5_v4kkgy.png",
-        alt: "Build Your Wishlist",
-        width: 390,
-        height: 844
+        kind: "style",
+        label: "Colours",
+        heading: "The photos bring the colour.",
+        text: "White text, dark glass and a single slate blue for the button.",
+        colors: [
+          { name: "Dark", hex: "#13100f" },
+          { name: "Slate", hex: "#455a64" },
+          { name: "Stone", hex: "#b1b1ae" },
+          { name: "White", hex: "#ffffff" }
+        ]
       }
     ]
-  },
-  tokens: {
-    label: "00 / Design Tokens & Mobile Language",
-    heading: "Mobile Visual Architecture",
-    cardHeading: "xs",
-    colors: {
-      heading: "Color Palette",
-      tone: "soft",
-      items: [
-        {
-          name: "Slate Cyan",
-          hex: "#2B384E",
-          usage: "Action Triggers & Navigation Arrows",
-          ring: "10"
-        },
-        {
-          name: "Glass Charcoal",
-          hex: "#121212",
-          usage: "Frosted Bottom Sheets & Overlay Cards",
-          alpha: 0.9,
-          ring: "20"
-        },
-        {
-          name: "Off-White Crisp",
-          hex: "#FFFFFF",
-          usage: "High-Contrast Micro-Typography",
-          ring: "10"
-        }
-      ]
-    },
-    typography: {
-      heading: "Typography Scale",
-      tone: "soft",
-      items: [
-        {
-          lead: "Headings:",
-          text: "Inter Bold (20px - 24px)"
-        },
-        {
-          lead: "Body Copy:",
-          text: "Inter Medium / Regular (13px)"
-        },
-        {
-          lead: "Action & Skip:",
-          text: "Inter SemiBold (12px Uppercase)"
-        }
-      ]
-    },
-    features: {
-      heading: "Touch & Ergonomics",
-      items: [
-        {
-          lead: "Primary Action:",
-          text: "48px Circular Floating Button (Right Thumb-Zone)"
-        },
-        {
-          lead: "Pagination:",
-          text: "Active Pill Indicators (3-Step Progress Tracker)"
-        },
-        {
-          lead: "Safe Areas:",
-          text: "Compliant with iOS Dynamic Island & Android status bars"
-        }
-      ]
-    }
-  },
-  beats: [
-    {
-      label: "01 / Splash & Brand Hook",
-      heading: "First Impression & Immediate Hook",
-      blocks: [
-        {
-          type: "p",
-          text: "Fashion mobile apps frequently drop users directly into busy product catalogs without setting an aspirational brand tone, leading to high initial drop-off rates."
-        },
-        {
-          type: "p",
-          text: "The initial **AWear Splash Screen** uses a full bleed editorial imagery approach combined with a clean glass-pill brand badge (`AWear Dress with pleasure`) to establish an exclusive editorial aesthetic immediately upon launch."
-        },
-        {
-          type: "grid",
-          images: [
-            {
-              src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337408/awearcasestudy1_b5l4ji.png",
-              alt: "AWear Splash Screen",
-              width: 390,
-              height: 844
-            },
-            {
-              src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337409/awearcasestudy2_irv4zp.png",
-              alt: "Level Up Your Style Screen",
-              width: 390,
-              height: 844
-            }
-          ]
-        }
-      ]
-    },
-    {
-      label: "02 / Progressive Journey",
-      heading: "Guiding Discovery Frame by Frame",
-      blocks: [
-        {
-          type: "p",
-          text: "The onboarding sequence breaks down key app value propositions into digestible visual frames:"
-        },
-        {
-          type: "list",
-          items: [
-            {
-              lead: "Discover Trending Styles:",
-              text: "Introducing seasonal wardrobe curation and trend intelligence."
-            },
-            {
-              lead: "Timeless Looks & Edge:",
-              text: "Highlighting capsule wardrobe building for versatile everyday wear."
-            }
-          ]
-        },
-        {
-          type: "grid",
-          images: [
-            {
-              src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337408/awearcasestudy3_t8ujkb.png",
-              alt: "Discover Trending Styles",
-              width: 390,
-              height: 844
-            },
-            {
-              src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy4_toyqbj.png",
-              alt: "Timeless Looks and Edge",
-              width: 390,
-              height: 844
-            }
-          ]
-        }
-      ]
-    },
-    {
-      label: "03 / Ergonomics & Wishlist",
-      heading: "Thumb-Zone Accessibility & Hand-Off",
-      blocks: [
-        {
-          type: "list",
-          items: [
-            {
-              lead: "Frosted Glass Bottom Sheets:",
-              text: "Placing copy and progress controls within a subtle backdrop blur overlay ensures WCAG AAA text legibility regardless of underlying photo brightness."
-            },
-            {
-              lead: "Build Your Wishlist (Screen 5):",
-              text: "Concluding the flow by inviting users to curate favorites and save lookbooks before entering the main feed."
-            }
-          ]
-        },
-        {
-          type: "grid",
-          images: [
-            {
-              src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy5_v4kkgy.png",
-              alt: "Build Your Wishlist",
-              width: 390,
-              height: 844
-            },
-            {
-              src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791337407/awearcasestudy5_v4kkgy.png",
-              alt: "Build Your Wishlist",
-              width: 390,
-              height: 844
-            }
-          ]
-        }
-      ]
-    }
-  ]
+  }
 };
 
 export default fashion;

@@ -14,6 +14,7 @@ import {
   QuoteBlock,
   Tokens,
 } from "@/components/case-study/sections";
+import StoryPage from "@/components/case-study/story/StoryPage";
 import type { CaseStudy, CaseStudyLook } from "@/content/case-studies/types";
 import { nextCaseStudy } from "@/content/case-studies";
 
@@ -48,6 +49,13 @@ export function CaseStudyFallback() {
 }
 
 export default function CaseStudyContent({ study }: { study: CaseStudy }) {
+  if (study.story) {
+    return (
+      <LightboxProvider>
+        <StoryPage story={study.story} quote={study.quote} next={nextCaseStudy(study.slug)} />
+      </LightboxProvider>
+    );
+  }
   const { look } = study;
   return (
     <LightboxProvider closeTone={look.lightboxClose}>

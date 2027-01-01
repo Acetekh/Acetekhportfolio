@@ -1,6 +1,6 @@
-import type { CaseStudy } from "./types";
+import type { StoryStudy } from "./types";
 
-const social: CaseStudy = {
+const social: StoryStudy = {
   slug: "social",
   legacyFile: "case_study_social.html",
   seo: {
@@ -9,133 +9,136 @@ const social: CaseStudy = {
     ogTitle: "ACETEKH SocialLite UI & Frontend Case Study",
     ogDescription: "High-impact creative agency frontend engineering and UI design case study."
   },
-  look: {
-    mainOffset: "md",
-    heroSpacing: "8",
-    metaCard: "shadow",
-    mockupPad: "6",
-    beatsSpacing: "loose",
-    beatLabel: "brand",
-    lightboxClose: "neutral"
-  },
-  backLabel: "Back to project",
-  hero: {
-    title: "SocialLite Modern Brand Growth & Content Engine",
-    intro: "A high energy agency web application built with clean card architecture, interactive ROAS metrics showcases, and verified campaign proof systems designed to turn cold traffic into inbound retainers."
-  },
-  meta: [
-    {
-      label: "Project Type",
-      value: "Personal / Concept Agency"
+  story: {
+    panel: "linear-gradient(165deg, #1d4ed8, #3b82f6)",
+    dark: "#0f172a",
+    screen: "#4888ff",
+    font: "inter",
+    name: "SocialLite",
+    line: "A landing page for a made up social media agency, built around the thing it sells: the feed.",
+    liveUrl: "https://social-lite-tau.vercel.app/",
+    art: {
+      laptop: { src: "/image/cs-social-desktop-top.png", alt: "SocialLite home page on a laptop" }
     },
-    {
-      label: "Role",
-      value: "Frontend Dev"
-    },
-    {
-      label: "Timeline",
-      value: "2 days"
-    },
-    {
-      label: "Year",
-      value: "2026"
-    }
-  ],
-  mockup: {
-    kind: "cropped",
-    image: {
-      src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1793883581/Screenshot_2026-11-05_at_1.59.07_PM_dn5xbx.png",
-      alt: "SocialLite hero landing showcase"
-    },
-    crop: "690"
-  },
-  beats: [
-    {
-      label: "01 / Problem",
-      heading: "The agency credibility gap",
-      blocks: [
-        {
-          type: "p",
-          text: "Most creative and social growth agency websites drown visitors in buzzwords without validating their execution. Brands and creators looking for paid acquisition, community growth, and high end content often encounter ambiguous service scopes and unproven return on ad spend (ROAS), creating heavy hesitation before book a call conversions."
-        },
-        {
-          type: "image",
-          image: {
-            src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1793883567/Screenshot_2026-11-05_at_1.58.20_PM_jihbam.png",
-            alt: "Agency Services and Performance Metrics"
-          },
-          size: "classic"
-        }
-      ]
-    },
-    {
-      label: "02 / Approach & Solution",
-      heading: "Dynamic proof & structured services",
-      blocks: [
-        {
-          type: "list",
-          items: [
-            {
-              lead: "Immersive Cloud Hero:",
-              text: "Paired a vibrant daylight sky backdrop with an organic rounded pill navigation bar, live availability badges, and interactive multi-card social feeds."
-            },
-            {
-              lead: "Interactive Service Architecture:",
-              text: "Implemented a split screen service navigator (High End Content, Community Management, Data Driven Strategy, Paid Advertising) tied to live KPI cards highlighting targeted vs actual ROAS (4.2x) and direct CPA reductions."
-            },
-            {
-              lead: "Multi-Niche Campaign Showcase:",
-              text: "Engineered an asymmetric case study showcase tracking 45M+ total organic impressions across Aura Fashion, FinTech app launches, boutique cafe chains, and creator monetization programs."
-            }
-          ]
-        },
-        {
-          type: "image",
-          image: {
-            src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1793883564/Screenshot_2026-11-05_at_1.58.08_PM_gaj7ts.png",
-            alt: "Featured Campaigns and Case Study Displays"
-          },
-          size: "classic"
-        }
-      ]
-    },
-    {
-      label: "03 / Result",
-      heading: "Measurable impact & visual authority",
-      blocks: [
-        {
-          type: "list",
-          items: [
-            {
-              text: "Delivered a responsive design system featuring crisp card radii, high contrast typography, and fluid horizontal carousels that maintain 60fps performance on mobile."
-            },
-            {
-              text: "Surrounded every major CTA with authentic social proof including 50,000 waitlist signups in 30 days, 200% creator brand expansion, and 45% spikes in hospitality foot traffic."
-            },
-            {
-              text: "Engineered with lightweight Tailwind utility patterns and semantic HTML, ensuring zero layout shift and instantaneous load speeds across web and mobile viewports."
-            }
-          ]
-        },
-        {
-          type: "image",
-          image: {
-            src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1793883549/Screenshot_2026-11-05_at_1.57.52_PM_ckwu4p.png",
-            alt: "Trust Carousel and Video Testimonials"
-          },
-          size: "classic"
-        }
-      ]
-    }
-  ],
-  quote: {
-    meta: [
-      "Design Note",
-      "Self Directed Project"
+    facts: [
+      { label: "Project", value: "Personal concept" },
+      { label: "My role", value: "Frontend Developer" },
+      { label: "Time", value: "2 days" },
+      { label: "Year", value: "2026" }
     ],
-    text: "\"Modern brands don't buy services; they buy momentum. An agency platform must feel as dynamic and culturally current as the content it promises to create.\"",
-    author: "Philip Clement",
-    role: "Lead Design Engineer"
+    tools: [
+      { icon: "simple-icons:html5", name: "HTML" },
+      { icon: "simple-icons:tailwindcss", name: "Tailwind CSS" },
+      { icon: "simple-icons:javascript", name: "JavaScript" }
+    ],
+    sections: [
+      {
+        kind: "brief",
+        label: "The brief",
+        heading: "Show the work before asking for a call.",
+        cards: [
+          {
+            title: "Problem",
+            text: "Agency sites talk a lot about growth and engagement, but you often reach the contact form without seeing what they make."
+          },
+          {
+            title: "Goal",
+            text: "A page where you get what the agency does in the first screen, just from looking at it."
+          },
+          {
+            title: "Solution",
+            text: "The hero is a small social feed. Services, campaigns and client videos follow in cards you can scan quickly."
+          }
+        ]
+      },
+      {
+        kind: "style",
+        label: "Fonts and colours",
+        heading: "A clear blue sky with teal buttons.",
+        text: "The sky takes over the first screen and fades into a pale blue page. Teal is kept for the things you can press.",
+        font: {
+          name: "Inter",
+          sample: "Effortless social media growth.",
+          weights: [
+            ["Regular", 400],
+            ["Medium", 500],
+            ["Bold", 700]
+          ]
+        },
+        colors: [
+          { name: "Ink", hex: "#0f172a" },
+          { name: "Sky", hex: "#3b82f6" },
+          { name: "Teal", hex: "#0d9fae" },
+          { name: "Page", hex: "#eaf1fd" },
+          { name: "Text", hex: "#475569" },
+          { name: "Cards", hex: "#ffffff" }
+        ]
+      },
+      {
+        kind: "parts",
+        label: "Inside the page",
+        heading: "Every section is made of cards.",
+        text: "The brands, reviews and numbers are all made up for the concept.",
+        items: [
+          {
+            image: {
+              src: "/image/cs-social-feed.png",
+              alt: "Hero cards that look like social posts",
+              width: 1560,
+              height: 880
+            },
+            title: "The feed",
+            text: "Posts, a review and a reel sit together in the hero like they would on a profile.",
+            wide: true
+          },
+          {
+            image: {
+              src: "/image/cs-social-bento.png",
+              alt: "Grid of four cards about the platform",
+              width: 1640,
+              height: 1230
+            },
+            title: "The overview",
+            text: "Four cards with small drawings of the product instead of long paragraphs."
+          },
+          {
+            image: {
+              src: "/image/cs-social-services.png",
+              alt: "List of services next to a preview",
+              width: 1640,
+              height: 980
+            },
+            title: "Pick a service",
+            text: "Choose one on the left and the picture on the right changes with it."
+          },
+          {
+            image: {
+              src: "/image/cs-social-campaigns.png",
+              alt: "Campaign cards, the first one is open",
+              width: 1660,
+              height: 980
+            },
+            title: "Campaigns that open up",
+            text: "The one you point at gets wider and shows its story while the others wait.",
+            wide: true
+          }
+        ]
+      },
+      {
+        kind: "screens",
+        label: "The screens",
+        heading: "The full page on a laptop and a phone.",
+        text: "Keep scrolling and the pages scroll with you.",
+        address: "social-lite-tau.vercel.app",
+        desktop: {
+          src: "/image/cs-social-desktop-long.png",
+          alt: "SocialLite on a laptop",
+          width: 1800,
+          height: 7266
+        },
+        phone: { src: "/image/cs-social-phone-long.png", alt: "SocialLite on a phone", width: 585, height: 12006 }
+      }
+    ]
   }
 };
 

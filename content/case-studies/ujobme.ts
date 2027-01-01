@@ -1,6 +1,6 @@
-import type { CaseStudy } from "./types";
+import type { StoryStudy } from "./types";
 
-const ujobme: CaseStudy = {
+const ujobme: StoryStudy = {
   slug: "ujobme",
   legacyFile: "case_study_ujobme.html",
   seo: {
@@ -8,225 +8,174 @@ const ujobme: CaseStudy = {
     description: "UI/UX case study and responsive design system for UJobMe, built by Philip Clement.",
     ogTitle: "UJobMe  UI/UX Case Study by ACETEKH",
     ogDescription: "Explore the design system, user journeys, and UI choices behind UJobMe.",
-    ogImage: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791332983/ujobmecasestudy2_mlc1j6.png"
+    ogImage: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791332983/ujobmecasestudy2_id71on.png"
   },
-  look: {
-    mainOffset: "lg",
-    heroSpacing: "6",
-    metaCard: "shadow",
-    mockupPad: "6",
-    beatsSpacing: "compact",
-    beatLabel: "neutral",
-    lightboxClose: "neutral"
-  },
-  backLabel: "Back to projects",
-  hero: {
-    eyebrow: {
-      text: "UI/UX Case Study & Design System",
-      tone: "orange"
+  story: {
+    panel: "#f09235",
+    panelInk: true,
+    dark: "#0b0b0b",
+    font: "poppins",
+    name: "uJobMe",
+    line: "A job platform for students and their universities. I designed how you log in, find companies and choose a job.",
+    art: {
+      laptop: { src: "/image/cs-ujobme-search.png", alt: "uJobMe job search on a laptop" }
     },
-    title: "UJobMe Career Center & Student Job Match Platform",
-    intro: "Designing a seamless user journey for students, career centers, and top employers using intuitive visual hierarchy, clear navigation, and scalable design components."
-  },
-  meta: [
-    {
-      label: "Client / Platform",
-      value: "UJobMe"
-    },
-    {
-      label: "Role",
-      value: "UI/UX & Product Designer"
-    },
-    {
-      label: "Focus",
-      value: "Design System & User Journey"
-    },
-    {
-      label: "Year",
-      value: "2026"
-    }
-  ],
-  mockup: {
-    kind: "banner",
-    image: {
-      src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791332983/ujobmecasestudy2_id71on.png",
-      alt: "UJobMe Portal Interface"
-    },
-    height: "md",
-    objectTop: false
-  },
-  tokens: {
-    label: "00 / Design Tokens & Visual Language",
-    heading: "Design System Architecture",
-    cardHeading: "sm",
-    colors: {
-      heading: "Color Palette",
-      items: [
-        {
-          name: "Primary Orange",
-          hex: "#FF8A00",
-          usage: "Main CTAs & Brand Identity",
-          ring: "10"
-        },
-        {
-          name: "Dark Neutral",
-          hex: "#000000",
-          usage: "Pills, Header Cards & Contrast",
-          ring: "20"
-        },
-        {
-          name: "Soft Light Gray",
-          hex: "#F5F5F7",
-          usage: "Backgrounds & Clean Containers",
-          ring: "10"
-        }
-      ]
-    },
-    typography: {
-      heading: "Typography Scale",
-      items: [
-        {
-          lead: "Font Family:",
-          text: "Inter (Sans-serif) & JetBrains Mono"
-        },
-        {
-          sub: [
-            {
-              lead: "H1 Hero Title:",
-              text: "Inter Bold / 32px-48px"
-            },
-            {
-              lead: "Section Headings:",
-              text: "Inter Bold / 20px-28px"
-            },
-            {
-              lead: "Body Copy:",
-              text: "Inter Regular / 14px-16px (1.6 Line Height)"
-            },
-            {
-              lead: "Tags & Badges:",
-              text: "Inter Medium / 12px (Uppercase Tracking)"
-            }
-          ]
-        }
-      ]
-    },
-    features: {
-      heading: "Layout & Spacing",
-      items: [
-        {
-          lead: "Grid System:",
-          text: "12-Column Responsive Layout"
-        },
-        {
-          lead: "Spacing Scale:",
-          text: "8-point spatial grid (8px, 16px, 24px, 32px, 48px)"
-        },
-        {
-          lead: "Border Radius:",
-          text: "16px to 24px (Modern Rounded Cards)"
-        },
-        {
-          lead: "Accessibility:",
-          text: "WCAG AAA Compliant contrast ratio on text & interactive triggers"
-        }
-      ]
-    }
-  },
-  beats: [
-    {
-      label: "01 / Challenge & User Journey",
-      heading: "Simplifying Complex Career Portals",
-      blocks: [
-        {
-          type: "p",
-          text: "Career service portals frequently suffer from cognitive overload cluttered filter controls, unclear account handoffs between universities and candidates, and low scannability for fast-paced job applications."
-        },
-        {
-          type: "p",
-          text: "The goal was to own the visual hierarchy from first sign up to daily exploration , creating distinct, intuitive paths for candidates seeking university career centers while keeping job discovery effortless."
-        },
-        {
-          type: "image",
-          image: {
-            src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791332983/ujobmecasestudy_mlc1j6.png",
-            alt: "Company Discovery View"
+    facts: [
+      { label: "Client", value: "uJobMe" },
+      { label: "My role", value: "UI/UX and Product Designer" },
+      { label: "Platform", value: "Web" },
+      { label: "Year", value: "2026" }
+    ],
+    tools: [
+      { icon: "simple-icons:figma", name: "Figma" }
+    ],
+    sections: [
+      {
+        kind: "brief",
+        label: "The brief",
+        heading: "Two kinds of users, one front door.",
+        cards: [
+          {
+            title: "Problem",
+            text: "Career sites pile on filters, and students often can't tell if they should use their own account or the one from their school."
           },
-          size: "showcase"
-        }
-      ]
-    },
-    {
-      label: "02 / Design Approach",
-      heading: "Visual Hierarchy & Cognitive Load Management",
-      blocks: [
-        {
-          type: "p",
-          text: "Applying fundamental UX psychology principles (such as Hick's Law and Gestalt principles), the interface prioritizes high-value actions while eliminating visual noise:"
-        },
-        {
-          type: "list",
-          items: [
-            {
-              lead: "Split-Screen Entry Architecture:",
-              text: "Direct distinction between direct UJobMe user login and university-partnered Career Center access."
+          {
+            title: "Goal",
+            text: "Make the first choice obvious, then help people compare companies and jobs without reading everything."
+          },
+          {
+            title: "Solution",
+            text: "A login split in two, one search bar that stays familiar and cards that always show the same details in the same place."
+          }
+        ]
+      },
+      {
+        kind: "steps",
+        label: "The approach",
+        heading: "I followed one student from login to job.",
+        items: [
+          { when: "01", title: "Get in", text: "Use your own account or go through your school." },
+          { when: "02", title: "Look around", text: "Search companies by name or industry." },
+          {
+            when: "03",
+            title: "Compare",
+            text: "Read the job, the contract, the city and when it was posted."
+          },
+          { when: "04", title: "Decide", text: "Open the company to see the people and the place." }
+        ]
+      },
+      {
+        kind: "parts",
+        label: "The screens",
+        heading: "Four screens that carry the whole journey.",
+        items: [
+          {
+            image: {
+              src: "/image/cs-ujobme-login.png",
+              alt: "Login page split between uJobMe and Career Center",
+              width: 2400,
+              height: 1640
             },
-            {
-              lead: "Frictionless Filtering & Choice Architecture:",
-              text: "Unified search bar grouping keyword search, contract type, and geographical location into a single pill-shaped component to minimize cognitive effort."
+            title: "Log in",
+            text: "Your account on the left, your school on the right. Nobody has to guess.",
+            wide: true
+          },
+          {
+            image: {
+              src: "/image/cs-ujobme-companies.png",
+              alt: "Company search with two company cards",
+              width: 2860,
+              height: 1690
             },
-            {
-              lead: "Scannable Opportunity Cards:",
-              text: "Structured job listings highlighting role title, location, contract type, and fresh post timestamps in a clean layout with generous whitespace."
-            }
+            title: "Find a company",
+            text: "Every card has the logo, the industry, the size and a button to the open jobs."
+          },
+          {
+            image: {
+              src: "/image/cs-ujobme-search.png",
+              alt: "Job search with a list of jobs",
+              width: 2660,
+              height: 1690
+            },
+            title: "Find a job",
+            text: "One bar for keyword, contract and city. The title is the boldest thing on each card."
+          },
+          {
+            image: {
+              src: "/image/cs-ujobme-company.png",
+              alt: "Company page with photos and key facts",
+              width: 2900,
+              height: 1390
+            },
+            title: "Meet the company",
+            text: "Photos of the team come first, with the key facts in one black bar below.",
+            wide: true
+          }
+        ]
+      },
+      {
+        kind: "parts",
+        label: "The components",
+        heading: "A few pieces that show up everywhere.",
+        items: [
+          {
+            image: {
+              src: "/image/cs-ujobme-filter.png",
+              alt: "Black search bar with three fields",
+              width: 2820,
+              height: 310
+            },
+            title: "Search bar",
+            text: "Three fields held together in one black shape, so it reads as one thing.",
+            wide: true
+          },
+          {
+            image: {
+              src: "/image/cs-ujobme-card.png",
+              alt: "Job card for a UX content design intern",
+              width: 2240,
+              height: 520
+            },
+            title: "Job card",
+            text: "Company, title, contract and place, always in the same order.",
+            wide: true
+          },
+          {
+            image: {
+              src: "/image/cs-ujobme-band.png",
+              alt: "Black bar with company type, sector and location",
+              width: 2810,
+              height: 310
+            },
+            title: "Fact bar",
+            text: "Type, sector and location at a glance, with an icon for each.",
+            wide: true
+          }
+        ]
+      },
+      {
+        kind: "style",
+        label: "Fonts and colours",
+        heading: "Black, white and a friendly orange.",
+        text: "Poppins is round and easy to read, which suits a site for students. Orange is saved for the main button and the logo.",
+        font: {
+          name: "Poppins",
+          sample: "Discover the companies.",
+          weights: [
+            ["Regular", 400],
+            ["Medium", 500],
+            ["Bold", 700]
           ]
         },
-        {
-          type: "image",
-          image: {
-            src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791332983/ujobmecasestudy3_vgjnp3.png",
-            alt: "Job Search Interface"
-          },
-          size: "showcase"
-        }
-      ]
-    },
-    {
-      label: "03 / Implementation & Scannability",
-      heading: "Company Insights & Dynamic Layouts",
-      blocks: [
-        {
-          type: "p",
-          text: "To give applicants confidence before applying, employer profile pages balance corporate metrics with authentic media:"
-        },
-        {
-          type: "list",
-          items: [
-            {
-              lead: "Structured Metadata Banner:",
-              text: "Highlighting company size, sector, and location using crisp icon-label groupings."
-            },
-            {
-              lead: "Culture Media Carousel:",
-              text: "Integrated visual gallery giving applicants immediate insight into workplace environment."
-            },
-            {
-              lead: "Responsive Grid Layouts:",
-              text: "Engineered layout components that adapt fluidly across desktop, tablet, and mobile views."
-            }
-          ]
-        },
-        {
-          type: "image",
-          image: {
-            src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791332984/ujobmecasestudy1_blgr33.png",
-            alt: "Employer Details View"
-          },
-          size: "showcase"
-        }
-      ]
-    }
-  ]
+        colors: [
+          { name: "Black", hex: "#000000" },
+          { name: "Orange", hex: "#f09235" },
+          { name: "Grey", hex: "#f5f5f5" },
+          { name: "White", hex: "#ffffff" }
+        ]
+      }
+    ]
+  }
 };
 
 export default ujobme;

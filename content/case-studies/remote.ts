@@ -1,6 +1,6 @@
-import type { CaseStudy } from "./types";
+import type { StoryStudy } from "./types";
 
-const remote: CaseStudy = {
+const remote: StoryStudy = {
   slug: "remote",
   legacyFile: "case_study_remote.html",
   seo: {
@@ -9,133 +9,139 @@ const remote: CaseStudy = {
     ogTitle: "ACETEKH Remote Platform UI & Frontend Case Study",
     ogDescription: "Explore the design system, conversion-focused pricing architecture, and frontend execution for Remote."
   },
-  look: {
-    mainOffset: "md",
-    heroSpacing: "8",
-    metaCard: "shadow",
-    mockupPad: "6",
-    beatsSpacing: "loose",
-    beatLabel: "brand",
-    lightboxClose: "neutral"
-  },
-  backLabel: "Back to project",
-  hero: {
-    title: "Remote Global Talent & Virtual Assistant Platform",
-    intro: "A high conversion SaaS landing experience engineered to bridge international founders with elite vetted assistants through transparent pricing, structured workflow timelines, and interactive proof points."
-  },
-  meta: [
-    {
-      label: "Project Type",
-      value: "Personal / Concept Product"
+  story: {
+    panel: "#4f46e5",
+    dark: "#111827",
+    screen: "#ffffff",
+    font: "inter",
+    name: "Remote",
+    line: "A landing page concept for a service that matches companies with remote assistants.",
+    liveUrl: "https://remote-olive.vercel.app/",
+    art: {
+      laptop: { src: "/image/cs-remote-desktop-hero.png", alt: "Remote home page on a laptop" }
     },
-    {
-      label: "Role",
-      value: "Frontend Dev"
-    },
-    {
-      label: "Timeline",
-      value: "2 days"
-    },
-    {
-      label: "Year",
-      value: "2026"
-    }
-  ],
-  mockup: {
-    kind: "cropped",
-    image: {
-      src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1793882974/Screenshot_2026-11-05_at_1.48.23_PM_buimqi.png",
-      alt: "Remote platform hero landing mockup"
-    },
-    crop: "690"
-  },
-  beats: [
-    {
-      label: "01 / Problem",
-      heading: "Untangling the remote staffing friction",
-      blocks: [
-        {
-          type: "p",
-          text: "Most virtual assistant and remote staffing marketplaces fail to convert prospective clients because their onboarding workflows appear chaotic and unorganized. Hiring managers hesitate to outsource sensitive tasks without a transparent, predictable roadmap that details how vetting, discovery, and systems integration take place."
-        },
-        {
-          type: "image",
-          image: {
-            src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1793882948/Screenshot_2026-11-05_at_1.48.08_PM_s9zzvt.png",
-            alt: "Remote Staffing Process and Methodology"
-          },
-          size: "classic"
-        }
-      ]
-    },
-    {
-      label: "02 / Approach & Solution",
-      heading: "High clarity SaaS interaction design",
-      blocks: [
-        {
-          type: "list",
-          items: [
-            {
-              lead: "Clean Micro-Interactions:",
-              text: "Crafted an asymmetric hero interface displaying active collaborator avatars, live call indicators, and real time task notifications to immediately visualize collaboration in action."
-            },
-            {
-              lead: "Linear Process Flow:",
-              text: "Designed an alternating 4 step vertical timeline (Discovery & Audit, Talent Blueprint, Vetted Matching, Trial & Refinement) with clear typographic hierarchies and icon anchors."
-            },
-            {
-              lead: "Frictionless Pricing Architecture:",
-              text: "Implemented transparent, side by side tier cards distinguishing Standard part-time assistance from full-time Professional dedicated support with bold visual emphasis on the primary tier."
-            }
-          ]
-        },
-        {
-          type: "image",
-          image: {
-            src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1793882963/Screenshot_2026-11-05_at_1.47.51_PM_xoiosm.png",
-            alt: "Transparent SaaS Pricing System"
-          },
-          size: "classic"
-        }
-      ]
-    },
-    {
-      label: "03 / Result",
-      heading: "Proof-driven conversion layout",
-      blocks: [
-        {
-          type: "list",
-          items: [
-            {
-              text: "Built a modular, responsive design system engineered with crisp borders, soft elevation, and purple accent tokens that establish enterprise legitimacy."
-            },
-            {
-              text: "Surrounded video demo triggers with verified testimonial cards citing tangible business outcomes, such as 50% response time reductions and over $4,000 monthly cost savings."
-            },
-            {
-              text: "Structured the layout with semantic HTML and Tailwind utility patterns, ensuring instant performance scores and zero layout shifts."
-            }
-          ]
-        },
-        {
-          type: "image",
-          image: {
-            src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1793882903/Screenshot_2026-11-05_at_1.47.38_PM_chjq6f.png",
-            alt: "Verified Client Testimonials and Social Proof"
-          },
-          size: "classic"
-        }
-      ]
-    }
-  ],
-  quote: {
-    meta: [
-      "Design Note",
-      "Self Directed Project"
+    facts: [
+      { label: "Project", value: "Personal concept" },
+      { label: "My role", value: "Frontend Developer" },
+      { label: "Time", value: "2 days" },
+      { label: "Year", value: "2026" }
     ],
-    text: "\"When designing SaaS platforms that handle essential talent operations, clarity is trust. If pricing is hidden or the vetting process is vague, users leave. High visual hierarchy directly dictates customer conviction.\"",
-    author: "Philip Clement",
-    role: "Lead Design Engineer"
+    tools: [
+      { icon: "simple-icons:html5", name: "HTML" },
+      { icon: "simple-icons:tailwindcss", name: "Tailwind CSS" },
+      { icon: "simple-icons:javascript", name: "JavaScript" }
+    ],
+    sections: [
+      {
+        kind: "brief",
+        label: "The brief",
+        heading: "Hiring someone you've never met needs a page that explains itself.",
+        cards: [
+          {
+            title: "Problem",
+            text: "Most staffing sites ask you to sign up before they tell you how it works or what it costs."
+          },
+          {
+            title: "Goal",
+            text: "Answer the big questions on one page: who it's for, what happens after you sign up and how much it is."
+          },
+          {
+            title: "Solution",
+            text: "A clean page that goes from the promise to the process to the price, with the questions people ask at the end."
+          }
+        ]
+      },
+      {
+        kind: "parts",
+        label: "Inside the page",
+        heading: "From the promise to the price.",
+        text: "The prices, reviews and numbers are sample content.",
+        items: [
+          {
+            image: {
+              src: "/image/cs-remote-hero.png",
+              alt: "Hero photo with small status cards on it",
+              width: 1000,
+              height: 960
+            },
+            title: "Work in progress",
+            text: "Cursors, a call and a finished task float over the photo, so you can picture the team working together."
+          },
+          {
+            image: {
+              src: "/image/cs-remote-process.png",
+              alt: "Timeline with five steps",
+              width: 1560,
+              height: 1400
+            },
+            title: "Five clear steps",
+            text: "The process runs down a line from the first audit to scaling the team."
+          },
+          {
+            image: {
+              src: "/image/cs-remote-benefits.png",
+              alt: "Cards about cost, quality and flexibility",
+              width: 1870,
+              height: 1120
+            },
+            title: "Reasons you can see",
+            text: "Savings, quality and flexible hours each get a small drawing.",
+            wide: true
+          },
+          {
+            image: {
+              src: "/image/cs-remote-who.png",
+              alt: "Six cards for different kinds of teams",
+              width: 1900,
+              height: 860
+            },
+            title: "Find yourself",
+            text: "Six kinds of teams, each with one line on how an assistant helps."
+          },
+          {
+            image: {
+              src: "/image/cs-remote-pricing.png",
+              alt: "Two pricing plans side by side",
+              width: 1330,
+              height: 820
+            },
+            title: "Prices up front",
+            text: "Two plans next to each other, with the popular one outlined."
+          }
+        ]
+      },
+      {
+        kind: "style",
+        label: "Fonts and colours",
+        heading: "White, grey and one strong indigo.",
+        text: "Inter keeps it simple. Indigo marks the links, icons and buttons, so you always know where to go next.",
+        font: {
+          name: "Inter",
+          sample: "Plans that fit your needs.",
+          weights: [
+            ["Regular", 400],
+            ["Medium", 500],
+            ["Bold", 700]
+          ]
+        },
+        colors: [
+          { name: "Dark", hex: "#111827" },
+          { name: "Indigo", hex: "#4f46e5" },
+          { name: "Text", hex: "#6b7280" },
+          { name: "Sections", hex: "#f9fafb" },
+          { name: "White", hex: "#ffffff" }
+        ]
+      },
+      {
+        kind: "screens",
+        label: "The screens",
+        heading: "The full page on a laptop and a phone.",
+        text: "Keep scrolling and the pages scroll with you.",
+        address: "remote-olive.vercel.app",
+        desktop: { src: "/image/cs-remote-desktop-page.png", alt: "Remote on a laptop", width: 1800, height: 8682 },
+        phone: { src: "/image/cs-remote-phone-long.png", alt: "Remote on a phone", width: 585, height: 12280 }
+      }
+    ]
   }
 };
 

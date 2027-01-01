@@ -1,128 +1,154 @@
-import type { CaseStudy } from "./types";
+import type { StoryStudy } from "./types";
 
-const awh: CaseStudy = {
+const awh: StoryStudy = {
   slug: "awh",
   legacyFile: "case_study_awh.html",
   seo: {
     title: "AWH | Luxury Timepieces & WhatsApp Concierge",
     description: "Portfolio of Philip Clement, showcasing frontend development projects, UI/UX design case studies, and web applications."
   },
-  look: {
-    mainOffset: "md",
-    heroSpacing: "8",
-    metaCard: "shadow",
-    mockupPad: "6",
-    beatsSpacing: "loose",
-    beatLabel: "brand",
-    lightboxClose: "brand"
-  },
-  backLabel: "Back to project",
-  hero: {
-    title: "Authenticated Watch Hub",
-    intro: "A bespoke digital boutique built for high end collectors to browse curated timepieces, initiate direct WhatsApp purchases, and manage watch selling or trading requests."
-  },
-  meta: [
-    {
-      label: "Client",
-      value: "AWH"
-    },
-    {
-      label: "Role",
-      value: "Frontend Dev"
-    },
-    {
-      label: "Duration",
-      value: "2 weeks"
-    },
-    {
-      label: "Year",
-      value: "2026"
-    }
-  ],
-  mockup: {
-    kind: "cropped",
-    image: {
-      src: "/image/awh.png",
-      alt: "AWH Collection Showcase"
-    },
-    crop: "690"
-  },
-  beats: [
-    {
-      label: "01 / Problem",
-      heading: "Understanding the challenge",
-      blocks: [
-        {
-          type: "p",
-          text: "High-end luxury timepiece trading relies heavily on discretion, personal trust, and immediate communication. Traditional e-commerce shopping carts introduce friction for multi-thousand dollar acquisitions. The client needed an exclusive, minimalist obsidian-and-gold digital presence that instantly showcases curated luxury inventories from brands like Rolex, Hublot, and Cartier, while routing orders directly through secure WhatsApp concierge chats."
-        },
-        {
-          type: "image",
-          image: {
-            src: "/image/watch-ecosystem.png",
-            alt: "Ecosystem and Services Overview"
-          },
-          size: "classic"
-        }
+  story: {
+    panel: "#c18a63",
+    panelInk: true,
+    dark: "#09090b",
+    screen: "#010101",
+    font: "playfair",
+    name: "AWH",
+    line: "Authenticated Watch Hub sells luxury watches, and every sale starts with a WhatsApp chat.",
+    liveUrl: "https://acetekh.github.io/authentic_watch_hub/",
+    art: {
+      phones: [
+        { src: "/image/cs-awh-phone-top.png", alt: "AWH home page on a phone" },
+        { src: "/image/cs-awh-product.png", alt: "A Rolex Datejust on its own page" }
       ]
     },
-    {
-      label: "02 / Approach & Solution",
-      heading: "Designing a seamless experience",
-      blocks: [
-        {
-          type: "list",
-          items: [
-            {
-              lead: "Tech Stack:",
-              text: "Engineered cleanly with HTML5, custom Tailwind CSS utility styling for the luxury dark palette, and dynamic JavaScript handlers."
-            },
-            {
-              lead: "WhatsApp Order Integration:",
-              text: "Developed seamless checkout redirection that formats product inquiries directly into pre-filled WhatsApp purchase payloads."
-            },
-            {
-              lead: "Buy, Sell & Trade Architecture:",
-              text: "Integrated dedicated concierge service pathways enabling clients to submit pieces for evaluation, liquidation, or direct trade."
-            }
+    floats: [
+      { src: "/image/cs-awh-rolex.png", alt: "", width: 430, height: 780 },
+      { src: "/image/cs-awh-cartier.png", alt: "", width: 400, height: 640 }
+    ],
+    facts: [
+      { label: "Client", value: "AWH" },
+      { label: "My role", value: "Frontend Developer" },
+      { label: "Time", value: "2 weeks" },
+      { label: "Year", value: "2026" }
+    ],
+    tools: [
+      { icon: "simple-icons:html5", name: "HTML" },
+      { icon: "simple-icons:tailwindcss", name: "Tailwind CSS" },
+      { icon: "simple-icons:javascript", name: "JavaScript" },
+      { icon: "simple-icons:whatsapp", name: "WhatsApp" }
+    ],
+    sections: [
+      {
+        kind: "brief",
+        label: "The brief",
+        heading: "Nobody spends thousands on a watch without talking to someone first.",
+        cards: [
+          {
+            title: "Problem",
+            text: "A normal checkout feels wrong at this price. Buyers want to ask questions and sellers want to know who they're dealing with."
+          },
+          {
+            title: "Goal",
+            text: "Show the watches beautifully and make it easy to start a conversation about the right one."
+          },
+          {
+            title: "Solution",
+            text: "A dark boutique with brand filters and buttons that open WhatsApp with the message already typed."
+          }
+        ]
+      },
+      {
+        kind: "style",
+        label: "Fonts and colours",
+        heading: "Black velvet and a bit of copper.",
+        text: "Playfair Display for the names, Roboto for the details. Copper marks prices and buttons, the watches do the rest.",
+        font: {
+          name: "Playfair Display",
+          sample: "Elevate your time.",
+          weights: [
+            ["Regular", 400],
+            ["Medium", 500],
+            ["Bold", 700]
           ]
         },
-        {
-          type: "image",
-          image: {
-            src: "/image/watch-hero.png",
-            alt: "Shop Catalog Mockups"
-          },
-          size: "classic"
-        }
-      ]
-    },
-    {
-      label: "03 / Result",
-      heading: "Design solution & results",
-      blocks: [
-        {
-          type: "list",
-          items: [
-            {
-              text: "Delivered a fully responsive luxury watch boutique complete with dynamic brand filters, verified pedigree badges, and frictionless WhatsApp inquiry channels."
+        colors: [
+          { name: "Black", hex: "#09090b" },
+          { name: "Cards", hex: "#18181b" },
+          { name: "Copper", hex: "#c18a63" },
+          { name: "Soft text", hex: "#9ca3af" },
+          { name: "White", hex: "#ffffff" }
+        ]
+      },
+      {
+        kind: "parts",
+        label: "The shop",
+        heading: "The watch is always the biggest thing on the screen.",
+        items: [
+          {
+            image: {
+              src: "/image/cs-awh-brands.png",
+              alt: "Four large cards, one for each featured watch",
+              width: 1960,
+              height: 1200
             },
-            {
-              text: "Provided the client with an elite digital storefront that elevates their brand identity and accelerates client conversions across private collectors."
-            }
+            title: "The window",
+            text: "Four large cards for Rolex, Cartier, Franck Muller and Hublot, like a shop window.",
+            wide: true
+          },
+          {
+            image: {
+              src: "/image/cs-awh-arrivals.png",
+              alt: "Row of new watches with prices",
+              width: 1920,
+              height: 980
+            },
+            title: "New arrivals",
+            text: "A row you can drag. Point at a watch and the order button slides up."
+          },
+          {
+            image: {
+              src: "/image/cs-awh-shop.png",
+              alt: "The collection with brand filters",
+              width: 1890,
+              height: 960
+            },
+            title: "The collection",
+            text: "Filter by brand. Each watch opens its own page with photos and details."
+          }
+        ]
+      },
+      {
+        kind: "order",
+        label: "The order",
+        heading: "One tap and the message is written.",
+        text: "The model and price are already in the message, so the first reply can be about the watch.",
+        phone: { src: "/image/cs-awh-phone-new.png", alt: "New arrivals on a phone, with a Hublot first" },
+        chat: {
+          name: "AWH",
+          lines: [
+            "Hello AWH! I am interested in purchasing the following timepiece:",
+            "Model: Hublot Geneve Automatic\nPrice: $12,500",
+            "Is this still available?"
           ]
         },
-        {
-          type: "image",
-          image: {
-            src: "/image/watch-details.png",
-            alt: "Trust Architecture and Footer"
-          },
-          size: "classic"
-        }
-      ]
-    }
-  ]
+        steps: [
+          { title: "Buy", text: "Ordering from the new arrivals sends the model and price." },
+          { title: "Sell", text: "A link in the footer opens a chat about selling your own watch." },
+          { title: "Find", text: "Another one asks them to look for a watch that isn't in the shop." }
+        ]
+      },
+      {
+        kind: "screens",
+        label: "The screens",
+        heading: "The full page on a laptop and a phone.",
+        text: "Keep scrolling and the pages scroll with you.",
+        address: "acetekh.github.io/authentic_watch_hub",
+        desktop: { src: "/image/cs-awh-desktop-long.png", alt: "AWH on a laptop", width: 1800, height: 4866 },
+        phone: { src: "/image/cs-awh-phone-long.png", alt: "AWH on a phone", width: 585, height: 8451 }
+      }
+    ]
+  }
 };
 
 export default awh;

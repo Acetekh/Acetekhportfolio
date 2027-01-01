@@ -85,9 +85,97 @@ export type Quote = {
   text: string;
   author: string;
   role: string;
+  // over the quote, "What the client said" when left out
+  label?: string;
 };
 
-export type CaseStudy = {
+// The light page. Sections are numbered in the order they're listed.
+export type StorySection =
+  | { kind: "brief"; label: string; heading: string; text?: string; cards: StoryNote[] }
+  | {
+      kind: "style";
+      label: string;
+      heading: string;
+      text: string;
+      // leave out when the project uses the system font
+      font?: { name: string; sample: string; weights: [string, number][] };
+      colors: { name: string; hex: string }[];
+    }
+  | {
+      kind: "closeup";
+      label: string;
+      heading: string;
+      text: string;
+      phone: ImageRef;
+      // pops out of the phone screen
+      pop: SizedImage;
+      // the pop is a piece of the screen, not a cut out
+      popCard?: "top" | "low";
+      // one card on each side, behind the phone
+      cards: [SizedImage, SizedImage];
+      notes: [StoryNote, StoryNote, StoryNote, StoryNote];
+    }
+  | {
+      kind: "order";
+      label: string;
+      heading: string;
+      text: string;
+      phone: ImageRef;
+      summary?: SizedImage;
+      chat: { name: string; lines: string[] };
+      steps: StoryNote[];
+    }
+  | { kind: "range"; label: string; heading: string; text: string; items: SizedImage[]; groups: StoryNote[] }
+  // pieces of the interface, each with a short note
+  | { kind: "parts"; label: string; heading: string; text?: string; items: StoryPart[] }
+  // phone screens in order
+  | { kind: "flow"; label: string; heading: string; text?: string; screens: (StoryNote & { image: ImageRef })[] }
+  // dark timeline
+  | { kind: "steps"; label: string; heading: string; text?: string; items: (StoryNote & { when: string })[] }
+  | {
+      kind: "screens";
+      label: string;
+      heading: string;
+      text: string;
+      address: string;
+      // full page screenshots, they move inside the frame as you scroll
+      desktop: SizedImage;
+      phone: SizedImage;
+    };
+
+export type StoryNote = { title: string; text: string };
+
+export type StoryPart = StoryNote & {
+  image: SizedImage;
+  // takes the whole row
+  wide?: boolean;
+};
+
+export type Story = {
+  // the project's own colours, panel can be a gradient
+  panel: string;
+  // dark text on the panel, for light colours
+  panelInk?: boolean;
+  dark: string;
+  // behind the clock on the phone, a hex, same as dark when left out
+  screen?: string;
+  // for screens that already have a status bar drawn in
+  ownBar?: boolean;
+  font?: ProjectFont;
+  pitch?: boolean;
+  name: string;
+  line: string;
+  liveUrl?: string;
+  art: { phones: [ImageRef, ImageRef] } | { laptop: ImageRef };
+  floats?: SizedImage[];
+  facts: { label: string; value: string }[];
+  tools: { icon: string; name: string }[];
+  sections: StorySection[];
+};
+
+export type ProjectFont = "space-grotesk" | "playfair" | "poppins" | "inter";
+
+type Base = {
   slug: string;
   // old html file this page came from
   legacyFile: string;
@@ -99,6 +187,14 @@ export type CaseStudy = {
     ogDescription?: string;
     ogImage?: string;
   };
+  quote?: Quote;
+};
+
+export type StoryStudy = Base & { story: Story };
+
+// the first dark layout, only the hidden case studies still use it
+export type ClassicStudy = Base & {
+  story?: undefined;
   look: CaseStudyLook;
   backLabel: string;
   hero: {
@@ -112,7 +208,8 @@ export type CaseStudy = {
   mockup: Mockup;
   tokens?: DesignTokens;
   beats: Beat[];
-  quote?: Quote;
 };
+
+export type CaseStudy = StoryStudy | ClassicStudy;
 
 export type NextProjectLink = { href: string; title: string; image: ImageRef };

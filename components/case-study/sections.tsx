@@ -10,7 +10,7 @@ import { LeadText, Rich } from "@/components/case-study/Rich";
 import type {
   Beat,
   BeatBlock,
-  CaseStudy,
+  ClassicStudy,
   NextProjectLink,
   CaseStudyLook,
   DesignTokens,
@@ -74,7 +74,7 @@ export function BackLink({ label }: { label: string }) {
 
 // Hero
 
-export function Hero({ hero, spacing }: { hero: CaseStudy["hero"]; spacing: CaseStudyLook["heroSpacing"] }) {
+export function Hero({ hero, spacing }: { hero: ClassicStudy["hero"]; spacing: CaseStudyLook["heroSpacing"] }) {
   return (
     <section className={`text-center ${spacing === "6" ? "space-y-6" : "space-y-8"} max-w-4xl mx-auto`}>
       {hero.eyebrow && (
@@ -102,7 +102,7 @@ export function Hero({ hero, spacing }: { hero: CaseStudy["hero"]; spacing: Case
 
 // Metadata grid
 
-export function MetaGrid({ items, card }: { items: CaseStudy["meta"]; card: CaseStudyLook["metaCard"] }) {
+export function MetaGrid({ items, card }: { items: ClassicStudy["meta"]; card: CaseStudyLook["metaCard"] }) {
   return (
     <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {items.map((m) => (

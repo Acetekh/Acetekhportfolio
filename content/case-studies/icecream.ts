@@ -1,233 +1,133 @@
-import type { CaseStudy } from "./types";
+import type { StoryStudy } from "./types";
 
-const icecream: CaseStudy = {
+const icecream: StoryStudy = {
   slug: "icecream",
   legacyFile: "case_study_icecream.html",
   seo: {
     title: "Icey Gourmet Gelato Ordering App Case Study | ACETEKH",
     description: "Mobile UI/UX case study for Icey: ordering flow, category filtering, portion sizing, and dark micro-navigation for artisan gelato."
   },
-  look: {
-    mainOffset: "lg",
-    heroSpacing: "6",
-    metaCard: "flat",
-    mockupPad: "4",
-    beatsSpacing: "compact",
-    beatLabel: "neutral",
-    lightboxClose: "neutral"
-  },
-  backLabel: "Back to project",
-  hero: {
-    eyebrow: {
-      text: "Mobile Food Tech & Micro-Interactions",
-      tone: "pink"
+  story: {
+    panel: "#c92a57",
+    dark: "#1e2022",
+    ownBar: true,
+    name: "Icey",
+    line: "An ice cream delivery app where you pick with your eyes first.",
+    art: {
+      phones: [
+        {
+          src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791339987/Ox_Ice_cream_buzpky.png",
+          alt: "Icey home screen"
+        },
+        {
+          src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791339903/icecasestudy4_fdywox.png",
+          alt: "Choosing a size in Icey"
+        }
+      ]
     },
-    title: "Icey Gourmet Gelato & Dessert Ordering",
-    intro: "Designing a tactile mobile ordering experience for artisanal gelato featuring instant category pills, customization, location detection, and streamlined checkout."
-  },
-  meta: [
-    {
-      label: "App Concept",
-      value: "Icey Gelato"
-    },
-    {
-      label: "Role",
-      value: "UI/UX Designer"
-    },
-    {
-      label: "Platform",
-      value: "iOS & Android"
-    },
-    {
-      label: "Year",
-      value: "2026"
-    }
-  ],
-  mockup: {
-    kind: "gallery",
-    columns: 4,
-    images: [
+    facts: [
+      { label: "Project", value: "Personal concept" },
+      { label: "My role", value: "UI/UX Designer" },
+      { label: "Platform", value: "iOS and Android" },
+      { label: "Year", value: "2026" }
+    ],
+    tools: [
+      { icon: "simple-icons:figma", name: "Figma" }
+    ],
+    sections: [
       {
-        src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791339987/Ox_Ice_cream_buzpky.png",
-        alt: "Icey Home Feed & Category Filters",
-        width: 393,
-        height: 884
+        kind: "brief",
+        label: "The brief",
+        heading: "Nobody reads a list to choose ice cream.",
+        cards: [
+          {
+            title: "Problem",
+            text: "Food apps often show long lists with tiny photos. That doesn't work for something you crave because of how it looks."
+          },
+          { title: "Goal", text: "Let the pictures sell it and keep the order short." },
+          {
+            title: "Solution",
+            text: "Large photos, round flavour buttons and a size picker that shows the scoop, then one big button."
+          }
+        ]
       },
       {
-        src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791340134/icecasestudy2_gp17hz.png",
-        alt: "Icey Daily Special Banner",
-        width: 393,
-        height: 884
+        kind: "flow",
+        label: "The flow",
+        heading: "From craving to cart in three steps.",
+        screens: [
+          {
+            image: {
+              src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791339987/Ox_Ice_cream_buzpky.png",
+              alt: "Home screen with a banner, categories and a featured flavour"
+            },
+            title: "Browse",
+            text: "Offers on top, flavours under it and a big photo of today's favourite."
+          },
+          {
+            image: {
+              src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791339905/icecasestudy3_a3eru3.png",
+              alt: "Oreo gelato page with a list of flavours"
+            },
+            title: "Pick a flavour",
+            text: "Time, toppings and delivery cost first, then every flavour with its price."
+          },
+          {
+            image: {
+              src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791339903/icecasestudy4_fdywox.png",
+              alt: "Size picker with an add to cart button"
+            },
+            title: "Choose a size",
+            text: "See the size, tap it and add it to the cart."
+          }
+        ]
       },
       {
-        src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791339905/icecasestudy3_a3eru3.png",
-        alt: "Oreo Gelato Flavor Selection",
-        width: 393,
-        height: 913
+        kind: "closeup",
+        label: "The components",
+        heading: "Small cards with everything you need to decide.",
+        text: "Each one answers what it is, how long it takes and what it costs.",
+        phone: {
+          src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791340134/icecasestudy2_gp17hz.png",
+          alt: "Icey home screen with another banner"
+        },
+        pop: { src: "/image/cs-icey-banner.png", alt: "", width: 336, height: 143 },
+        popCard: "top",
+        cards: [
+          {
+            src: "/image/cs-icey-card.png",
+            alt: "Strawberry ice cream card with time and delivery cost",
+            width: 330,
+            height: 202
+          },
+          {
+            src: "/image/cs-icey-sizes.png",
+            alt: "Size picker with small, large and medium",
+            width: 350,
+            height: 170
+          }
+        ],
+        notes: [
+          { title: "Offer banner", text: "One offer at a time with its own order button." },
+          { title: "Flavour card", text: "Time, toppings and delivery on the photo." },
+          { title: "Cart", text: "Always in the top corner." },
+          { title: "Size picker", text: "The size you choose grows, so you can see it's selected." }
+        ]
       },
       {
-        src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791339903/icecasestudy4_fdywox.png",
-        alt: "Portion Sizing & Add to Cart",
-        width: 393,
-        height: 913
+        kind: "style",
+        label: "Colours",
+        heading: "Raspberry for anything you can tap.",
+        text: "The background stays almost white and the dark bar at the bottom keeps the menu in reach.",
+        colors: [
+          { name: "Dark", hex: "#1e2022" },
+          { name: "Raspberry", hex: "#c92a57" },
+          { name: "Mint", hex: "#95c8a5" },
+          { name: "Background", hex: "#f9fafb" }
+        ]
       }
     ]
-  },
-  tokens: {
-    label: "00 / Design Tokens & Visual Architecture",
-    heading: "Visual Language & Ordering Tokens",
-    cardHeading: "xs",
-    colors: {
-      heading: "Color Palette",
-      items: [
-        {
-          name: "Raspberry Rose",
-          hex: "#D81B60",
-          usage: "Primary CTAs, Cart Triggers & Radios",
-          ring: "10"
-        },
-        {
-          name: "Floating Dock Slate",
-          hex: "#1E2022",
-          usage: "Bottom Navigation Bar Container",
-          ring: "20"
-        },
-        {
-          name: "Clean Cream",
-          hex: "#FAFAFA",
-          usage: "Tactile Screen Canvas Background",
-          ring: "10"
-        }
-      ]
-    },
-    typography: {
-      heading: "Typography Scale",
-      items: [
-        {
-          lead: "Product Headings:",
-          text: "Inter Bold (18px - 22px)"
-        },
-        {
-          lead: "Price & Delivery Badges:",
-          text: "JetBrains Mono (12px)"
-        },
-        {
-          lead: "Category Labels:",
-          text: "Inter Medium (11px)"
-        }
-      ]
-    },
-    features: {
-      heading: "Ergonomics",
-      items: [
-        {
-          lead: "Bottom Nav:",
-          text: "Dark Pill Bar with Home, Heart, Cart & Profile"
-        },
-        {
-          lead: "Visual Category Filtering:",
-          text: "Circular Dessert Icons"
-        },
-        {
-          lead: "Portion Picker:",
-          text: "Small, Medium, Large Thumbnail Cards"
-        }
-      ]
-    }
-  },
-  beats: [
-    {
-      label: "01 / Discovery & Feed",
-      heading: "High-Impact Visual Appetite Appeal",
-      blocks: [
-        {
-          type: "p",
-          text: "Food delivery apps often suffer from generic text-heavy lists that fail to invoke culinary desire. For artisanal gelato, texture, toppings, and scoop vibrance are primary purchase motivators."
-        },
-        {
-          type: "p",
-          text: "**Icey** solves this through card layouts featuring close-up photography, delivery time badges, toppings availability tags, and an instant category bar (`Double Oreo`, `Lotus Biscoff`, `Pistachio`, `Cookies & Cream`)."
-        },
-        {
-          type: "grid",
-          images: [
-            {
-              src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791339987/Ox_Ice_cream_buzpky.png",
-              alt: "Icey Feed Screen",
-              width: 393,
-              height: 884
-            },
-            {
-              src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791340134/icecasestudy2_gp17hz.png",
-              alt: "Icey Special Banner",
-              width: 393,
-              height: 884
-            }
-          ]
-        }
-      ]
-    },
-    {
-      label: "02 / Customization",
-      heading: "Granular Flavor & Topping Selection",
-      blocks: [
-        {
-          type: "p",
-          text: "Allowing customers to personalize their dessert options without cluttering the screen:"
-        },
-        {
-          type: "list",
-          items: [
-            {
-              lead: "Popular Flavors List:",
-              text: "Radio selection for Chunky Crushed Oreo, Mint Cookies & Cream, and Chocolate Oreo Fudge."
-            },
-            {
-              lead: "Clear Pricing Indicators:",
-              text: "Direct itemized pricing per customization option."
-            }
-          ]
-        },
-        {
-          type: "narrow",
-          image: {
-            src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791339905/icecasestudy3_a3eru3.png",
-            alt: "Toppings Customization Screen",
-            width: 393,
-            height: 913
-          }
-        }
-      ]
-    },
-    {
-      label: "03 / Portioning & Cart",
-      heading: "Tactile Sizing & Instant Cart Hand-Off",
-      blocks: [
-        {
-          type: "list",
-          items: [
-            {
-              lead: "Visual Tub Portioning:",
-              text: "Circular thumbnail selectors for Small, Medium, and Large portions."
-            },
-            {
-              lead: "High-Contrast Action CTA:",
-              text: "Full-width Raspberry Rose (`#D81B60`) `Add to cart` button aligned directly within bottom thumb reach."
-            }
-          ]
-        },
-        {
-          type: "narrow",
-          image: {
-            src: "https://res.cloudinary.com/dvcuxyh99/image/upload/v1791339903/icecasestudy4_fdywox.png",
-            alt: "Portion Sizing and Add to Cart",
-            width: 393,
-            height: 913
-          }
-        }
-      ]
-    }
-  ]
+  }
 };
 
 export default icecream;
