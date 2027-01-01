@@ -1,0 +1,349 @@
+.intro {
+  display: contents;
+}
+
+/* fixed, so the photo stays put while the cards scroll on phones */
+.intro-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.intro-layer {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+}
+
+/* the photo */
+.intro-me {
+  --rest: translateY(3vh) scale(1.04);
+  --dim: 0.62;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 78vh;
+  height: 78svh;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 2 / 3;
+  translate: -50% 0;
+  transform: var(--rest);
+  transform-origin: 50% 30%;
+  opacity: var(--dim);
+  /* fade every edge so the photo has no visible frame */
+  mask-image:
+    linear-gradient(to bottom, #000 62%, transparent 96%),
+    linear-gradient(to right, transparent, #000 24% 76%, transparent);
+  mask-composite: intersect;
+}
+@media (min-width: 768px) {
+  .intro-me {
+    --rest: translateY(-4vh) scale(1.02);
+    height: 92vh;
+    height: 92svh;
+  }
+}
+.intro[data-phase="in"] .intro-me {
+  animation: me-in 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.intro[data-phase="out"] .intro-me {
+  animation: me-melt 2.3s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+@keyframes me-in {
+  from {
+    opacity: 0;
+    transform: translateY(5vh) scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes me-melt {
+  from {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+  45% {
+    opacity: 0.3;
+    filter: blur(22px);
+  }
+  to {
+    opacity: var(--dim);
+    transform: var(--rest);
+    filter: blur(0);
+  }
+}
+
+/* floating boxes */
+.intro-box {
+  --x: var(--px);
+  --y: var(--py);
+  position: absolute;
+  left: calc(50% + var(--x));
+  top: calc(50% + var(--y));
+  width: max-content;
+  translate: -50% -50%;
+  transform-style: preserve-3d;
+  animation: box-in 1.7s calc(var(--delay) * 2) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.intro[data-phase="out"] .intro-box {
+  animation: box-out 1.35s calc(var(--delay) * 0.4) cubic-bezier(0.6, 0, 0.8, 0.3) both;
+}
+@keyframes box-in {
+  from {
+    transform: translate3d(calc(var(--x) * -0.3), calc(var(--y) * -0.3), -500px);
+  }
+}
+@keyframes box-out {
+  to {
+    transform: translate3d(calc(var(--x) * 2.2), calc(var(--y) * 2.2), 260px);
+  }
+}
+/* a slow drift, each one on its own timing */
+.intro-drift {
+  transform-style: preserve-3d;
+  animation: box-drift calc(5s + var(--delay) * 3) calc(var(--delay) * -4) ease-in-out infinite alternate;
+}
+@keyframes box-drift {
+  from {
+    transform: translate3d(-3px, 5px, 0);
+  }
+  to {
+    transform: translate3d(3px, -6px, 14px);
+  }
+}
+
+/* the fade sits on the glass itself, on a parent it would switch the blur off */
+.intro-glass {
+  position: relative;
+  transform: var(--tilt);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgb(70 64 66 / 0.55), rgb(24 21 23 / 0.6));
+  backdrop-filter: blur(14px);
+  color: #fff;
+  white-space: nowrap;
+  animation: glass-in 1s calc(var(--delay) * 2) ease-out both;
+}
+.intro[data-phase="out"] .intro-glass {
+  animation: glass-out 0.45s calc(var(--delay) * 0.4 + 0.9s) ease-in both;
+}
+@keyframes glass-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes glass-out {
+  to {
+    opacity: 0;
+  }
+}
+.intro-glass b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.intro-glass span {
+  display: block;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.65);
+}
+.intro-cover {
+  object-fit: cover;
+  object-position: top;
+  border-radius: 10px;
+}
+
+.intro-glass.is-tall {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 9px 9px 11px;
+}
+.is-tall .intro-cover {
+  width: 130px;
+  height: 92px;
+}
+.intro-glass.is-row {
+  padding: 9px 16px 9px 9px;
+}
+.is-row .intro-cover {
+  width: 52px;
+  height: 52px;
+}
+.intro-glass.is-pill {
+  gap: 7px;
+  padding: 8px 14px 8px 11px;
+  border-radius: 999px;
+}
+.intro-glass.is-brand {
+  padding: 12px 18px;
+  background: linear-gradient(135deg, rgb(128 0 42 / 0.85), rgb(74 0 24 / 0.85));
+}
+.intro-glass.is-light {
+  background: rgb(255 255 255 / 0.86);
+  border-color: #fff;
+  color: #17171c;
+}
+.is-light span {
+  color: #6b6b73;
+}
+.intro-avatar {
+  width: 34px;
+  height: 34px;
+  padding: 5px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1);
+}
+.intro-glass.is-far {
+  backdrop-filter: none;
+  filter: blur(2.5px) brightness(0.7);
+}
+
+/* the ribbon goes around him, one half in each layer */
+.intro-glass.is-ribbon {
+  border: 0;
+  background: none;
+  backdrop-filter: none;
+}
+.is-ribbon svg {
+  width: min(118vw, 460px);
+  overflow: visible;
+}
+.ribbon-front {
+  fill: rgb(102 0 31 / 0.82);
+  stroke: rgb(255 255 255 / 0.4);
+}
+.ribbon-back {
+  fill: rgb(60 0 19 / 0.9);
+  stroke: rgb(255 255 255 / 0.2);
+}
+.is-ribbon text {
+  fill: #fff;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+/* a thin line of light running round the edge */
+@property --beam {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.has-beam::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--beam), transparent 0 72%, #e75681 86%, #fff 94%, transparent);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: beam 3.6s linear infinite;
+}
+@keyframes beam {
+  to {
+    --beam: 360deg;
+  }
+}
+
+@media (max-width: 767px) {
+  .intro-box.is-wide-only {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .intro-box {
+    --x: var(--dx);
+    --y: var(--dy);
+  }
+  .intro-glass {
+    border-radius: 22px;
+  }
+  .intro-glass b {
+    font-size: 17px;
+  }
+  .intro-glass span {
+    font-size: 13px;
+  }
+  .is-tall .intro-cover {
+    width: 232px;
+    height: 150px;
+  }
+  .intro-glass.is-tall {
+    padding: 12px 12px 15px;
+  }
+  .intro-glass.is-row {
+    gap: 14px;
+    padding: 12px 24px 12px 12px;
+  }
+  .is-row .intro-cover {
+    width: 82px;
+    height: 82px;
+  }
+  .intro-glass.is-brand {
+    padding: 18px 28px;
+  }
+  .is-brand b {
+    font-size: 24px;
+  }
+  .intro-avatar {
+    width: 48px;
+    height: 48px;
+  }
+  .is-ribbon svg {
+    width: min(56vw, 700px);
+  }
+}
+
+/* the page waits for the boxes to leave, then the cards come up one after the other */
+.landing-page header,
+.landing-page main {
+  position: relative;
+  z-index: 10;
+}
+.landing-page:has([data-phase="in"]) :is(header, main, .ace) {
+  visibility: hidden;
+}
+.landing-page:has([data-phase="out"]) :is(header, h1, .bento-item, .ace) {
+  animation: card-in 1s 0.95s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.landing-page:has([data-phase="out"]) .grid > :nth-child(2) {
+  animation-delay: 1.04s;
+}
+.landing-page:has([data-phase="out"]) .grid > :nth-child(3) {
+  animation-delay: 1.13s;
+}
+.landing-page:has([data-phase="out"]) .grid > :nth-child(4) {
+  animation-delay: 1.22s;
+}
+.landing-page:has([data-phase="out"]) .grid > :nth-child(5) .bento-item {
+  animation-delay: 1.31s;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+/* clearer glass so the photo shows through, most of all where the face is */
+.landing-page .glass-card {
+  background: rgba(18, 18, 18, 0.5);
+  backdrop-filter: blur(14px);
+}
+.landing-page .glass-card[data-title="Portfolio"] {
+  background: rgba(18, 18, 18, 0.22);
+  backdrop-filter: blur(2px);
+}
