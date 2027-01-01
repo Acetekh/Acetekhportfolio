@@ -268,7 +268,8 @@ export default function Ace({ greeting, nudges = [], aboveDock = false, contact 
         </div>
       )}
 
-      <div role="status" aria-live="polite" className={`ace-bubble ${tone} ${bubble && !open ? "is-on" : ""}`}>
+      {/* not a live region, or screen readers would read out every hover hint */}
+      <div className={`ace-bubble ${tone} ${bubble && !open ? "is-on" : ""}`}>
         {open ? "" : bubble?.text}
       </div>
 
