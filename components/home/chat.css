@@ -23,10 +23,11 @@
 /* the popup, a phone frame without the phone */
 .chat {
   width: min(400px, calc(100vw - 32px));
-  height: min(700px, calc(100dvh - 48px));
+  height: min(700px, calc(var(--view-h, 100dvh) - 48px));
   max-width: none;
   max-height: none;
-  margin: auto;
+  inset: var(--view-top, 0px) 0 auto;
+  margin: max(24px, calc((var(--view-h, 100dvh) - 700px) / 2)) auto 0;
   padding: 0;
   border: 0;
   background: transparent;
@@ -236,6 +237,10 @@ html:has(.chat[open]) {
   bottom: 0;
   border-top: 1px solid rgb(0 0 0 / 0.07);
 }
+/* the home bar is behind the keyboard, no need to leave room for it */
+.chat[data-keyboard] .chat-foot {
+  padding-bottom: 12px;
+}
 .chat-bar {
   display: flex;
   align-items: flex-end;
@@ -339,7 +344,8 @@ html:has(.chat[open]) {
 @media (max-width: 639px) {
   .chat {
     width: 100vw;
-    height: 100dvh;
+    height: var(--view-h, 100dvh);
+    margin: 0;
   }
   .chat-panel {
     border-radius: 0;

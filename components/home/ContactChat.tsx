@@ -211,6 +211,35 @@ export default function ContactChat() {
     return () => ro.disconnect();
   }, []);
 
+  // the phone keyboard slides over the page instead of shrinking it,
+  // so fit the chat to the part of the screen that's still visible
+  useEffect(() => {
+    const el = dialog.current;
+    const vv = window.visualViewport;
+    if (!on || !el || !vv) return;
+    const full = window.innerHeight;
+    let last = 0;
+    const fit = () => {
+      // leave it alone while they're pinch zooming
+      if (vv.scale > 1.05) return;
+      el.style.setProperty("--view-h", `${vv.height}px`);
+      el.style.setProperty("--view-top", `${vv.offsetTop}px`);
+      el.toggleAttribute("data-keyboard", full - vv.height > 150);
+      if (vv.height !== last) list.current?.scrollTo({ top: list.current.scrollHeight });
+      last = vv.height;
+    };
+    fit();
+    vv.addEventListener("resize", fit);
+    vv.addEventListener("scroll", fit);
+    return () => {
+      vv.removeEventListener("resize", fit);
+      vv.removeEventListener("scroll", fit);
+      el.style.removeProperty("--view-h");
+      el.style.removeProperty("--view-top");
+      el.removeAttribute("data-keyboard");
+    };
+  }, [on]);
+
   // keep the newest message in view
   useEffect(() => {
     list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" });
