@@ -1,0 +1,66 @@
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+}
+
+/* taller and wider than the screen so the curved ends stay off it while it covers */
+.page-wipe-sheet {
+  position: absolute;
+  left: -15vw;
+  right: -15vw;
+  top: -35vh;
+  height: 170vh;
+  border-radius: 50% / 17%;
+  background: var(--color-brand);
+  will-change: transform;
+}
+.page-wipe[data-stage="cover"] .page-wipe-sheet {
+  animation: wipe-cover 0.52s cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+.page-wipe[data-stage="leave"] .page-wipe-sheet {
+  animation: wipe-leave 0.58s cubic-bezier(0.7, 0, 0.25, 1) both;
+}
+@keyframes wipe-cover {
+  from {
+    transform: translateY(136vh);
+  }
+}
+@keyframes wipe-leave {
+  to {
+    transform: translateY(-136vh);
+  }
+}
+
+.page-wipe-name {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 24px;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(34px, 7vw, 84px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.page-wipe-name span {
+  animation: wipe-name-in 0.36s 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.page-wipe[data-stage="leave"] .page-wipe-name span {
+  animation: wipe-name-out 0.3s ease-in both;
+}
+@keyframes wipe-name-in {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
+@keyframes wipe-name-out {
+  to {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+}

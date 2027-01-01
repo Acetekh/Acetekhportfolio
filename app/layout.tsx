@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { site } from "@/lib/site";
 import { media } from "@/lib/media";
 import BottomBlur from "@/components/BottomBlur";
+import PageWipe from "@/components/PageWipe";
 import "./globals.css";
 
 const inter = Inter({
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-screen font-sans">
         {children}
         <BottomBlur />
+        <PageWipe />
       </body>
     </html>
   );

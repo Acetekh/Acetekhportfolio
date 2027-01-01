@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { wipeTo } from "@/components/PageWipe";
 import { Icon, loadIcons } from "@iconify/react";
 import { site } from "@/lib/site";
 import "./dock.css";
@@ -54,7 +54,6 @@ function useSmall() {
 export default function Dock({ page, pageHref }: { page?: string; pageHref?: string }) {
   const small = useSmall();
   const S = small ? SIZES.small : SIZES.large;
-  const router = useRouter();
   const here = page ? Math.max(0, tabs.findIndex((t) => t.id === page)) : 0;
 
   const [active, setActive] = useState(here);
@@ -193,7 +192,7 @@ export default function Dock({ page, pageHref }: { page?: string; pageHref?: str
   const glideTo = (id: string) => {
     if (page) {
       if (id === page && !pageHref) window.scrollTo({ top: 0, behavior: reduced() ? "instant" : "smooth" });
-      else router.push(id === page ? pageHref! : `/home#${id}`);
+      else wipeTo(id === page ? pageHref! : `/home#${id}`);
       return;
     }
     const el = document.getElementById(id);
